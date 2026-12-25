@@ -1,0 +1,2208 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 的工程化应用 · 教程 · 大学生版</title><style>
+*{box-sizing:border-box}html{scroll-padding-top:64px}body{margin:0;--ink:#17384c;--teal:#00796c;--muted:#546e80;--line:#dbe6ec;--nav:300px;color:var(--ink);font:16px/1.95 'Microsoft YaHei','PingFang SC',sans-serif;background:#fff}button,a{font:inherit;color:inherit;cursor:pointer}a{text-decoration:none}button{border:1px solid var(--line);border-radius:6px;background:#fff;padding:5px 12px;font-size:14px}button:hover,button[aria-pressed=true]{background:#e2f5f0;color:#00685e;border-color:#79c6b8}
+header{position:fixed;inset:0 0 auto;z-index:6;display:flex;align-items:center;height:56px;gap:14px;padding:0 18px;background:#fff;border-bottom:1px solid var(--line);font-size:14px}header b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}header span{margin-left:auto;color:var(--muted);white-space:nowrap}#bar{position:absolute;height:3px;background:#00a792;bottom:-1px;left:0}
+aside{position:fixed;inset:56px auto 0 0;background:#f6f9fb;overflow:auto;width:var(--nav);padding:18px 12px;border-right:1px solid var(--line);z-index:5}aside .brand{padding:4px 10px 12px;font-weight:bold;color:#00685e;letter-spacing:1px;border-bottom:1px solid var(--line)}aside .grp{font-size:12px;font-weight:bold;color:#fff;background:#2a7d75;border-radius:4px;padding:4px 10px;margin:16px 6px 8px;letter-spacing:1px}aside details.d{margin:2px 0}aside summary{font-size:13.5px;padding:6px 10px;cursor:pointer;border-radius:5px;color:#1c4d5e;line-height:1.5}aside summary:hover{background:#e6f4f1}aside .sub{padding:2px 0 6px 10px;border-left:1px dashed #bcd3d8;margin-left:14px}aside .sub a{display:block;font-size:12px;line-height:1.5;padding:3px 6px;color:#54707e;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}aside .sub a:hover{color:#00685e;background:#e6f4f1;border-radius:3px}aside .sub a.h2{font-weight:bold;color:#2a6b63}aside .sub a.h4{padding-left:16px}
+main{margin-left:var(--nav);padding:76px 4vw 90px}article{max-width:920px;margin:auto}.shut aside{display:none}.shut main{margin-left:0}
+.hero{background:linear-gradient(135deg,#eef8f6,#eef3fb);border-radius:12px;padding:30px 34px;border-top:4px solid #009c8c;margin-bottom:8px}.hero .k{color:#00796c;font-weight:bold;letter-spacing:2px;font-size:13px}.hero h1{font-size:clamp(26px,3vw,40px);line-height:1.35;margin:12px 0 8px}.hero h1 em{font-style:normal;color:#007c75}.hero p{margin:6px 0;color:#2f5568;font-size:15px}.hero .meta{font-size:13px;color:var(--muted)}
+.doc{padding:36px 0 22px;border-bottom:1px solid var(--line)}.doc-h{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid #cfe8e3;padding-bottom:10px;margin-bottom:18px}.doc-h .no{font:bold 22px Consolas,monospace;color:#00a792}.doc-h h2{font-size:clamp(19px,2vw,25px);margin:0;line-height:1.5;flex:1}
+.doc-body{font-size:15.5px;line-height:1.95}.doc-body h2{font-size:18px;color:#00685e;border-left:4px solid #00a792;padding-left:12px;margin:26px 0 10px}.doc-body h3{font-size:16.5px;color:#1c5a72;margin:20px 0 8px}.doc-body h4{font-size:15px;color:#2459a0;margin:14px 0 6px}.doc-body p{margin:10px 0}.doc-body ul,.doc-body ol{padding-left:26px;margin:10px 0}.doc-body li{margin:4px 0}.doc-body table{width:100%;border-collapse:collapse;font-size:14px;margin:16px 0}.doc-body td:first-child,.doc-body th:first-child{white-space:nowrap}.doc-body th,.doc-body td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.doc-body th{background:#e9f4f2;color:#155851}.doc-body svg{display:block;max-width:100%;height:auto;margin:8px auto}.doc-body figure{margin:18px 0;text-align:center;padding:12px;background:#f7fbfc;border:1px solid var(--line);border-radius:8px}.doc-body figcaption{font-size:12.5px;color:var(--muted);margin-top:8px}.doc-body strong{color:#00685e}.doc-body code{background:#eef4f6;padding:1px 5px;border-radius:3px;font-size:13px}
+.doc-body p.judge{color:#b32718;border-left:4px solid #c0392b;background:#fff6f4;padding:10px 16px;border-radius:0 6px 6px 0;font-weight:600}.doc-body p.src-note{color:#8aa0ad;font-size:12px}.doc-body blockquote.mentor{margin:14px 0;padding:10px 16px;background:#eef5ff;border-left:3px solid #3b72c4;color:#234d78;border-radius:0 6px 6px 0}.doc-body blockquote{margin:14px 0;padding:10px 16px;background:#f6f9fb;border-left:3px solid #bcd3d8;color:#456373;border-radius:0 6px 6px 0}
+.doc-body details{margin:10px 0;border:1px solid var(--line);border-radius:6px;padding:8px 14px;background:#f7fbfc}.doc-body details summary{cursor:pointer;font-size:14px;color:#00796c;font-weight:bold}.doc-body details p{font-size:14px;margin:6px 0}
+footer{padding:24px 0;color:var(--muted);font-size:13px;text-align:center;border-top:1px solid var(--line)}footer a{color:#00796c}footer small{color:#8aa0ad;font-size:12px}#mask{display:none}body.big .doc-body{font-size:19px}
+@media(max-width:900px){main{margin:0;padding:72px 5vw}aside{width:min(320px,88vw)}body:not(.shut) #mask{display:block;position:fixed;inset:56px 0 0;background:#14334545;z-index:4}header{padding:0 12px;gap:8px}header span{display:none}header b{margin-right:auto}.doc-body{font-size:15px}.doc-body table{font-size:12.5px}}
+@media print{header,aside,#mask{display:none}main{margin:0;padding:0}.doc{break-before:page}figure,table{break-inside:avoid}}
+</style></head><body><header><button id="menu" aria-controls="toc" aria-expanded="true">☰ 目录</button><b>AI 的工程化应用 · 大学生版</b><span id="pos">8 篇教程</span><button id="font" aria-pressed="false">字号 ＋</button><div id="bar"></div></header><div id="mask"></div><aside id="toc"><div class="brand">教程 · 8 篇</div><div class="grp">上篇 · 看地图</div>
+<details class="d"><summary><a href="#doc1">第 1 篇 · 总览：从会聊天到会做事</a></summary><div class="sub">
+<a class="h2" href="#s1-1-前提边界">前提边界</a>
+<a class="h2" href="#s1-2-一-原理-六种范式各管什么">一、原理 · 六种范式各管什么</a>
+<a class="h3" href="#s1-3-1-1-术语密度上升-说明人负责的范围在逐层外扩">1.1 术语密度上升，说明人负责的范围在逐层外扩</a>
+<a class="h3" href="#s1-4-1-2-六级对象卡-六层各管什么-各不管什么">1.2 六级对象卡：六层各管什么、各不管什么</a>
+<a class="h3" href="#s1-5-1-3-叠加不是替代-新层不会让旧层作废">1.3 叠加不是替代：新层不会让旧层作废</a>
+<a class="h3" href="#s1-6-1-4-一图看全-六层各管一个对象-失手时各查一">1.4 一图看全：六层各管一个对象，失手时各查一处</a>
+<a class="h2" href="#s1-7-二-逻辑-地图背后的三条关系">二、逻辑 · 地图背后的三条关系</a>
+<a class="h3" href="#s1-8-2-1-对象关系-上层建立在下层之上">2.1 对象关系：上层建立在下层之上</a>
+<a class="h3" href="#s1-9-2-2-度量关系-任务复杂度决定搭到第几层">2.2 度量关系：任务复杂度决定搭到第几层</a>
+<a class="h3" href="#s1-10-2-3-代价关系-每上一层-多一类风险">2.3 代价关系：每上一层，多一类风险</a>
+<a class="h3" href="#s1-11-2-4-方法-判层三问问到能停为止">2.4 方法：判层三问问到能停为止</a>
+<a class="h2" href="#s1-12-三-工程-给一个校园任务定位">三、工程 · 给一个校园任务定位</a>
+<a class="h2" href="#s1-13-四-案例-毕设选题助手-三个角色跑两分钟-不如一">四、案例 · 毕设选题助手：三个角色跑两分钟，不如一份手册</a>
+<a class="h3" href="#s1-14-4-1-卡点不在协作-在资料">4.1 卡点不在协作，在资料</a>
+<a class="h3" href="#s1-15-4-2-改动只做了一件事-把资料整理成手册">4.2 改动只做了一件事：把资料整理成手册</a>
+<a class="h3" href="#s1-16-4-3-复测-先看能不能对上手册">4.3 复测：先看能不能对上手册</a>
+<a class="h3" href="#s1-17-4-4-可迁移的三步">4.4 可迁移的三步</a>
+<a class="h2" href="#s1-18-本章判断">本章判断</a>
+<a class="h2" href="#s1-19-练习">练习</a>
+<a class="h2" href="#s1-20-核验标准">核验标准</a>
+<a class="h2" href="#s1-21-关键术语">关键术语</a>
+</div></details>
+<div class="grp">中篇 · 逐层解剖</div>
+<details class="d"><summary><a href="#doc2">第 2 篇 · 提示词工程：把一次指令调到稳定</a></summary><div class="sub">
+<a class="h2" href="#s2-1-前提边界">前提边界</a>
+<a class="h2" href="#s2-2-一-原理-提示词到底在管什么">一、原理 · 提示词到底在管什么</a>
+<a class="h3" href="#s2-3-1-1-模型不是数据库-它按你的话激活已有能力">1.1 模型不是数据库，它按你的话激活已有能力</a>
+<a class="h3" href="#s2-4-1-2-一条稳定指令的五个部件">1.2 一条稳定指令的五个部件</a>
+<a class="h3" href="#s2-5-1-3-提示词的边界-它能做三件事-不能做三件事">1.3 提示词的边界：它能做三件事，不能做三件事</a>
+<a class="h3" href="#s2-6-1-4-一图看全-五个部件各自把输出往中间收一点">1.4 一图看全：五个部件各自把输出往中间收一点</a>
+<a class="h2" href="#s2-7-二-逻辑-把模糊需求翻译成可检查的条件">二、逻辑 · 把模糊需求翻译成可检查的条件</a>
+<a class="h3" href="#s2-8-2-1-每一条要求都要能回答-怎么判断做到了">2.1 每一条要求都要能回答“怎么判断做到了”</a>
+<a class="h3" href="#s2-9-2-2-示例比形容词有效">2.2 示例比形容词有效</a>
+<a class="h3" href="#s2-10-2-3-约束要写数值或可判定的条件">2.3 约束要写数值或可判定的条件</a>
+<a class="h3" href="#s2-11-2-4-方法-把-我想要-翻译成-可检查-的四步">2.4 方法：把“我想要”翻译成“可检查”的四步</a>
+<a class="h2" href="#s2-12-三-工程-把一条改写指令从一句话调到稳定">三、工程 · 把一条改写指令从一句话调到稳定</a>
+<a class="h2" href="#s2-13-四-案例-一段课程笔记的三版改写">四、案例 · 一段课程笔记的三版改写</a>
+<a class="h3" href="#s2-14-4-1-第二版为什么更糟">4.1 第二版为什么更糟</a>
+<a class="h3" href="#s2-15-4-2-第三版改了什么">4.2 第三版改了什么</a>
+<a class="h3" href="#s2-16-4-3-复测-换一个模型再跑">4.3 复测：换一个模型再跑</a>
+<a class="h3" href="#s2-17-4-4-可迁移的三步">4.4 可迁移的三步</a>
+<a class="h2" href="#s2-18-本章判断">本章判断</a>
+<a class="h2" href="#s2-19-练习">练习</a>
+<a class="h2" href="#s2-20-核验标准">核验标准</a>
+<a class="h2" href="#s2-21-关键术语">关键术语</a>
+</div></details>
+<details class="d"><summary><a href="#doc3">第 3 篇 · 上下文工程：给模型看什么</a></summary><div class="sub">
+<a class="h2" href="#s3-1-前提边界">前提边界</a>
+<a class="h2" href="#s3-2-一-原理-上下文是一张有预算的桌面">一、原理 · 上下文是一张有预算的桌面</a>
+<a class="h3" href="#s3-3-1-1-上下文窗口是一张有预算的桌面">1.1 上下文窗口是一张有预算的桌面</a>
+<a class="h3" href="#s3-4-1-2-上下文由哪些部分组成">1.2 上下文由哪些部分组成</a>
+<a class="h3" href="#s3-5-1-3-上下文工程的三条边界">1.3 上下文工程的三条边界</a>
+<a class="h3" href="#s3-6-1-4-一图看全-上下文的八个格子-各有写入者-">1.4 一图看全：上下文的八个格子，各有写入者，也各有漏法</a>
+<a class="h2" href="#s3-7-二-逻辑-最小高信号集与信息治理">二、逻辑 · 最小高信号集与信息治理</a>
+<a class="h3" href="#s3-8-2-1-最小高信号集-删到只留必需">2.1 最小高信号集：删到只留必需</a>
+<a class="h3" href="#s3-9-2-2-上下文腐化-旧错误会污染新任务">2.2 上下文腐化：旧错误会污染新任务</a>
+<a class="h3" href="#s3-10-2-3-信息治理四个动作">2.3 信息治理四个动作</a>
+<a class="h3" href="#s3-11-2-4-方法-最小高信号集的四步裁剪">2.4 方法：最小高信号集的四步裁剪</a>
+<a class="h2" href="#s3-12-三-工程-做一个能查政策的学生助手">三、工程 · 做一个能查政策的学生助手</a>
+<a class="h2" href="#s3-13-四-案例-术语表为什么一次都没被用上">四、案例 · 术语表为什么一次都没被用上</a>
+<a class="h3" href="#s3-14-4-1-配置里写了-为什么模型没看到">4.1 配置里写了，为什么模型没看到</a>
+<a class="h3" href="#s3-15-4-2-改动的落点-把注入收进一个函数">4.2 改动的落点：把注入收进一个函数</a>
+<a class="h3" href="#s3-16-4-3-复测-清单法先于内容优化">4.3 复测：清单法先于内容优化</a>
+<a class="h3" href="#s3-17-4-4-可迁移的三步">4.4 可迁移的三步</a>
+<a class="h2" href="#s3-18-本章判断">本章判断</a>
+<a class="h2" href="#s3-19-练习">练习</a>
+<a class="h2" href="#s3-20-核验标准">核验标准</a>
+<a class="h2" href="#s3-21-关键术语">关键术语</a>
+</div></details>
+<details class="d"><summary><a href="#doc4">第 4 篇 · 智能体工程：让模型自己调用工具</a></summary><div class="sub">
+<a class="h2" href="#s4-1-前提边界">前提边界</a>
+<a class="h2" href="#s4-2-一-原理-智能体到底新在哪">一、原理 · 智能体到底新在哪</a>
+<a class="h3" href="#s4-3-1-1-从生成文本到调用工具">1.1 从生成文本到调用工具</a>
+<a class="h3" href="#s4-4-1-2-智能体层只管三件事">1.2 智能体层只管三件事</a>
+<a class="h3" href="#s4-5-1-3-智能体层的边界">1.3 智能体层的边界</a>
+<a class="h3" href="#s4-6-1-4-一图看全-模型看的是工具说明-不是代码">1.4 一图看全：模型看的是工具说明，不是代码</a>
+<a class="h2" href="#s4-7-二-逻辑-工具是手脚-描述是说明书">二、逻辑 · 工具是手脚，描述是说明书</a>
+<a class="h3" href="#s4-8-2-1-工具选得对不对-取决于说明写得清不清">2.1 工具选得对不对，取决于说明写得清不清</a>
+<a class="h3" href="#s4-9-2-2-观察环节要如实返回">2.2 观察环节要如实返回</a>
+<a class="h3" href="#s4-10-2-3-用任务完成率验收">2.3 用任务完成率验收</a>
+<a class="h3" href="#s4-11-2-4-方法-把业务动作封装成工具的四步">2.4 方法：把业务动作封装成工具的四步</a>
+<a class="h2" href="#s4-12-三-工程-做一个能查课表的对话助手">三、工程 · 做一个能查课表的对话助手</a>
+<a class="h2" href="#s4-13-四-案例-一句流畅的假话-工具报错被吞掉之后">四、案例 · 一句流畅的假话：工具报错被吞掉之后</a>
+<a class="h3" href="#s4-14-4-1-假话是怎么来的">4.1 假话是怎么来的</a>
+<a class="h3" href="#s4-15-4-2-改动只有两处">4.2 改动只有两处</a>
+<a class="h3" href="#s4-16-4-3-复测-先断接口-再看回答">4.3 复测：先断接口，再看回答</a>
+<a class="h3" href="#s4-17-4-4-可迁移的三步">4.4 可迁移的三步</a>
+<a class="h2" href="#s4-18-本章判断">本章判断</a>
+<a class="h2" href="#s4-19-练习">练习</a>
+<a class="h2" href="#s4-20-核验标准">核验标准</a>
+<a class="h2" href="#s4-21-关键术语">关键术语</a>
+</div></details>
+<details class="d"><summary><a href="#doc5">第 5 篇 · 驾驭工程：给智能体搭一个稳定的壳</a></summary><div class="sub">
+<a class="h2" href="#s5-1-前提边界">前提边界</a>
+<a class="h2" href="#s5-2-一-原理-为什么需要一个壳">一、原理 · 为什么需要一个壳</a>
+<a class="h3" href="#s5-3-1-1-能力不只取决于模型多聪明">1.1 能力不只取决于模型多聪明</a>
+<a class="h3" href="#s5-4-1-2-语言说服不可靠-代码强制才可靠">1.2 语言说服不可靠，代码强制才可靠</a>
+<a class="h3" href="#s5-5-1-3-驾驭层的边界">1.3 驾驭层的边界</a>
+<a class="h3" href="#s5-6-1-4-一图看全-壳的五层-每层拿掉会怎样">1.4 一图看全：壳的五层，每层拿掉会怎样</a>
+<a class="h2" href="#s5-7-二-逻辑-三道闸门与响亮失败">二、逻辑 · 三道闸门与响亮失败</a>
+<a class="h3" href="#s5-8-2-1-三道闸门-运行前-运行中-运行后">2.1 三道闸门：运行前、运行中、运行后</a>
+<a class="h3" href="#s5-9-2-2-响亮失败-宁可报错-不要假装成功">2.2 响亮失败：宁可报错，不要假装成功</a>
+<a class="h3" href="#s5-10-2-3-校验要放在解析之前">2.3 校验要放在解析之前</a>
+<a class="h3" href="#s5-11-2-4-方法-把一条柔性约束改成刚性约束的五步">2.4 方法：把一条柔性约束改成刚性约束的五步</a>
+<a class="h2" href="#s5-12-三-工程-给课表助手加三道闸门">三、工程 · 给课表助手加三道闸门</a>
+<a class="h2" href="#s5-13-四-案例-查询成功-四个字-让一整天没课看起来正">四、案例 · “查询成功”四个字，让一整天没课看起来正常</a>
+<a class="h3" href="#s5-14-4-1-静默降级为什么危险">4.1 静默降级为什么危险</a>
+<a class="h3" href="#s5-15-4-2-改动的落点-错误要能走到用户眼前">4.2 改动的落点：错误要能走到用户眼前</a>
+<a class="h3" href="#s5-16-4-3-复测-拔掉护栏看复发">4.3 复测：拔掉护栏看复发</a>
+<a class="h3" href="#s5-17-4-4-可迁移的三步">4.4 可迁移的三步</a>
+<a class="h2" href="#s5-18-本章判断">本章判断</a>
+<a class="h2" href="#s5-19-练习">练习</a>
+<a class="h2" href="#s5-20-核验标准">核验标准</a>
+<a class="h2" href="#s5-21-关键术语">关键术语</a>
+</div></details>
+<details class="d"><summary><a href="#doc6">第 6 篇 · 循环工程：让目标—执行—反馈—修正自转</a></summary><div class="sub">
+<a class="h2" href="#s6-1-前提边界">前提边界</a>
+<a class="h2" href="#s6-2-一-原理-没有反馈的循环只是更贵的重试">一、原理 · 没有反馈的循环只是更贵的重试</a>
+<a class="h3" href="#s6-3-1-1-一次做不对是常态">1.1 一次做不对是常态</a>
+<a class="h3" href="#s6-4-1-2-循环的基本形态">1.2 循环的基本形态</a>
+<a class="h3" href="#s6-5-1-3-三态区分-继续-完成-无法继续">1.3 三态区分：继续、完成、无法继续</a>
+<a class="h3" href="#s6-6-1-4-边界-循环不制造正确-只逼近正确">1.4 边界：循环不制造正确，只逼近正确</a>
+<a class="h3" href="#s6-7-1-4-一图看全-一本账-四条上限-三个出口">1.4 一图看全：一本账、四条上限、三个出口</a>
+<a class="h2" href="#s6-8-二-逻辑-循环设计的七问">二、逻辑 · 循环设计的七问</a>
+<a class="h3" href="#s6-9-2-4-方法-把七问落成数值和条件">2.4 方法：把七问落成数值和条件</a>
+<a class="h2" href="#s6-10-三-工程-每周自动整理一次作业反馈">三、工程 · 每周自动整理一次作业反馈</a>
+<a class="h2" href="#s6-11-四-案例-一个晚上烧完调用额度-没有停止条件的循">四、案例 · 一个晚上烧完调用额度：没有停止条件的循环</a>
+<a class="h3" href="#s6-12-4-1-卡点不在代码质量">4.1 卡点不在代码质量</a>
+<a class="h3" href="#s6-13-4-2-改动-给循环装上上限和出口">4.2 改动：给循环装上上限和出口</a>
+<a class="h3" href="#s6-14-4-3-复测-故意让它失败">4.3 复测：故意让它失败</a>
+<a class="h3" href="#s6-15-4-4-可迁移的三步">4.4 可迁移的三步</a>
+<a class="h2" href="#s6-16-本章判断">本章判断</a>
+<a class="h2" href="#s6-17-练习">练习</a>
+<a class="h2" href="#s6-18-核验标准">核验标准</a>
+<a class="h2" href="#s6-19-关键术语">关键术语</a>
+</div></details>
+<details class="d"><summary><a href="#doc7">第 7 篇 · 图工程：当任务涉及大量关系时</a></summary><div class="sub">
+<a class="h2" href="#s7-1-前提边界">前提边界</a>
+<a class="h2" href="#s7-2-一-原理-图的价值在把组织显式化">一、原理 · 图的价值在把组织显式化</a>
+<a class="h3" href="#s7-3-1-1-多个不可靠的节点连起来-不会自动变可靠">1.1 多个不可靠的节点连起来，不会自动变可靠</a>
+<a class="h3" href="#s7-4-1-2-四个基本原语">1.2 四个基本原语</a>
+<a class="h3" href="#s7-5-1-3-边界-图不制造可靠性">1.3 边界：图不制造可靠性</a>
+<a class="h3" href="#s7-6-1-4-一图看全-四个原语加一个检查点-拼成一张">1.4 一图看全：四个原语加一个检查点，拼成一张可追责的图</a>
+<a class="h2" href="#s7-7-二-逻辑-四种编排模式与五类故障">二、逻辑 · 四种编排模式与五类故障</a>
+<a class="h3" href="#s7-8-2-1-四种编排模式">2.1 四种编排模式</a>
+<a class="h3" href="#s7-9-2-2-五类常见故障">2.2 五类常见故障</a>
+<a class="h3" href="#s7-10-2-3-护栏在引擎层生效">2.3 护栏在引擎层生效</a>
+<a class="h3" href="#s7-11-2-4-方法-按协作形状选模式-再给每条边配验证">2.4 方法：按协作形状选模式，再给每条边配验证</a>
+<a class="h2" href="#s7-12-三-工程-把小组项目画成一张状态图">三、工程 · 把小组项目画成一张状态图</a>
+<a class="h2" href="#s7-13-四-案例-三个角色写报告-两个人在改-一个人在传">四、案例 · 三个角色写报告：两个人在改，一个人在传话</a>
+<a class="h3" href="#s7-14-4-1-两类故障叠在一起">4.1 两类故障叠在一起</a>
+<a class="h3" href="#s7-15-4-2-改动-全局状态-唯一修改者-检查点">4.2 改动：全局状态、唯一修改者、检查点</a>
+<a class="h3" href="#s7-16-4-3-复测-能不能追到依据">4.3 复测：能不能追到依据</a>
+<a class="h3" href="#s7-17-4-4-可迁移的三步">4.4 可迁移的三步</a>
+<a class="h2" href="#s7-18-本章判断">本章判断</a>
+<a class="h2" href="#s7-19-练习">练习</a>
+<a class="h2" href="#s7-20-核验标准">核验标准</a>
+<a class="h2" href="#s7-21-关键术语">关键术语</a>
+</div></details>
+<div class="grp">下篇 · 回到选择</div>
+<details class="d"><summary><a href="#doc8">第 8 篇 · 选型跃迁：从会用到会选</a></summary><div class="sub">
+<a class="h2" href="#s8-1-前提边界">前提边界</a>
+<a class="h2" href="#s8-2-一-原理-最小必要结构">一、原理 · 最小必要结构</a>
+<a class="h3" href="#s8-3-1-1-判层三问-先问任务-再问层">1.1 判层三问：先问任务，再问层</a>
+<a class="h3" href="#s8-4-1-2-能一个提示词解决-就别搭上下文系统">1.2 能一个提示词解决，就别搭上下文系统</a>
+<a class="h3" href="#s8-5-1-3-每上一层-新增一类风险">1.3 每上一层，新增一类风险</a>
+<a class="h3" href="#s8-6-1-4-一图看全-每上一层-得到什么-付出什么-">1.4 一图看全：每上一层，得到什么、付出什么、新增什么风险</a>
+<a class="h2" href="#s8-7-二-逻辑-从失败点倒推-按代价做决定">二、逻辑 · 从失败点倒推，按代价做决定</a>
+<a class="h3" href="#s8-8-2-1-从失败点倒推层级">2.1 从失败点倒推层级</a>
+<a class="h3" href="#s8-9-2-2-四条可自查的指标">2.2 四条可自查的指标</a>
+<a class="h3" href="#s8-10-2-3-人的位置在哪里">2.3 人的位置在哪里</a>
+<a class="h3" href="#s8-11-2-4-方法-五步体检-输出一页纸">2.4 方法：五步体检，输出一页纸</a>
+<a class="h2" href="#s8-12-三-工程-给四个校园任务做范式体检">三、工程 · 给四个校园任务做范式体检</a>
+<a class="h2" href="#s8-13-四-案例-写周报搭了三个智能体-过度工程的账单">四、案例 · 写周报搭了三个智能体：过度工程的账单</a>
+<a class="h3" href="#s8-14-4-1-为什么搭了三个节点">4.1 为什么搭了三个节点</a>
+<a class="h3" href="#s8-15-4-2-账单怎么算">4.2 账单怎么算</a>
+<a class="h3" href="#s8-16-4-3-改动-拆到最小必要结构">4.3 改动：拆到最小必要结构</a>
+<a class="h3" href="#s8-17-4-4-可迁移的三步">4.4 可迁移的三步</a>
+<a class="h2" href="#s8-18-本章判断">本章判断</a>
+<a class="h2" href="#s8-19-练习">练习</a>
+<a class="h2" href="#s8-20-核验标准">核验标准</a>
+<a class="h2" href="#s8-21-关键术语">关键术语</a>
+</div></details></aside><main><article>
+<div class="hero"><div class="k">AI 的工程化应用 · 专题教程 · 大学生版</div><h1>从会聊天<br><em>到会做事</em></h1><p>钟广锐 · 嘉应学院 · GIS / 遥感工程 × 系统与 AI 业务架构</p><p class="meta">六级工程范式 · 八篇 · 面向地方高校信息相关专业学生</p></div>
+<section class="doc" id="doc1"><div class="doc-h"><span class="no">01</span><h2>第 1 篇 · 总览：从会聊天到会做事</h2></div><div class="doc-body"><p>大模型进入课堂的速度，比课程大纲更新得快。2023 年大家讨论的是怎么问得更好，2025 年开始讨论该给模型看什么，2026 年又出现了驾驭、循环、图这些词。术语越来越多，学生最常见的困惑反而不是没听过，而是三件事：手上这个任务该用到哪一层？自己卡在哪一层？搭错了会怎样？</p>
+<p>本篇给出一张能定位的地图。后面七篇沿着这张图逐层展开。</p>
+<h2 id="s1-1-前提边界">前提边界</h2>
+<ul><li>本教程讨论大模型应用的工程化，不讨论模型训练与算法原理。想学微调、预训练，那属于另一门课。</li><li>术语与工具的快照截至 2026 年 10 月。工具会换代，判断框架不会。正文只写判断，不追工具版本。</li><li>面向地方高校信息相关专业学生：会一门编程语言，用过聊天框，没有生产项目经验。</li><li>案例以校园与课程场景为主，企业案例只作对照，不要求复现。</li></ul>
+<h2 id="s1-2-一-原理-六种范式各管什么">一、原理 · 六种范式各管什么</h2>
+<h3 id="s1-3-1-1-术语密度上升-说明人负责的范围在逐层外扩">1.1 术语密度上升，说明人负责的范围在逐层外扩</h3>
+<p>2023 年上半年，讨论的焦点是如何写好提示词；同年年底，智能体成为热点；2025 年年中，上下文工程开始被系统讨论；2025 年底到 2026 年初，驾驭工程成文；2026 年年中，循环工程进入视野；2026 年下半年，图工程被提出来做系统级组织。</p>
+<p>这些词不是同时冒出来的，而是每隔一段时间多一个。把它们排在一起，能看到一条线：每多一种范式，人负责的范围就往外扩一圈。一开始只管一句话怎么写，后来管模型看到什么，再后来管它能调用什么工具、在什么环境里运行、能不能自己发现错误，最后管多个角色如何协作。</p>
+<p>判断自己处在哪一层，不必数自己学过多少技巧，只需观察一件事：<strong>失败的时候，你回头检查的是哪一处。</strong> 检查这句话怎么写，在提示词层；检查给的资料对不对，在上下文层；检查工具和流程，在智能体层；检查验证和停止条件，在循环层。</p>
+<figure>
+<svg viewBox="0 0 680 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="六级范式台阶与三段跃迁">
+<rect width="680" height="270" fill="#f7fbfc"/>
+<rect x="24" y="206" width="96" height="0" rx="7" fill="#e3f2f0" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="72" y="230" font-size="13" fill="#17384c" text-anchor="middle" font-weight="bold">提示词</text>
+<text x="72" y="248" font-size="10" fill="#6b8494" text-anchor="middle">Prompt</text>
+<rect x="132" y="180" width="96" height="26" rx="7" fill="#e3f2f0" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="180" y="204" font-size="13" fill="#17384c" text-anchor="middle" font-weight="bold">上下文</text>
+<text x="180" y="222" font-size="10" fill="#6b8494" text-anchor="middle">Context</text>
+<rect x="240" y="154" width="96" height="52" rx="7" fill="#dbe9f7" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="288" y="178" font-size="13" fill="#17384c" text-anchor="middle" font-weight="bold">智能体</text>
+<text x="288" y="196" font-size="10" fill="#6b8494" text-anchor="middle">Agent</text>
+<rect x="348" y="128" width="96" height="78" rx="7" fill="#dbe9f7" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="396" y="152" font-size="13" fill="#17384c" text-anchor="middle" font-weight="bold">驾驭</text>
+<text x="396" y="170" font-size="10" fill="#6b8494" text-anchor="middle">Harness</text>
+<rect x="456" y="102" width="96" height="104" rx="7" fill="#f6ecd4" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="504" y="126" font-size="13" fill="#17384c" text-anchor="middle" font-weight="bold">循环</text>
+<text x="504" y="144" font-size="10" fill="#6b8494" text-anchor="middle">Loop</text>
+<rect x="564" y="76" width="96" height="130" rx="7" fill="#f6ecd4" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="612" y="100" font-size="13" fill="#17384c" text-anchor="middle" font-weight="bold">图</text>
+<text x="612" y="118" font-size="10" fill="#6b8494" text-anchor="middle">Graph</text>
+<path d="M24 228 L24 236 L228 236 L228 228" fill="none" stroke="#00796c" stroke-width="1.6"/>
+<text x="126.0" y="254" font-size="12" fill="#00796c" text-anchor="middle" font-weight="bold">能回答</text>
+<path d="M240 228 L240 236 L444 236 L444 228" fill="none" stroke="#2f6fb0" stroke-width="1.6"/>
+<text x="342.0" y="254" font-size="12" fill="#2f6fb0" text-anchor="middle" font-weight="bold">能执行</text>
+<path d="M456 228 L456 236 L660 236 L660 228" fill="none" stroke="#b07d1f" stroke-width="1.6"/>
+<text x="558.0" y="254" font-size="12" fill="#b07d1f" text-anchor="middle" font-weight="bold">能决策</text>
+<text x="340" y="18" font-size="12" fill="#6b8494" text-anchor="middle">失败时回头看哪一处，就在哪一层</text>
+</svg>
+<figcaption>图 1-1　六级范式台阶与三段跃迁</figcaption>
+</figure>
+<h3 id="s1-4-1-2-六级对象卡-六层各管什么-各不管什么">1.2 六级对象卡：六层各管什么、各不管什么</h3>
+<table>
+<tr><th>层级</th><th>控制对象</th><th>一句话理解</th><th>它明确不解决</th></tr>
+<tr><td>提示词 Prompt</td><td>指令表达</td><td>让模型正确理解这一次任务</td><td>资料缺失、执行动作、跨轮状态</td></tr>
+<tr><td>上下文 Context</td><td>信息状态</td><td>决定模型此刻看到什么</td><td>权限、验证、持续迭代</td></tr>
+<tr><td>智能体 Agent</td><td>行动能力</td><td>让模型调用工具完成任务</td><td>边界失控、错误静默</td></tr>
+<tr><td>驾驭 Harness</td><td>运行环境与验证</td><td>规定允许做什么、做完怎么验</td><td>跨时间的收敛</td></tr>
+<tr><td>循环 Loop</td><td>时间与反馈</td><td>让系统自己发现不对并修正</td><td>多角色协作与责任归属</td></tr>
+<tr><td>图 Graph</td><td>协作拓扑</td><td>把多个角色组织成可追踪的状态图</td><td>不制造可靠性，只暴露它</td></tr>
+</table>
+<p>把六层按职责再合一次，得到三段跃迁：</p>
+<table>
+<tr><th>段</th><th>包含</th><th>人负责什么</th><th>没到这段的典型表现</th></tr>
+<tr><td>能回答</td><td>提示词 + 上下文</td><td>把指令写准，把资料给对</td><td>换一种问法答案明显不同；资料不足时编造内容</td></tr>
+<tr><td>能执行</td><td>智能体 + 驾驭</td><td>给工具、划权限、留人工检查点</td><td>只生成文字不干活；敢执行却不敢放权</td></tr>
+<tr><td>能决策</td><td>循环 + 图</td><td>定目标、定停止条件、定责任</td><td>每一步都要人推；模型说完成了却没有证据</td></tr>
+</table>
+<h3 id="s1-5-1-3-叠加不是替代-新层不会让旧层作废">1.3 叠加不是替代：新层不会让旧层作废</h3>
+<p>“提示词已经过时”这类说法不准确。新层不是替代旧层，而是叠加在旧层之上。驾驭层做得再成熟，提示词写得粗糙仍然会出错；图工程再复杂，底层上下文给错资料照样错。六种范式像一栋楼的地基与楼层，越往上越依赖底层。</p>
+<p>这个判断还有一个用处：遇到新词时不必焦虑。先问它控制的对象是什么、和已有几层是什么关系，大多数新词都能落回这张图里。</p>
+<figure>
+<svg viewBox="0 0 680 316" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="六层剖面：控制对象与失手时回头看的地方">
+<rect width="680" height="316" fill="#f7fbfc"/>
+<line x1="34" y1="292" x2="34" y2="46" stroke="#5f7887" stroke-width="1.4"/><path d="M37.3 53.3 L34 46 L30.7 53.3" fill="none" stroke="#5f7887" stroke-width="1.4"/>
+<text x="44" y="22" font-size="9.5" fill="#5f7887" text-anchor="start">依赖方向：自下而上</text>
+<rect x="52" y="44" width="86" height="36" rx="7" fill="#f6ecd4" stroke="#a8741a" stroke-width="1.4"/>
+<text x="95" y="67" font-size="12" fill="#17384c" text-anchor="middle" font-weight="bold">图</text>
+<rect x="146" y="44" width="180" height="36" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="236" y="67" font-size="10.5" fill="#17384c" text-anchor="middle">协作拓扑</text>
+<rect x="334" y="44" width="330" height="36" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="499" y="67" font-size="10.5" fill="#17384c" text-anchor="middle">查状态归谁改、哪一版最新</text>
+<rect x="52" y="86" width="86" height="36" rx="7" fill="#f6ecd4" stroke="#a8741a" stroke-width="1.4"/>
+<text x="95" y="109" font-size="12" fill="#17384c" text-anchor="middle" font-weight="bold">循环</text>
+<rect x="146" y="86" width="180" height="36" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="236" y="109" font-size="10.5" fill="#17384c" text-anchor="middle">时间与反馈</text>
+<rect x="334" y="86" width="330" height="36" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="499" y="109" font-size="10.5" fill="#17384c" text-anchor="middle">查停止条件、轮次与账本</text>
+<rect x="52" y="128" width="86" height="36" rx="7" fill="#dbe9f7" stroke="#2f6fb0" stroke-width="1.4"/>
+<text x="95" y="151" font-size="12" fill="#17384c" text-anchor="middle" font-weight="bold">驾驭</text>
+<rect x="146" y="128" width="180" height="36" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="236" y="151" font-size="10.5" fill="#17384c" text-anchor="middle">运行环境与验证</text>
+<rect x="334" y="128" width="330" height="36" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="499" y="151" font-size="10.5" fill="#17384c" text-anchor="middle">查日志、校验与审批点</text>
+<rect x="52" y="170" width="86" height="36" rx="7" fill="#dbe9f7" stroke="#2f6fb0" stroke-width="1.4"/>
+<text x="95" y="193" font-size="12" fill="#17384c" text-anchor="middle" font-weight="bold">智能体</text>
+<rect x="146" y="170" width="180" height="36" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="236" y="193" font-size="10.5" fill="#17384c" text-anchor="middle">行动能力</text>
+<rect x="334" y="170" width="330" height="36" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="499" y="193" font-size="10.5" fill="#17384c" text-anchor="middle">查调了哪个工具、参数是什么</text>
+<rect x="52" y="212" width="86" height="36" rx="7" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="95" y="235" font-size="12" fill="#17384c" text-anchor="middle" font-weight="bold">上下文</text>
+<rect x="146" y="212" width="180" height="36" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="236" y="235" font-size="10.5" fill="#17384c" text-anchor="middle">信息状态</text>
+<rect x="334" y="212" width="330" height="36" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="499" y="235" font-size="10.5" fill="#17384c" text-anchor="middle">翻给的资料：版本、有没有传进去</text>
+<rect x="52" y="254" width="86" height="36" rx="7" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="95" y="277" font-size="12" fill="#17384c" text-anchor="middle" font-weight="bold">提示词</text>
+<rect x="146" y="254" width="180" height="36" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="236" y="277" font-size="10.5" fill="#17384c" text-anchor="middle">指令表达</text>
+<rect x="334" y="254" width="330" height="36" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="499" y="277" font-size="10.5" fill="#17384c" text-anchor="middle">重读那句话：缺了哪个部件</text>
+<text x="340" y="308" font-size="11" fill="#5f7887" text-anchor="middle">补层自下而上：下层不扎实，上层搭得越漂亮，故障越贵</text>
+</svg>
+<figcaption>图 1-2　六层剖面：各管一个对象，失手时各查一处</figcaption>
+</figure>
+<h3 id="s1-6-1-4-一图看全-六层各管一个对象-失手时各查一">1.4 一图看全：六层各管一个对象，失手时各查一处</h3>
+<p>把六层画成剖面，每一层只回答两个问题：它控制什么对象，失手时人回头检查哪里。提示词层失手，人会重读那句话；上下文层失手，人会去翻给的资料；智能体层失手，人会去看调用了哪个工具、参数填了什么；驾驭层失手，人会查日志和校验；循环层失手，人会看停止条件与轮次；图层失手，人会查状态归谁改。这张剖面还有一个方向：越往上，越依赖下面的层，补层要自下而上。</p>
+<h2 id="s1-7-二-逻辑-地图背后的三条关系">二、逻辑 · 地图背后的三条关系</h2>
+<h3 id="s1-8-2-1-对象关系-上层建立在下层之上">2.1 对象关系：上层建立在下层之上</h3>
+<p>提示词是上下文的一部分，系统提示本身就是一段指令；上下文是智能体的输入；智能体的行动环境由驾驭定义；驾驭之上的持续迭代构成循环；多个循环体之间的协作构成图。向上搭建之前，先确认下层是否扎实。</p>
+<h3 id="s1-9-2-2-度量关系-任务复杂度决定搭到第几层">2.2 度量关系：任务复杂度决定搭到第几层</h3>
+<table>
+<tr><th>任务类型</th><th>起步层</th><th>理由</th></tr>
+<tr><td>单轮问答、改写、翻译</td><td>提示词</td><td>一次生成可以完成</td></tr>
+<tr><td>需要查资料回答</td><td>加上下文</td><td>模型不知道此刻没给它的东西</td></tr>
+<tr><td>要操作外部系统</td><td>加智能体</td><td>需要调用工具才能完成</td></tr>
+<tr><td>要稳定、可验收、能无人值守</td><td>加驾驭</td><td>需要边界与验证</td></tr>
+<tr><td>长时运行、自动修正</td><td>加循环</td><td>需要反馈信号与停止条件</td></tr>
+<tr><td>多角色、并行、审批</td><td>加图</td><td>需要显式协作拓扑</td></tr>
+</table>
+<h3 id="s1-10-2-3-代价关系-每上一层-多一类风险">2.3 代价关系：每上一层，多一类风险</h3>
+<p>上层带来能力，也带来新的失败方式：上下文会腐化，智能体会越权，循环会变成烧钱的重试，图会出现责任含混。搭层之前先想清楚要付出什么代价，这比会用什么框架更重要。</p>
+<figure>
+<svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="判层三问：问到能停为止">
+<rect width="680" height="300" fill="#f7fbfc"/>
+<rect x="16" y="30" width="196" height="170" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<circle cx="40" cy="50" r="10" fill="#00796c"/><text x="40" y="54" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">1</text>
+<text x="58" y="55" font-size="11" fill="#17384c" text-anchor="start" font-weight="bold">核心动作是什么</text>
+<text x="32" y="82" font-size="10" fill="#17384c" text-anchor="start">· 单轮生成</text>
+<text x="32" y="104" font-size="10" fill="#17384c" text-anchor="start">· 查资料</text>
+<text x="32" y="126" font-size="10" fill="#17384c" text-anchor="start">· 调工具办事</text>
+<text x="32" y="148" font-size="10" fill="#17384c" text-anchor="start">· 持续迭代</text>
+<text x="32" y="170" font-size="10" fill="#17384c" text-anchor="start">· 多角色协作</text>
+<text x="32" y="192" font-size="10" fill="#00796c" text-anchor="start" font-weight="bold">→ 起步层</text>
+<rect x="242" y="30" width="196" height="170" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<circle cx="266" cy="50" r="10" fill="#00796c"/><text x="266" y="54" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">2</text>
+<text x="284" y="55" font-size="11" fill="#17384c" text-anchor="start" font-weight="bold">失败一次会怎样</text>
+<text x="258" y="84" font-size="10" fill="#17384c" text-anchor="start">轻：重来即可</text>
+<text x="258" y="104" font-size="9.5" fill="#00796c" text-anchor="start">→ 不加闸门</text>
+<text x="258" y="132" font-size="10" fill="#17384c" text-anchor="start">重：有实际损失</text>
+<text x="258" y="152" font-size="9.5" fill="#00796c" text-anchor="start">→ 加驾驭与人工点</text>
+<rect x="468" y="30" width="196" height="170" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<circle cx="492" cy="50" r="10" fill="#00796c"/><text x="492" y="54" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">3</text>
+<text x="510" y="55" font-size="11" fill="#17384c" text-anchor="start" font-weight="bold">值不值得搭</text>
+<text x="484" y="86" font-size="10" fill="#17384c" text-anchor="start">维护成本 vs 收益</text>
+<text x="484" y="110" font-size="9.5" fill="#00796c" text-anchor="start">→ 停在哪层</text>
+<text x="484" y="134" font-size="9.5" fill="#00796c" text-anchor="start">→ 还是往上搭</text>
+<line x1="214" y1="112" x2="238" y2="112" stroke="#00796c" stroke-width="1.8"/><path d="M230.7 115.3 L238 112 L230.7 108.7" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<line x1="440" y1="112" x2="464" y2="112" stroke="#00796c" stroke-width="1.8"/><path d="M456.7 115.3 L464 112 L456.7 108.7" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<rect x="16" y="218" width="648" height="56" rx="7" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="30" y="240" font-size="10" fill="#00796c" text-anchor="start" font-weight="bold">写成一句话</text>
+<text x="30" y="262" font-size="10" fill="#17384c" text-anchor="start">这个任务做到第 N 层，因为……；再往上要多付……，收益是……。写不出这句话，说明还没判完。</text>
+</svg>
+<figcaption>图 1-3　判层三问：问到能停为止</figcaption>
+</figure>
+<h3 id="s1-11-2-4-方法-判层三问问到能停为止">2.4 方法：判层三问问到能停为止</h3>
+<p>判层不是把六个词过一遍，而是连问三句，问到能停：核心动作是什么，失败一次会怎样，这一层的维护成本值不值。第一问定起点，第二问定要不要加闸门与人工，第三问决定停在哪里。三问的答案要写成一句话：“这个任务做到第 N 层，因为……；再往上要多付……，收益是……。”写不出这句话，说明还没判完。</p>
+<h2 id="s1-12-三-工程-给一个校园任务定位">三、工程 · 给一个校园任务定位</h2>
+<p>以毕业设计选题咨询助手为例，同一个需求可以停在六个不同的位置。</p>
+<p>阶段 0，直接问模型“GIS 专业毕业设计怎么选题”，得到的是泛泛而谈的建议。这是提示词层。</p>
+<p>阶段 1，把学院的选题手册、往年题目清单、导师方向表整理后放进对话，回答开始具体。这是上下文层。</p>
+<p>阶段 2，需要知道某个题目是否已被选走，就得调用教务系统的查询接口。这是智能体层。</p>
+<p>阶段 3，助手要保证只读不提交、接口失败时明确报错而不是假装成功，这是驾驭层。</p>
+<p>阶段 4，每周自动扫描新发布的题目并更新清单，这是循环层。</p>
+<p>阶段 5，学生选题、导师审核、教务确认三方状态同步，这是图层。</p>
+<p>多数课程作业做到阶段 1 就够用；一个真正要上线的毕设助手做到阶段 3；再往上，成本和维护量会明显上升。</p>
+<blockquote>带伤疤的现场：某小组给选题助手直接上了多智能体框架，三个角色互相讨论，每次回答要等两分钟，结果还不如单次提问加一份整理好的选题手册。复盘发现问题不在协作，而在资料没整理，上下文层没做。跳过底层直接搭上层，故障会以更贵的方式出现。</blockquote>
+<figure>
+<svg viewBox="0 0 680 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="选题助手：三个角色跑两分钟，不如一份手册">
+<rect width="680" height="310" fill="#f7fbfc"/>
+<rect x="16" y="24" width="318" height="200" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="28" y="46" font-size="10.5" fill="#b32718" text-anchor="start" font-weight="bold">小组做法：3 个角色协作</text>
+<rect x="40" y="64" width="86" height="30" rx="7" fill="#eef5ff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="83" y="84" font-size="10" fill="#17384c" text-anchor="middle">调研员</text>
+<rect x="130" y="116" width="86" height="30" rx="7" fill="#eef5ff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="173" y="136" font-size="10" fill="#17384c" text-anchor="middle">选题顾问</text>
+<rect x="220" y="64" width="86" height="30" rx="7" fill="#eef5ff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="263" y="84" font-size="10" fill="#17384c" text-anchor="middle">评审</text>
+<line x1="126" y1="76" x2="150" y2="112" stroke="#00796c" stroke-width="1.8"/><path d="M143.2 107.7 L150 112 L148.7 104.1" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<line x1="204" y1="110" x2="232" y2="96" stroke="#00796c" stroke-width="1.8"/><path d="M226.9 102.2 L232 96 L224.0 96.3" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<line x1="232" y1="70" x2="130" y2="70" stroke="#5f7887" stroke-width="1.4" stroke-dasharray="5 4"/><path d="M137.3 66.7 L130 70 L137.3 73.3" fill="none" stroke="#5f7887" stroke-width="1.4"/>
+<circle cx="34" cy="176" r="6" fill="#b32718"/><path d="M30.6 172.6 L37.4 179.4 M37.4 172.6 L30.6 179.4" stroke="#fff" stroke-width="1.8"/>
+<text x="46" y="180" font-size="9.5" fill="#b32718" text-anchor="start">每次回答要等 2 分钟</text>
+<circle cx="34" cy="194" r="6" fill="#b32718"/><path d="M30.6 190.6 L37.4 197.4 M37.4 190.6 L30.6 197.4" stroke="#fff" stroke-width="1.8"/>
+<text x="46" y="198" font-size="9.5" fill="#b32718" text-anchor="start">三条建议里两条互相重复</text>
+<circle cx="34" cy="212" r="6" fill="#b32718"/><path d="M30.6 208.6 L37.4 215.4 M37.4 208.6 L30.6 215.4" stroke="#fff" stroke-width="1.8"/>
+<text x="46" y="216" font-size="9.5" fill="#b32718" text-anchor="start">答不出“去年谁带过”</text>
+<rect x="346" y="24" width="318" height="200" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="358" y="46" font-size="10.5" fill="#00796c" text-anchor="start" font-weight="bold">改动后：单次提问 + 一份选题手册</text>
+<rect x="358" y="58" width="168" height="88" rx="7" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="368" y="78" font-size="10" fill="#17384c" text-anchor="start" font-weight="bold">选题手册</text>
+<text x="368" y="96" font-size="8.8" fill="#5f7887" text-anchor="start">· 方向</text>
+<text x="368" y="109" font-size="8.8" fill="#5f7887" text-anchor="start">· 导师</text>
+<text x="368" y="122" font-size="8.8" fill="#5f7887" text-anchor="start">· 往年题目</text>
+<text x="368" y="135" font-size="8.8" fill="#5f7887" text-anchor="start">· 可用的数据</text>
+<rect x="556" y="74" width="92" height="48" rx="7" fill="#dbe9f7" stroke="#2f6fb0" stroke-width="1.4"/>
+<text x="602" y="103" font-size="11" fill="#17384c" text-anchor="middle" font-weight="bold">模型</text>
+<line x1="528" y1="98" x2="552" y2="98" stroke="#00796c" stroke-width="1.8"/><path d="M544.7 101.3 L552 98 L544.7 94.7" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<rect x="358" y="160" width="290" height="50" rx="7" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="503" y="181" font-size="10" fill="#17384c" text-anchor="middle" font-weight="bold">可核对到条目 · 几秒出结果</text>
+<text x="503" y="198" font-size="9" fill="#5f7887" text-anchor="middle">手册没有的，就答“未收录，建议咨询导师”</text>
+<line x1="602" y1="124" x2="602" y2="156" stroke="#00796c" stroke-width="1.8"/><path d="M598.7 148.7 L602 156 L605.3 148.7" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<rect x="16" y="236" width="648" height="30" rx="7" fill="#fdeceb" stroke="#b32718" stroke-width="1.4"/>
+<text x="340" y="256" font-size="10" fill="#17384c" text-anchor="middle">根因：缺的是上下文层，不是协作层——手册没整理，加多少角色都答不出本院的事</text>
+<rect x="16" y="272" width="648" height="28" rx="7" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="340" y="291" font-size="10" fill="#00796c" text-anchor="middle">返工顺序：先减层，再决定要不要加层</text>
+</svg>
+<figcaption>图 1-4　选题助手返工记：三个角色跑两分钟，一份手册几秒钟</figcaption>
+</figure>
+<h2 id="s1-13-四-案例-毕设选题助手-三个角色跑两分钟-不如一">四、案例 · 毕设选题助手：三个角色跑两分钟，不如一份手册</h2>
+<p>案例来自课程小组作业。任务是做一个给本专业学生用的毕业设计选题助手，输入是学生的方向兴趣，输出是三条可执行的选题建议。</p>
+<table>
+<tr><th>阶段</th><th>小组的做法</th><th>当时看到的现象</th></tr>
+<tr><td>起点</td><td>直接问模型“GIS 专业毕设怎么选题”</td><td>建议正确但空泛，学生说“网上都能搜到”</td></tr>
+<tr><td>第一次改动</td><td>觉得是协作不够，上了三个角色的多智能体框架：调研员、选题顾问、评审</td><td>每次回答要等两分钟，三条建议里两条互相重复</td></tr>
+<tr><td>卡点</td><td>把学生的方向兴趣发给助手，回答仍不落到本院导师和往年题目上</td><td>学生追问“我们院去年谁带过这个方向”，助手答不出</td></tr>
+<tr><td>改动</td><td>停掉多智能体，先整理一份选题手册：本院选题手册、近三年题目清单、导师方向表</td><td>单次提问加手册，回答开始能对上具体导师和往年题目</td></tr>
+<tr><td>复测</td><td>同一批五个学生问题各问一遍</td><td>建议可核对到手册条目，耗时从两分钟降到几秒</td></tr>
+</table>
+<h3 id="s1-14-4-1-卡点不在协作-在资料">4.1 卡点不在协作，在资料</h3>
+<p>复盘时组员承认，搭三个角色是因为“多智能体听起来更像一个系统”，而不是因为任务需要三个角色。学生的问题其实只有一个：本院有什么题、谁带、往年做过什么。这三样东西谁都没整理，模型只能按一般高校的常见情况回答。缺的是上下文层，不是协作层。</p>
+<h3 id="s1-15-4-2-改动只做了一件事-把资料整理成手册">4.2 改动只做了一件事：把资料整理成手册</h3>
+<p>手册按“方向—导师—往年题目—可用的数据”四列整理，每一条注明来源年份。指令也改了一句：只依据手册回答，手册没有的写“手册未收录，建议咨询导师”。多智能体框架整个停用。</p>
+<h3 id="s1-16-4-3-复测-先看能不能对上手册">4.3 复测：先看能不能对上手册</h3>
+<p>五个问题里四个能落到具体条目，剩下一个手册确实没有，助手按约定说“未收录”。这个结果比之前“看起来全面的三条建议”更有用，因为学生能拿去向导师求证。</p>
+<h3 id="s1-17-4-4-可迁移的三步">4.4 可迁移的三步</h3>
+<ol><li>先问任务缺的是资料还是流程，缺资料就别加角色。</li><li>上层搭之前，用一句话检验下层：把模型换成一个认真读手册的实习生，他能不能答对。</li><li>返工时先减层，再考虑加层。</li></ol>
+<h2 id="s1-18-本章判断">本章判断</h2>
+<p class="judge">六种范式是叠加关系，不是替代关系；判断自己在哪一层，不看学过多少工具，只看失败时你回头检查的是哪一处；搭到第几层由任务复杂度决定，越新不等于越好。</p>
+<h2 id="s1-19-练习">练习</h2>
+<ol><li>给下面四个任务判断至少需要哪几层，各写一句理由：写一篇课程论文的提纲；回答“学校转专业需要什么条件”；做一个能查课表的对话助手；每周自动整理一次作业反馈。</li><li>回忆一次你用 AI 没做成的任务。写下失败时你最先检查的是什么，据此判断当时停在哪一层。</li><li>选做：挑一个你做过的任务，把它往上提升一层，说明新增了什么、可能新增什么风险。</li><li>用本案例的三步检查你做过的一个 AI 任务：它缺的是资料、流程，还是角色？</li></ol>
+<details>
+<summary>参考答案要点</summary>
+<p>1. 论文提纲停在提示词层即可；转专业条件需要上下文层（政策文件）；查课表助手至少到智能体层；每周自动整理需要循环层（触发、反馈、停止条件）。</p>
+<p>2. 言之有理即可，关键是把“检查对象”和层级对应上：改措辞对应提示词，查资料对应上下文，查工具与流程对应智能体。</p>
+<p>3. 示例：给“查政策”加一个政策文件库，就是上下文层；风险是文件过期后答案跟着过期，需要标注版本与更新时间。</p>
+<p>4. 答案落在“缺什么”上：缺资料补上下文，缺流程补工具与闸门，缺角色才谈协作；先减层再考虑加层。</p>
+</details>
+<h2 id="s1-20-核验标准">核验标准</h2>
+<table>
+<tr><th>等级</th><th>标准</th></tr>
+<tr><td>合格</td><td>能说出六层名称，能把一个任务大致对应到某一层</td></tr>
+<tr><td>良好</td><td>能说明六层为什么是叠加关系，能用“失败时检查哪一处”判断层级</td></tr>
+<tr><td>优秀</td><td>能给陌生任务判层并说明理由，能说出往上搭一层会新增什么风险</td></tr>
+</table>
+<h2 id="s1-21-关键术语">关键术语</h2>
+<table>
+<tr><th>术语</th><th>英文</th><th>含义</th></tr>
+<tr><td>提示词工程</td><td>Prompt Engineering</td><td>设计发给模型的指令，提高单轮回答质量</td></tr>
+<tr><td>上下文工程</td><td>Context Engineering</td><td>设计模型生成前可见的全部信息</td></tr>
+<tr><td>智能体工程</td><td>Agent Engineering</td><td>让模型调用工具、执行多步任务</td></tr>
+<tr><td>驾驭工程</td><td>Harness Engineering</td><td>构建模型运行的约束与验证环境</td></tr>
+<tr><td>循环工程</td><td>Loop Engineering</td><td>构建目标、执行、反馈、修正的迭代机制</td></tr>
+<tr><td>图工程</td><td>Graph Engineering</td><td>把多个角色组织成可追踪的状态图</td></tr>
+</table>
+<blockquote class="mentor">双师批注：从教学角度看，学生最容易把“用过某个工具”当成“掌握了某一层”，于是遇到新工具就从头再学一遍。从工程角度看，企业项目失败很少是模型不够聪明，多半是卡在某一层没有搭：资料没整理、权限没划、失败没报错。先把层看清楚，再谈工具。</blockquote>
+<p class="src-note">资料来源：六级谱系与论文级锚点来自 arXiv:2608.21156（V1）；术语时间线来自本地证据库与公开资料（V2）；三段跃迁与判层判据为教学归纳（V3），只作方向性表述。</p></div></section>
+<section class="doc" id="doc2"><div class="doc-h"><span class="no">02</span><h2>第 2 篇 · 提示词工程：把一次指令调到稳定</h2></div><div class="doc-body"><p>同一个模型，有人一句话就拿到可用结果，有人改十遍还在原地。差别通常不在话术，而在指令里缺了什么部件。本篇讲清提示词这一层能做什么、不能做什么，以及怎么把一句模糊的话调到稳定。</p>
+<h2 id="s2-1-前提边界">前提边界</h2>
+<ul><li>只讨论单轮或短对话内的指令设计。跨轮记忆、资料检索、工具调用属于后面几篇。</li><li>提示词能提高一次回答的稳定性，不能保证事实正确。</li><li>不讨论绕过模型安全策略的做法。</li></ul>
+<h2 id="s2-2-一-原理-提示词到底在管什么">一、原理 · 提示词到底在管什么</h2>
+<h3 id="s2-3-1-1-模型不是数据库-它按你的话激活已有能力">1.1 模型不是数据库，它按你的话激活已有能力</h3>
+<p>模型的知识大多已经在参数里，问题是有没有被正确激活。一句话说不清任务，模型就按最常见的理解去补，结果看起来答了，其实答的不是你要的。可以把模型理解成一位博学但字面理解的实习生：你得把角色、任务、边界、产出形式都说清楚，它才不会自由发挥。</p>
+<figure>
+<svg viewBox="0 0 680 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="稳定指令的五个部件">
+<rect width="680" height="270" fill="#f7fbfc"/>
+<rect x="22" y="44" width="116" height="52" rx="7" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="80" y="68" font-size="14" fill="#17384c" text-anchor="middle" font-weight="bold">角色</text>
+<text x="80" y="86" font-size="9.5" fill="#6b8494" text-anchor="middle">限定视角与语气</text>
+<text x="80" y="126" font-size="10.5" fill="#b32718" text-anchor="middle">缺 → 回答泛泛</text>
+<rect x="152" y="44" width="116" height="52" rx="7" fill="#e3f2f0" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="210" y="68" font-size="14" fill="#17384c" text-anchor="middle" font-weight="bold">任务</text>
+<text x="210" y="86" font-size="9.5" fill="#6b8494" text-anchor="middle">说清做什么给谁看</text>
+<text x="210" y="126" font-size="10.5" fill="#b32718" text-anchor="middle">缺 → 答非所问</text>
+<rect x="282" y="44" width="116" height="52" rx="7" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="340" y="68" font-size="14" fill="#17384c" text-anchor="middle" font-weight="bold">约束</text>
+<text x="340" y="86" font-size="9.5" fill="#6b8494" text-anchor="middle">划出不能做</text>
+<text x="340" y="126" font-size="10.5" fill="#b32718" text-anchor="middle">缺 → 越界编造</text>
+<rect x="412" y="44" width="116" height="52" rx="7" fill="#e3f2f0" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="470" y="68" font-size="14" fill="#17384c" text-anchor="middle" font-weight="bold">格式</text>
+<text x="470" y="86" font-size="9.5" fill="#6b8494" text-anchor="middle">规定结果长什么样</text>
+<text x="470" y="126" font-size="10.5" fill="#b32718" text-anchor="middle">缺 → 还要手工整理</text>
+<rect x="542" y="44" width="116" height="52" rx="7" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="600" y="68" font-size="14" fill="#17384c" text-anchor="middle" font-weight="bold">示例</text>
+<text x="600" y="86" font-size="9.5" fill="#6b8494" text-anchor="middle">用样例锚定标准</text>
+<text x="600" y="126" font-size="10.5" fill="#b32718" text-anchor="middle">缺 → 风格不稳</text>
+<text x="22" y="176" font-size="11" fill="#6b8494" text-anchor="start">缺件时输出质量</text>
+<rect x="22" y="186" width="636" height="20" rx="4" fill="#e8f2f0" stroke="#cfe0e6" stroke-width="1.4"/>
+<rect x="22" y="186" width="150" height="20" rx="4" fill="#bfe3dd"/>
+<text x="460" y="200" font-size="10.5" fill="#00796c" text-anchor="middle">五件齐全 → 结构稳定</text>
+<text x="340" y="240" font-size="11" fill="#6b8494" text-anchor="middle">五个部件不必同时出现，缺哪个，输出就在哪一处飘</text>
+</svg>
+<figcaption>图 2-1　一条稳定指令的五个部件</figcaption>
+</figure>
+<h3 id="s2-4-1-2-一条稳定指令的五个部件">1.2 一条稳定指令的五个部件</h3>
+<p>一条能稳定复现的指令，通常包含五个部件：角色设定、任务目标、约束条件、输出格式、示例。它们不是必须同时出现，但缺哪个，输出就会在哪一处飘。</p>
+<table>
+<tr><th>部件</th><th>解决什么</th><th>缺了会怎样</th></tr>
+<tr><td>角色设定</td><td>限定知识范围与语气</td><td>回答泛泛，什么都说一点</td></tr>
+<tr><td>任务目标</td><td>说明要做什么、给谁看</td><td>模型猜意图，答非所问</td></tr>
+<tr><td>约束条件</td><td>划出不能做、必须做的边界</td><td>长度失控、编造内容、越界回答</td></tr>
+<tr><td>输出格式</td><td>规定结果长什么样</td><td>结果无法直接使用，还要手工整理</td></tr>
+<tr><td>示例</td><td>用样例锚定标准</td><td>风格不稳定，每次都不一样</td></tr>
+</table>
+<h3 id="s2-5-1-3-提示词的边界-它能做三件事-不能做三件事">1.3 提示词的边界：它能做三件事，不能做三件事</h3>
+<p>能做的三件事：把任务表达清楚、约束输出形式、给出判断标准。</p>
+<p>不能做的三件事：提供训练之后才出现的新事实、保证结果确定无误、跨对话记住上一次的约定。</p>
+<p>一个简单的检验：把同一条提示词换一个模型再跑。如果完全失效，说明它依赖某个模型的措辞习惯，不是可移植的指令；如果大体仍有效，说明它写的是任务本身，而不是咒语。</p>
+<figure>
+<svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="五个部件把输出漂移收窄">
+<rect width="680" height="300" fill="#f7fbfc"/>
+<text x="66" y="26" font-size="10" fill="#5f7887" text-anchor="middle">同一句模糊指令，跑 5 次</text>
+<circle cx="66" cy="78" r="4.2" fill="#b32718"/>
+<circle cx="66" cy="100" r="4.2" fill="#b32718"/>
+<circle cx="66" cy="126" r="4.2" fill="#b32718"/>
+<circle cx="66" cy="160" r="4.2" fill="#b32718"/>
+<circle cx="66" cy="200" r="4.2" fill="#b32718"/>
+<path d="M92 74 C 240 74 300 138 560 148 L560 172 C 300 180 240 206 92 206 Z" fill="#eaf6f3" stroke="#cfe0e6" stroke-width="1"/>
+<line x1="160" y1="62" x2="160" y2="240" stroke="#00796c" stroke-width="1.6"/>
+<text x="160" y="50" font-size="11" fill="#17384c" text-anchor="middle" font-weight="bold">角色</text>
+<text x="160" y="258" font-size="9.5" fill="#5f7887" text-anchor="middle">收视角</text>
+<line x1="240" y1="62" x2="240" y2="240" stroke="#00796c" stroke-width="1.6"/>
+<text x="240" y="50" font-size="11" fill="#17384c" text-anchor="middle" font-weight="bold">任务</text>
+<text x="240" y="258" font-size="9.5" fill="#5f7887" text-anchor="middle">收对象</text>
+<line x1="320" y1="62" x2="320" y2="240" stroke="#00796c" stroke-width="1.6"/>
+<text x="320" y="50" font-size="11" fill="#17384c" text-anchor="middle" font-weight="bold">约束</text>
+<text x="320" y="258" font-size="9.5" fill="#5f7887" text-anchor="middle">收边界</text>
+<line x1="400" y1="62" x2="400" y2="240" stroke="#00796c" stroke-width="1.6"/>
+<text x="400" y="50" font-size="11" fill="#17384c" text-anchor="middle" font-weight="bold">格式</text>
+<text x="400" y="258" font-size="9.5" fill="#5f7887" text-anchor="middle">收形状</text>
+<line x1="480" y1="62" x2="480" y2="240" stroke="#00796c" stroke-width="1.6"/>
+<text x="480" y="50" font-size="11" fill="#17384c" text-anchor="middle" font-weight="bold">示例</text>
+<text x="480" y="258" font-size="9.5" fill="#5f7887" text-anchor="middle">收风格</text>
+<text x="614" y="132" font-size="10.5" fill="#00796c" text-anchor="middle" font-weight="bold">可验收的窄带</text>
+<line x1="586" y1="144" x2="586" y2="178" stroke="#00796c" stroke-width="1.4"/>
+<circle cx="600" cy="152" r="4" fill="#00796c"/>
+<circle cx="604" cy="170" r="4" fill="#00796c"/>
+<text x="340" y="288" font-size="11" fill="#5f7887" text-anchor="middle">结果飘了先查缺哪个部件，别急着换一句更狠的话</text>
+</svg>
+<figcaption>图 2-2　五个部件把输出的漂移逐级收窄</figcaption>
+</figure>
+<h3 id="s2-6-1-4-一图看全-五个部件各自把输出往中间收一点">1.4 一图看全：五个部件各自把输出往中间收一点</h3>
+<p>把同一条模糊指令跑五次，会得到五个方向不同的结果。五个部件的作用不是让回答更好听，而是每加一个，结果分布就窄一截：角色收住视角，任务收住对象，约束收住边界，格式收住形状，示例收住风格。五件都齐，输出才落在一个可验收的窄带里。反过来，如果某次结果飘了，先看缺的是哪个部件，而不是换一句更狠的话。</p>
+<h2 id="s2-7-二-逻辑-把模糊需求翻译成可检查的条件">二、逻辑 · 把模糊需求翻译成可检查的条件</h2>
+<h3 id="s2-8-2-1-每一条要求都要能回答-怎么判断做到了">2.1 每一条要求都要能回答“怎么判断做到了”</h3>
+<p>“写得好一点”无法验收，“不超过三百字、分三点、每点举一个课程里的例子”可以验收。写提示词的过程，本质上是把“我想要”翻译成“可检查的条件”。任何一条要求，如果说不清怎么判断它做到了，就还没写完。</p>
+<h3 id="s2-9-2-2-示例比形容词有效">2.2 示例比形容词有效</h3>
+<p>与其说“语气亲切自然”，不如给一段你满意的样例。示例锚定的是标准，形容词只描述方向。给一个正例再加一个反例，效果通常比反复解释更好。</p>
+<h3 id="s2-10-2-3-约束要写数值或可判定的条件">2.3 约束要写数值或可判定的条件</h3>
+<p>“写得详细一些”是方向，“低于八百字视为不合格”是可判定条件。前者模型只能猜，后者模型知道底线在哪。这条经验在多次课堂练习中方向一致（V3，仅作方向性表述，不作精确量化承诺）。</p>
+<figure>
+<svg viewBox="0 0 680 296" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="把「我想要」翻译成「可检查」的四步">
+<rect width="680" height="296" fill="#f7fbfc"/>
+<rect x="16" y="40" width="148" height="146" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<circle cx="38" cy="62" r="10" fill="#00796c"/><text x="38" y="66" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">1</text>
+<text x="28" y="90" font-size="11" fill="#17384c" text-anchor="start" font-weight="bold">写下原话</text>
+<text x="28" y="110" font-size="9.2" fill="#5f7887" text-anchor="start"><tspan x="28" dy="0">把模糊要求原样抄下来</tspan></text>
+<rect x="24" y="148" width="132" height="30" rx="5" fill="#eef5ff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="30" y="162" font-size="8.8" fill="#17384c" text-anchor="start"><tspan x="30" dy="0">“帮我把这段笔记改写一下”</tspan></text>
+<line x1="166" y1="112" x2="180" y2="112" stroke="#00796c" stroke-width="1.8"/><path d="M172.7 115.3 L180 112 L172.7 108.7" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<rect x="184" y="40" width="148" height="146" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<circle cx="206" cy="62" r="10" fill="#00796c"/><text x="206" y="66" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">2</text>
+<text x="196" y="90" font-size="11" fill="#17384c" text-anchor="start" font-weight="bold">拆成条件</text>
+<text x="196" y="110" font-size="9.2" fill="#5f7887" text-anchor="start"><tspan x="196" dy="0">一条要求对应一个判断方法</tspan></text>
+<rect x="192" y="148" width="132" height="30" rx="5" fill="#eef5ff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="198" y="162" font-size="8.8" fill="#17384c" text-anchor="start"><tspan x="198" dy="0">篇幅 · 保留术语 · 不加外</tspan><tspan x="198" dy="12">部事实</tspan></text>
+<line x1="334" y1="112" x2="348" y2="112" stroke="#00796c" stroke-width="1.8"/><path d="M340.7 115.3 L348 112 L340.7 108.7" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<rect x="352" y="40" width="148" height="146" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<circle cx="374" cy="62" r="10" fill="#00796c"/><text x="374" y="66" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">3</text>
+<text x="364" y="90" font-size="11" fill="#17384c" text-anchor="start" font-weight="bold">写数值或样例</text>
+<text x="364" y="110" font-size="9.2" fill="#5f7887" text-anchor="start"><tspan x="364" dy="0">能写数值写数值，写不出给正</tspan><tspan x="364" dy="13">反例</tspan></text>
+<rect x="360" y="148" width="132" height="30" rx="5" fill="#eef5ff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="366" y="162" font-size="8.8" fill="#17384c" text-anchor="start"><tspan x="366" dy="0">≤300 字；正例 + 反例</tspan></text>
+<line x1="502" y1="112" x2="516" y2="112" stroke="#00796c" stroke-width="1.8"/><path d="M508.7 115.3 L516 112 L508.7 108.7" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<rect x="520" y="40" width="148" height="146" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<circle cx="542" cy="62" r="10" fill="#00796c"/><text x="542" y="66" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">4</text>
+<text x="532" y="90" font-size="11" fill="#17384c" text-anchor="start" font-weight="bold">换模型复测</text>
+<text x="532" y="110" font-size="9.2" fill="#5f7887" text-anchor="start"><tspan x="532" dy="0">换一个模型重跑同一输入</tspan></text>
+<rect x="528" y="148" width="132" height="30" rx="5" fill="#eef5ff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="534" y="162" font-size="8.8" fill="#17384c" text-anchor="start"><tspan x="534" dy="0">结构还生效吗？</tspan></text>
+<text x="256" y="210" font-size="9.5" fill="#b32718" text-anchor="start">判断点：说不清怎么验收 → 这一步没做完</text>
+<text x="592" y="210" font-size="9.5" fill="#b32718" text-anchor="end">判断点：换模型失效 → 写的是话术</text>
+<text x="340" y="276" font-size="10.5" fill="#5f7887" text-anchor="middle">拆到每条要求都能回答“怎么判断做到了”</text>
+</svg>
+<figcaption>图 2-3　把“我想要”翻译成“可检查”的四步</figcaption>
+</figure>
+<h3 id="s2-11-2-4-方法-把-我想要-翻译成-可检查-的四步">2.4 方法：把“我想要”翻译成“可检查”的四步</h3>
+<p>第一步，写下模糊要求原话；第二步，逐条拆成能判断的条件，一条要求对应一个判断方法；第三步，能写数值就写数值，写不出数值就给正例和反例；第四步，换一个模型重跑，看哪些条件还站得住。</p>
+<p>判断点有两个：拆完仍有一条说不清怎么验收，说明这一步没做完；换模型后约束失效，说明写的是话术不是任务。</p>
+<h2 id="s2-12-三-工程-把一条改写指令从一句话调到稳定">三、工程 · 把一条改写指令从一句话调到稳定</h2>
+<p>任务：把一段课程笔记改写成给大一新生的讲解。</p>
+<p>第一版只有一句话：“帮我把这段笔记改写一下。”结果是：篇幅忽长忽短，有时直接复述原文，有时加入教材外的内容，还出现过编造的参考文献。</p>
+<p>第二版按五个部件重写：</p>
+<ul><li>角色：你是这门课的助教，熟悉大一新生的基础。</li><li>任务：把下面这段笔记改写成三百字以内的讲解，保留全部专业术语。</li><li>约束：不加入笔记之外的事实；不列参考文献；遇到笔记里没讲清的步骤，标注“此处需要补充”。</li><li>格式：分两段，第一段讲是什么，第二段讲怎么用。</li><li>示例：附一段已经改好的样例。</li></ul>
+<p>结果稳定了很多，篇幅可控，编造内容消失。接着做可移植性测试：换一个模型重跑，结构和约束仍然生效，说明写的是任务本身。</p>
+<blockquote>带伤疤的现场：有同学把“你是资深教授”当成万能开头，结果模型开始编造参考文献和实验数据。角色设定只改变语气和视角，不提供事实。角色不是知识来源，资料要另外给。</blockquote>
+<figure>
+<svg viewBox="0 0 680 316" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="课程笔记改写：三版对照">
+<rect width="680" height="316" fill="#f7fbfc"/>
+<rect x="16" y="22" width="70" height="82" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="51" y="68" font-size="10.5" fill="#17384c" text-anchor="middle" font-weight="bold">第一版</text>
+<rect x="92" y="22" width="220" height="82" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="102" y="44" font-size="8.8" fill="#17384c" text-anchor="start"><tspan x="102" dy="0">“帮我把这段笔记改写一下”</tspan></text>
+<rect x="318" y="22" width="346" height="82" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="330" y="46" font-size="9.2" fill="#b32718" text-anchor="start">· 篇幅忽长忽短</text>
+<text x="330" y="66" font-size="9.2" fill="#b32718" text-anchor="start">· 有时直接复述原文</text>
+<text x="330" y="86" font-size="9.2" fill="#b32718" text-anchor="start">· 出现过编造的参考文献</text>
+<line x1="51" y1="104" x2="51" y2="112" stroke="#5f7887" stroke-width="1.4"/><path d="M47.7 104.7 L51 112 L54.3 104.7" fill="none" stroke="#5f7887" stroke-width="1.4"/>
+<rect x="16" y="114" width="70" height="82" rx="7" fill="#fdeceb" stroke="#b32718" stroke-width="1.4"/>
+<text x="51" y="160" font-size="10.5" fill="#17384c" text-anchor="middle" font-weight="bold">第二版</text>
+<rect x="92" y="114" width="220" height="82" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="102" y="136" font-size="8.8" fill="#17384c" text-anchor="start"><tspan x="102" dy="0">第一版 + “你是资深教授，请专业地讲解”</tspan></text>
+<rect x="318" y="114" width="346" height="82" rx="7" fill="#fdeceb" stroke="#b32718" stroke-width="1.4"/>
+<text x="330" y="138" font-size="9.2" fill="#b32718" text-anchor="start">· 编造文献更多</text>
+<text x="330" y="158" font-size="9.2" fill="#b32718" text-anchor="start">· 出现不存在的实验数据</text>
+<text x="330" y="178" font-size="9.2" fill="#b32718" text-anchor="start">· 角色没带来边界，反而放大自由发挥</text>
+<line x1="51" y1="196" x2="51" y2="204" stroke="#5f7887" stroke-width="1.4"/><path d="M47.7 196.7 L51 204 L54.3 196.7" fill="none" stroke="#5f7887" stroke-width="1.4"/>
+<rect x="16" y="206" width="70" height="82" rx="7" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="51" y="252" font-size="10.5" fill="#17384c" text-anchor="middle" font-weight="bold">第三版</text>
+<rect x="92" y="206" width="220" height="82" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="102" y="228" font-size="8.8" fill="#17384c" text-anchor="start"><tspan x="102" dy="0">五个部件齐：角色（助教）· 任务（≤300 字，</tspan><tspan x="102" dy="13">保留术语）· 约束（不加外部事实、不列文献、跳</tspan><tspan x="102" dy="13">步标注）· 格式（两段）· 示例</tspan></text>
+<rect x="318" y="206" width="346" height="82" rx="7" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="330" y="230" font-size="9.2" fill="#00796c" text-anchor="start">✓ 300 字以内、分两段、术语保留</text>
+<text x="330" y="250" font-size="9.2" fill="#00796c" text-anchor="start">✓ 两处跳步都标注“此处需要补充”</text>
+<text x="330" y="270" font-size="9.2" fill="#00796c" text-anchor="start">✓ 换一个模型：结构仍生效</text>
+<text x="340" y="308" font-size="10" fill="#5f7887" text-anchor="middle">第二版更糟：角色只改语气与视角，不提供事实也不提供边界；止住编造的是约束和示例</text>
+</svg>
+<figcaption>图 2-4　课程笔记改写：三版对照</figcaption>
+</figure>
+<h2 id="s2-13-四-案例-一段课程笔记的三版改写">四、案例 · 一段课程笔记的三版改写</h2>
+<p>任务：把一段关于“空间数据库索引”的课堂笔记，改写成给大一新生看的讲解。原文约六百字，含术语与两处跳步。</p>
+<table>
+<tr><th>版本</th><th>指令</th><th>输出的问题</th></tr>
+<tr><td>第一版</td><td>“帮我把这段笔记改写一下”</td><td>篇幅忽长忽短；有时复述原文；加入教材外内容；出现过编造的参考文献</td></tr>
+<tr><td>第二版</td><td>在第一版前加“你是资深教授，请专业地讲解”</td><td>编造参考文献更多，还出现了不存在的实验数据</td></tr>
+<tr><td>第三版</td><td>补齐角色、任务、约束、格式、示例五个部件</td><td>三百字以内、分两段、术语保留；笔记没讲清处标注“此处需要补充”</td></tr>
+</table>
+<h3 id="s2-14-4-1-第二版为什么更糟">4.1 第二版为什么更糟</h3>
+<p>加角色是想让回答“更专业”，结果模型把“资深教授”理解成要旁征博引，于是补了参考文献和实验数据。角色只改变视角和语气，不提供事实，也不提供边界。这一版的问题不是话术不够强，是约束和示例缺位。</p>
+<h3 id="s2-15-4-2-第三版改了什么">4.2 第三版改了什么</h3>
+<p>角色从“资深教授”换成“这门课的助教，熟悉大一新生的基础”；任务写明三百字、保留术语；约束加两条：不加入笔记外的事实，不列参考文献，讲不清的步骤标注待补；格式定两段，第一段是什么，第二段怎么用；附一段改好的样例。五件里真正止住编造的是约束和示例，不是角色。</p>
+<h3 id="s2-16-4-3-复测-换一个模型再跑">4.3 复测：换一个模型再跑</h3>
+<p>同一段笔记换一个模型，结构和两条约束仍生效，字数在区间内，两处跳步都被标注。说明这份指令写的是任务本身，不依赖某个模型的措辞习惯。</p>
+<h3 id="s2-17-4-4-可迁移的三步">4.4 可迁移的三步</h3>
+<ol><li>输出飘了，先查缺件，别急着加形容词。</li><li>能写数值的写数值，写不出数值的给正例加反例。</li><li>定稿前换一个模型跑一遍，失效的那条就是话术。</li></ol>
+<h2 id="s2-18-本章判断">本章判断</h2>
+<p class="judge">提示词不是玄学，是最早的一门接口语言；它今天仍然有效，失效的是“只靠提示词就能上生产”这个假设。判断一条指令是否稳定，看它换一个模型是否仍然有效。</p>
+<h2 id="s2-19-练习">练习</h2>
+<ol><li>把“帮我写一份读书报告”改写成包含五个部件的指令，并写出你打算怎么验收。</li><li>找一条你写过的提示词，检查它缺了哪个部件，补上后对比输出。</li><li>选做：给你的一条指令做可移植性测试，换一个模型跑，记录哪些约束仍生效、哪些失效。</li><li>用案例里的四步，把你最近一次“输出不满意”的指令改一遍，记录改的是哪个部件。</li></ol>
+<details>
+<summary>参考答案要点</summary>
+<p>1. 验收要点：五个部件齐全；每条要求都能回答“怎么判断做到了”；输出格式可直接使用。</p>
+<p>2. 常见缺口是约束和示例。补上后重点看：输出是否稳定、是否越界、是否需要二次整理。</p>
+<p>3. 可移植性好的指令，约束和格式通常仍生效；失效的多半是依赖特定模型话术的角色描述或口头禅式要求。</p>
+<p>4. 关键是把“不满意”落到部件上：缺约束就写数值，缺示例就给正反例，缺格式就定结构；改完换模型复测。</p>
+</details>
+<h2 id="s2-20-核验标准">核验标准</h2>
+<table>
+<tr><th>等级</th><th>标准</th></tr>
+<tr><td>合格</td><td>能说出五个部件，能写出一条包含三件以上的指令</td></tr>
+<tr><td>良好</td><td>能把模糊要求改写成可检查的条件，会用示例锚定标准</td></tr>
+<tr><td>优秀</td><td>能判断一条提示词的边界，能做可移植性测试并说明结果</td></tr>
+</table>
+<h2 id="s2-21-关键术语">关键术语</h2>
+<table>
+<tr><th>术语</th><th>英文</th><th>含义</th></tr>
+<tr><td>系统提示</td><td>System Prompt</td><td>设定模型角色与总体规则的一段指令</td></tr>
+<tr><td>少样本示例</td><td>Few-shot</td><td>在指令中给出若干输入输出样例</td></tr>
+<tr><td>结构化输出</td><td>Structured Output</td><td>要求模型按固定格式返回结果</td></tr>
+<tr><td>可移植性</td><td>Portability</td><td>同一提示词换模型后仍有效的程度</td></tr>
+</table>
+<blockquote class="mentor">双师批注：教学上，学生常把提示词当成“话术模板”背下来，换一个任务就不会了。工程上，提示词是资产：它应该能被版本管理、被同事接手、换模型后还能用。写的时候多问一句“换个人来用还成立吗”，标准就立住了。</blockquote>
+<p class="src-note">资料来源：提示词综述 arXiv:2107.13586 与 The Prompt Report arXiv:2406.06608（V1）；五部件与可移植性测试为教学归纳（V3）。</p></div></section>
+<section class="doc" id="doc3"><div class="doc-h"><span class="no">03</span><h2>第 3 篇 · 上下文工程：给模型看什么</h2></div><div class="doc-body"><p>模型答错，很多时候不是它不会，而是此刻没看到该看的资料。上一篇解决“怎么说”，本篇解决“给它看什么”。上下文工程管的不是把资料塞满，而是在有限的窗口里放进最有用的那一部分。</p>
+<h2 id="s3-1-前提边界">前提边界</h2>
+<ul><li>讨论的是模型生成前可见的信息，不涉及模型训练与知识更新。</li><li>上下文工程不解决权限控制与结果验证，那是驾驭层的事。</li><li>案例中的政策文件、课程资料均以公开或校内常见材料为例，不涉及真实账号数据。</li></ul>
+<h2 id="s3-2-一-原理-上下文是一张有预算的桌面">一、原理 · 上下文是一张有预算的桌面</h2>
+<figure>
+<svg viewBox="0 0 680 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="上下文窗口预算与位置效应">
+<rect width="680" height="280" fill="#f7fbfc"/>
+<rect x="22" y="50" width="70" height="34" fill="#2a7d75"/>
+<text x="57.0" y="71" font-size="10" fill="#ffffff" text-anchor="middle">系统指令</text>
+<rect x="92" y="50" width="70" height="34" fill="#3f9188"/>
+<text x="127.0" y="71" font-size="10" fill="#ffffff" text-anchor="middle">目标</text>
+<rect x="162" y="50" width="210" height="34" fill="#5aa79d"/>
+<text x="267.0" y="71" font-size="10" fill="#ffffff" text-anchor="middle">资料</text>
+<rect x="372" y="50" width="120" height="34" fill="#7bbdb3"/>
+<text x="432.0" y="71" font-size="10" fill="#ffffff" text-anchor="middle">历史</text>
+<rect x="492" y="50" width="70" height="34" fill="#9fd0c7"/>
+<text x="527.0" y="71" font-size="10" fill="#ffffff" text-anchor="middle">工具</text>
+<rect x="562" y="50" width="50" height="34" fill="#c3e2dc"/>
+<text x="587.0" y="71" font-size="10" fill="#17384c" text-anchor="middle">记忆</text>
+<rect x="612" y="50" width="36" height="34" fill="#dbece9"/>
+<text x="630.0" y="71" font-size="10" fill="#17384c" text-anchor="middle">其他</text>
+<text x="22" y="40" font-size="11" fill="#6b8494" text-anchor="start">上下文窗口（有预算）</text>
+<line x1="40" y1="220" x2="640" y2="220" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="40" y="238" font-size="10" fill="#6b8494" text-anchor="start">开头</text>
+<text x="340" y="238" font-size="10" fill="#6b8494" text-anchor="middle">中间</text>
+<text x="640" y="238" font-size="10" fill="#6b8494" text-anchor="end">结尾</text>
+<path d="M50 120 C140 120 180 190 340 195 C500 190 540 120 630 120" fill="none" stroke="#00796c" stroke-width="2.4"/>
+<text x="340" y="128" font-size="11" fill="#b32718" text-anchor="middle">关键信息放这里容易被忽略</text>
+<text x="95" y="112" font-size="10" fill="#00796c" text-anchor="middle">易用上</text>
+<text x="585" y="112" font-size="10" fill="#00796c" text-anchor="middle">易用上</text>
+<text x="340" y="264" font-size="11" fill="#6b8494" text-anchor="middle">上下文 = 有预算的桌面：放什么、放多少、放哪里，都影响能不能用上</text>
+</svg>
+<figcaption>图 3-1　上下文窗口的预算与位置效应</figcaption>
+</figure>
+<h3 id="s3-3-1-1-上下文窗口是一张有预算的桌面">1.1 上下文窗口是一张有预算的桌面</h3>
+<p>模型不是不知道，是此刻没看到。上下文窗口有长度上限，像开卷考试的桌面只能放几页纸：放什么、放多少、放的位置，都会影响它能不能用上。</p>
+<p>一个常见现象是：关键信息放在长上下文的中间位置，模型容易忽略；放在开头或结尾则更容易被用上。这是公开研究观察到的位置效应（V1），提示我们：重要的内容不要埋在大段材料的中间。</p>
+<h3 id="s3-4-1-2-上下文由哪些部分组成">1.2 上下文由哪些部分组成</h3>
+<table>
+<tr><th>组成</th><th>内容</th></tr>
+<tr><td>系统指令</td><td>角色、规则、输出要求</td></tr>
+<tr><td>任务目标</td><td>这一次要解决什么</td></tr>
+<tr><td>历史对话</td><td>前几轮说过什么</td></tr>
+<tr><td>检索资料</td><td>查到的文档、表格、记录</td></tr>
+<tr><td>工具说明</td><td>可用工具的名称与用法</td></tr>
+<tr><td>环境状态</td><td>当前时间、用户身份、所在页面</td></tr>
+<tr><td>记忆与进度</td><td>之前的结论、待办事项</td></tr>
+<tr><td>失败修正</td><td>上一次错在哪里</td></tr>
+</table>
+<h3 id="s3-5-1-3-上下文工程的三条边界">1.3 上下文工程的三条边界</h3>
+<p>第一，它不解决权限与验证。给了模型一份工资表，它仍然可能把不该看的字段读出来，这要靠驾驭层限制。</p>
+<p>第二，窗口是物理限制。资料不是越多越好，超过预算就得选择、压缩或隔离。</p>
+<p>第三，上下文不等于更长的提示词。把一篇文档直接贴进去，通常不如先整理出与问题相关的三段。</p>
+<figure>
+<svg viewBox="0 0 680 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="上下文的八个格子：写入者与漏法">
+<rect width="680" height="320" fill="#f7fbfc"/>
+<rect x="16" y="30" width="320" height="58" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="28" y="50" font-size="11.5" fill="#00796c" text-anchor="start" font-weight="bold">系统指令</text>
+<text x="28" y="67" font-size="9.5" fill="#5f7887" text-anchor="start">写入：开发者</text>
+<text x="28" y="82" font-size="9.5" fill="#b32718" text-anchor="start">漏法：写得太长，被截断</text>
+<rect x="344" y="30" width="320" height="58" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="356" y="50" font-size="11.5" fill="#00796c" text-anchor="start" font-weight="bold">任务目标</text>
+<text x="356" y="67" font-size="9.5" fill="#5f7887" text-anchor="start">写入：用户</text>
+<text x="356" y="82" font-size="9.5" fill="#b32718" text-anchor="start">漏法：多轮之后被淹没</text>
+<rect x="16" y="98" width="320" height="58" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="28" y="118" font-size="11.5" fill="#00796c" text-anchor="start" font-weight="bold">历史对话</text>
+<text x="28" y="135" font-size="9.5" fill="#5f7887" text-anchor="start">写入：运行时</text>
+<text x="28" y="150" font-size="9.5" fill="#b32718" text-anchor="start">漏法：上一轮的错误被当事实</text>
+<rect x="344" y="98" width="320" height="58" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="356" y="118" font-size="11.5" fill="#00796c" text-anchor="start" font-weight="bold">检索资料</text>
+<text x="356" y="135" font-size="9.5" fill="#5f7887" text-anchor="start">写入：检索器</text>
+<text x="356" y="150" font-size="9.5" fill="#b32718" text-anchor="start">漏法：版本旧，或超预算被删</text>
+<rect x="16" y="166" width="320" height="58" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="28" y="186" font-size="11.5" fill="#00796c" text-anchor="start" font-weight="bold">工具说明</text>
+<text x="28" y="203" font-size="9.5" fill="#5f7887" text-anchor="start">写入：开发者</text>
+<text x="28" y="218" font-size="9.5" fill="#b32718" text-anchor="start">漏法：配了，没传进这条路径</text>
+<rect x="344" y="166" width="320" height="58" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="356" y="186" font-size="11.5" fill="#00796c" text-anchor="start" font-weight="bold">环境状态</text>
+<text x="356" y="203" font-size="9.5" fill="#5f7887" text-anchor="start">写入：运行时</text>
+<text x="356" y="218" font-size="9.5" fill="#b32718" text-anchor="start">漏法：时间、身份没注入</text>
+<rect x="16" y="234" width="320" height="58" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="28" y="254" font-size="11.5" fill="#00796c" text-anchor="start" font-weight="bold">记忆与进度</text>
+<text x="28" y="271" font-size="9.5" fill="#5f7887" text-anchor="start">写入：上一轮</text>
+<text x="28" y="286" font-size="9.5" fill="#b32718" text-anchor="start">漏法：过期结论没清</text>
+<rect x="344" y="234" width="320" height="58" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="356" y="254" font-size="11.5" fill="#00796c" text-anchor="start" font-weight="bold">失败修正</text>
+<text x="356" y="271" font-size="9.5" fill="#5f7887" text-anchor="start">写入：上一轮</text>
+<text x="356" y="286" font-size="9.5" fill="#b32718" text-anchor="start">漏法：错在哪没带回模型</text>
+<text x="340" y="312" font-size="11" fill="#5f7887" text-anchor="middle">答错时按格子问：这一格装了什么、谁装的、版本对不对</text>
+</svg>
+<figcaption>图 3-2　上下文的八个格子：谁写进去，怎么漏掉</figcaption>
+</figure>
+<h3 id="s3-6-1-4-一图看全-上下文的八个格子-各有写入者-">1.4 一图看全：上下文的八个格子，各有写入者，也各有漏法</h3>
+<p>上下文不是一团文字，是八个格子拼起来的桌面：系统指令、任务目标、历史对话、检索资料、工具说明、环境状态、记忆与进度、失败修正。每个格子有不同的写入者——开发者写系统指令，检索器填资料，运行时补环境，上一轮留下记忆和失败修正。漏的方式也不同：配了没传、传了旧版、超预算被截断、被上一轮的错误污染。排查答错时，按格子逐项问“这一格现在装的是什么、谁装的、版本对不对”，比通读提示词快。</p>
+<h2 id="s3-7-二-逻辑-最小高信号集与信息治理">二、逻辑 · 最小高信号集与信息治理</h2>
+<h3 id="s3-8-2-1-最小高信号集-删到只留必需">2.1 最小高信号集：删到只留必需</h3>
+<p>好的上下文不是最全的那份，而是恰好够用的那份。做法是先问“回答这个问题最少需要哪几条信息”，只放这些；不够再补，而不是先全塞再删。</p>
+<h3 id="s3-9-2-2-上下文腐化-旧错误会污染新任务">2.2 上下文腐化：旧错误会污染新任务</h3>
+<p>一轮对话里，模型前面说错的一句话，会在后面被当成事实继续引用；过期的政策文件、上一版的需求说明留在窗口里，也会被反复使用。上下文会腐化，需要定期清理。</p>
+<h3 id="s3-10-2-3-信息治理四个动作">2.3 信息治理四个动作</h3>
+<table>
+<tr><th>动作</th><th>做法</th></tr>
+<tr><td>选择</td><td>只取与当前问题相关的段落</td></tr>
+<tr><td>压缩</td><td>长文档先摘要成要点，再放入</td></tr>
+<tr><td>隔离</td><td>不同任务用不同窗口，不让旧任务污染新任务</td></tr>
+<tr><td>删除过期</td><td>标注版本与日期，旧版本及时移出</td></tr>
+</table>
+<figure>
+<svg viewBox="0 0 680 296" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="最小高信号集的四步裁剪">
+<rect width="680" height="296" fill="#f7fbfc"/>
+<rect x="16" y="24" width="420" height="18" rx="4" fill="#d9e6ea"/>
+<text x="26" y="37" font-size="9.5" fill="#5f7887" text-anchor="start">300 页制度汇编（超预算）</text>
+<line x1="444" y1="33" x2="472" y2="33" stroke="#00796c" stroke-width="1.8"/><path d="M464.7 36.3 L472 33 L464.7 29.7" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<rect x="478" y="24" width="186" height="18" rx="4" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="571" y="37" font-size="9.5" fill="#17384c" text-anchor="middle">3 条现行条款</text>
+<rect x="16" y="70" width="148" height="86" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<circle cx="36" cy="90" r="10" fill="#00796c"/><text x="36" y="94" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">1</text>
+<text x="28" y="114" font-size="10.5" fill="#17384c" text-anchor="start" font-weight="bold">一句话写清问题</text>
+<text x="28" y="132" font-size="9" fill="#5f7887" text-anchor="start"><tspan x="28" dy="0">要回答的到底是什么</tspan></text>
+<line x1="166" y1="112" x2="180" y2="112" stroke="#00796c" stroke-width="1.8"/><path d="M172.7 115.3 L180 112 L172.7 108.7" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<rect x="184" y="70" width="148" height="86" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<circle cx="204" cy="90" r="10" fill="#00796c"/><text x="204" y="94" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">2</text>
+<text x="196" y="114" font-size="10.5" fill="#17384c" text-anchor="start" font-weight="bold">列最少必需</text>
+<text x="196" y="132" font-size="9" fill="#5f7887" text-anchor="start"><tspan x="196" dy="0">2-3 条，写不出就写 2 条</tspan></text>
+<line x1="334" y1="112" x2="348" y2="112" stroke="#00796c" stroke-width="1.8"/><path d="M340.7 115.3 L348 112 L340.7 108.7" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<rect x="352" y="70" width="148" height="86" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<circle cx="372" cy="90" r="10" fill="#00796c"/><text x="372" y="94" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">3</text>
+<text x="364" y="114" font-size="10.5" fill="#17384c" text-anchor="start" font-weight="bold">取现行版本</text>
+<text x="364" y="132" font-size="9" fill="#5f7887" text-anchor="start"><tspan x="364" dy="0">摘段落，标文件名、条款、日</tspan><tspan x="364" dy="12">期</tspan></text>
+<line x1="502" y1="112" x2="516" y2="112" stroke="#00796c" stroke-width="1.8"/><path d="M508.7 115.3 L516 112 L508.7 108.7" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<rect x="520" y="70" width="148" height="86" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<circle cx="540" cy="90" r="10" fill="#00796c"/><text x="540" y="94" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">4</text>
+<text x="532" y="114" font-size="10.5" fill="#17384c" text-anchor="start" font-weight="bold">打印清单核对</text>
+<text x="532" y="132" font-size="9" fill="#5f7887" text-anchor="start"><tspan x="532" dy="0">模型实收：来源 · 版本 · </tspan><tspan x="532" dy="12">非空</tspan></text>
+<path d="M420 158 C 420 196 260 196 258 160" fill="none" stroke="#a8741a" stroke-width="1.4" stroke-dasharray="5 4"/>
+<line x1="258" y1="166" x2="258" y2="160" stroke="#a8741a" stroke-width="1.4"/><path d="M261.3 167.3 L258 160 L254.7 167.3" fill="none" stroke="#a8741a" stroke-width="1.4"/>
+<text x="340" y="206" font-size="9.5" fill="#a8741a" text-anchor="middle">不够答 → 只补一条，再裁一次；不重贴整篇</text>
+<text x="340" y="276" font-size="10.5" fill="#5f7887" text-anchor="middle">判断点：删到只留必需，是这一步的验收标准</text>
+</svg>
+<figcaption>图 3-3　最小高信号集的四步裁剪</figcaption>
+</figure>
+<h3 id="s3-11-2-4-方法-最小高信号集的四步裁剪">2.4 方法：最小高信号集的四步裁剪</h3>
+<p>第一步，把问题写成一句话；第二步，列出回答它最少需要的三条信息，写不出三条就写两条；第三步，只取现行版本的对应段落，标注文件名、条款与日期；第四步，把模型此刻真正收到的内容列成清单，逐项核对来源、版本、是否为空。</p>
+<p>判断点：答案缺依据时先补一条，再重新裁剪，而不是把整篇文档贴进去。删到只留必需，是这一步的验收标准。</p>
+<h2 id="s3-12-三-工程-做一个能查政策的学生助手">三、工程 · 做一个能查政策的学生助手</h2>
+<p>任务：回答“转专业需要什么条件”。</p>
+<p>不给资料时，模型会按一般高校的常见做法回答，听起来合理，但和本校规定不符。给资料后，做法分四步。</p>
+<p>第一步，找到现行版本的《转专业管理办法》，记下发布日期。第二步，把与学生问题相关的三条拆出来：申请时间、成绩要求、名额限制。第三步，在指令里要求“只依据以下条款回答，条款未覆盖的写‘以教务处答复为准’”。第四步，在答案末尾附上条款出处与文件版本。</p>
+<p>这样回答可能不如泛泛而谈“流畅”，但每一句都能对回原文。</p>
+<blockquote>带伤疤的现场：有同学在助手的配置里加了一份“术语对照表”，测试时却发现回答里从没用过这些术语。排查后发现，这份表只在一条调用路径里传了进去，另一条路径漏了。配置里写了，不等于进了上下文。用“上下文清单法”核对：把模型此刻真正看到的全部信息列成一张清单，逐项对照，缺口立刻现形。</blockquote>
+<figure>
+<svg viewBox="0 0 680 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="术语表为什么一次都没被用上">
+<rect width="680" height="290" fill="#f7fbfc"/>
+<rect x="16" y="28" width="110" height="104" rx="7" fill="#eef5ff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="71" y="48" font-size="10" fill="#17384c" text-anchor="middle" font-weight="bold">配置文件</text>
+<text x="26" y="68" font-size="9.2" fill="#17384c" text-anchor="start">· 角色说明</text>
+<text x="26" y="86" font-size="9.2" fill="#17384c" text-anchor="start">· 术语表</text>
+<text x="26" y="104" font-size="9.2" fill="#17384c" text-anchor="start">· 政策条款</text>
+<rect x="140" y="30" width="170" height="40" rx="7" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="225" y="55" font-size="9.8" fill="#17384c" text-anchor="middle">路径 A：三块全传</text>
+<rect x="326" y="30" width="70" height="40" rx="7" fill="#dbe9f7" stroke="#2f6fb0" stroke-width="1.4"/>
+<text x="361" y="55" font-size="10" fill="#17384c" text-anchor="middle" font-weight="bold">模型</text>
+<rect x="412" y="30" width="252" height="40" rx="7" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="538" y="55" font-size="9.8" fill="#00796c" text-anchor="middle" font-weight="bold">回答里出现术语 ✓</text>
+<rect x="140" y="92" width="170" height="40" rx="7" fill="#fdeceb" stroke="#b32718" stroke-width="1.4"/>
+<text x="225" y="117" font-size="9.8" fill="#17384c" text-anchor="middle">路径 B：漏传术语表</text>
+<rect x="326" y="92" width="70" height="40" rx="7" fill="#dbe9f7" stroke="#2f6fb0" stroke-width="1.4"/>
+<text x="361" y="117" font-size="10" fill="#17384c" text-anchor="middle" font-weight="bold">模型</text>
+<rect x="412" y="92" width="252" height="40" rx="7" fill="#fdeceb" stroke="#b32718" stroke-width="1.4"/>
+<text x="538" y="117" font-size="9.8" fill="#b32718" text-anchor="middle" font-weight="bold">回答从不用术语 ✗</text>
+<line x1="126" y1="52" x2="138" y2="50" stroke="#00796c" stroke-width="1.8"/><path d="M131.3 54.4 L138 50 L130.3 48.0" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<line x1="126" y1="100" x2="138" y2="112" stroke="#b32718" stroke-width="1.4"/><path d="M130.5 109.1 L138 112 L135.1 104.5" fill="none" stroke="#b32718" stroke-width="1.4"/>
+<line x1="310" y1="50" x2="324" y2="50" stroke="#00796c" stroke-width="1.8"/><path d="M316.7 53.3 L324 50 L316.7 46.7" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<line x1="396" y1="50" x2="410" y2="50" stroke="#00796c" stroke-width="1.8"/><path d="M402.7 53.3 L410 50 L402.7 46.7" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<line x1="310" y1="112" x2="324" y2="112" stroke="#b32718" stroke-width="1.4"/><path d="M316.7 115.3 L324 112 L316.7 108.7" fill="none" stroke="#b32718" stroke-width="1.4"/>
+<line x1="396" y1="112" x2="410" y2="112" stroke="#b32718" stroke-width="1.4"/><path d="M402.7 115.3 L410 112 L402.7 108.7" fill="none" stroke="#b32718" stroke-width="1.4"/>
+<rect x="16" y="152" width="206" height="62" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="28" y="172" font-size="9.8" fill="#00796c" text-anchor="start" font-weight="bold">排查</text>
+<text x="28" y="190" font-size="8.8" fill="#5f7887" text-anchor="start"><tspan x="28" dy="0">打印模型实收内容 → 对照配置 → 缺口现形</tspan></text>
+<rect x="232" y="152" width="206" height="62" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="244" y="172" font-size="9.8" fill="#00796c" text-anchor="start" font-weight="bold">修法</text>
+<text x="244" y="190" font-size="8.8" fill="#5f7887" text-anchor="start"><tspan x="244" dy="0">三块收进一个装配函数，两条路径共用</tspan></text>
+<rect x="448" y="152" width="216" height="62" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="460" y="172" font-size="9.8" fill="#00796c" text-anchor="start" font-weight="bold">复测</text>
+<text x="460" y="190" font-size="8.8" fill="#5f7887" text-anchor="start"><tspan x="460" dy="0">两条路径清单一致，同一批问题用词一致</tspan></text>
+<text x="340" y="266" font-size="10.5" fill="#5f7887" text-anchor="middle">配置里写了 ≠ 模型看到了：先确认到了，再讨论好不好</text>
+</svg>
+<figcaption>图 3-4　术语表漏传：一条路径传了，一条路径没传</figcaption>
+</figure>
+<h2 id="s3-13-四-案例-术语表为什么一次都没被用上">四、案例 · 术语表为什么一次都没被用上</h2>
+<p>任务：给院系做一个政策问答助手，回答转专业、学分认定、缓考三类问题。配置里放了三块注入内容：角色说明、术语对照表、政策条款。</p>
+<table>
+<tr><th>阶段</th><th>做法</th><th>现象</th></tr>
+<tr><td>起点</td><td>三块内容写进同一个配置文件</td><td>测试时回答里从没出现过术语表里的说法</td></tr>
+<tr><td>排查一</td><td>以为是术语表写得太生僻</td><td>把术语换成常见词，仍然不用</td></tr>
+<tr><td>排查二</td><td>列上下文清单：把模型实际收到的内容打印出来</td><td>一条调用路径收到了三块，另一条只收到角色和条款</td></tr>
+<tr><td>改动</td><td>术语表改为在统一的装配函数里注入，两条路径共用</td><td>两条路径都能看到术语表</td></tr>
+<tr><td>复测</td><td>用同一批十个问题各跑两条路径</td><td>两条路径的回答用词一致，术语出现</td></tr>
+</table>
+<h3 id="s3-14-4-1-配置里写了-为什么模型没看到">4.1 配置里写了，为什么模型没看到</h3>
+<p>助手有两条调用路径：一条处理单轮提问，一条处理多轮追问。术语表当初只加在了单轮那条。多轮路径的测试问题恰好也是学生最常问的，于是“术语表没用”被当成了内容问题，而不是装配问题。配置是一份，到达模型的是一份，两者不是一回事。</p>
+<h3 id="s3-15-4-2-改动的落点-把注入收进一个函数">4.2 改动的落点：把注入收进一个函数</h3>
+<p>术语表、角色说明、条款三块统一由一个装配函数拼装，两条路径都只调用这个函数。这样以后再加一块，不会只加到一半。改动很小，价值在于把“记得传”变成了“没法漏”。</p>
+<h3 id="s3-16-4-3-复测-清单法先于内容优化">4.3 复测：清单法先于内容优化</h3>
+<p>复测前先打印模型实际收到的全部内容，确认两条路径的清单一致。这个动作后来成了每次改配置后的固定步骤。顺序很关键：先确认看到了，再讨论看到的内容好不好。</p>
+<h3 id="s3-17-4-4-可迁移的三步">4.4 可迁移的三步</h3>
+<ol><li>回答里该有的东西没出现，先查它到没到模型，再查它写得好不好。</li><li>多处注入就收成一个装配入口。</li><li>每次改配置，先打印清单再测答案。</li></ol>
+<h2 id="s3-18-本章判断">本章判断</h2>
+<p class="judge">上下文是新时代的源代码；关键动作不是塞更多，而是删到最小高信号集。配置里写了不等于模型看到了，要用清单核对模型此刻真正拿到的信息。</p>
+<h2 id="s3-19-练习">练习</h2>
+<ol><li>列出你最近一次用 AI 查资料时，模型实际看到的全部信息类别，指出哪一项缺失。</li><li>找一份超过两千字的文档，练习把它压缩成五条要点，并说明删掉了什么、为什么可以删。</li><li>选做：给一份资料加上版本号与日期，设计一条规则防止旧版本被引用。</li><li>照案例的清单法，把你助手实际收到的上下文打印一遍，标出“配了没传”或“版本不对”的格子。</li></ol>
+<details>
+<summary>参考答案要点</summary>
+<p>1. 清单通常包括：系统指令、问题、历史、资料、格式要求。常见缺口是“资料版本”和“不知道就说不知道”的约束。</p>
+<p>2. 判断标准：留下的五条能支撑回答原问题；删掉的是背景铺陈与重复表述。</p>
+<p>3. 规则示例：只引用日期最新且未被废止的文件；答案末尾必须标注文件版本与条款号。</p>
+<p>4. 逐格核对来源、版本、是否为空；常见缺口是术语表或环境状态漏传、旧版资料未下线。</p>
+</details>
+<h2 id="s3-20-核验标准">核验标准</h2>
+<table>
+<tr><th>等级</th><th>标准</th></tr>
+<tr><td>合格</td><td>能说出上下文的组成，知道模型没看到就会编</td></tr>
+<tr><td>良好</td><td>会做最小高信号集，能列出上下文清单</td></tr>
+<tr><td>优秀</td><td>能识别上下文腐化，能设计选择、压缩、隔离、删除过期的规则</td></tr>
+</table>
+<h2 id="s3-21-关键术语">关键术语</h2>
+<table>
+<tr><th>术语</th><th>英文</th><th>含义</th></tr>
+<tr><td>上下文窗口</td><td>Context Window</td><td>模型一次能看到的输入长度上限</td></tr>
+<tr><td>检索增强生成</td><td>RAG</td><td>先检索资料再生成回答的做法</td></tr>
+<tr><td>上下文腐化</td><td>Context Rot</td><td>过期或错误信息在窗口中持续影响输出</td></tr>
+<tr><td>位置效应</td><td>Lost in the Middle</td><td>长上下文中部信息容易被忽略的现象</td></tr>
+</table>
+<blockquote class="mentor">双师批注：教学上，学生最容易把“贴了文档”当成“给了上下文”，结果文档太长、版本太旧，反而更糟。工程上，上下文是有运维成本的：谁负责更新、多久清理一次、旧版本怎么下线，这些问题在项目上线后比技术选型更难。课堂练习里就要养成给资料标版本的习惯。</blockquote>
+<p class="src-note">资料来源：上下文工程综述 arXiv:2507.13334（V1）；Lost in the Middle 位置效应为公开研究结论（V1）；五招与四动作为教学归纳（V3）。</p></div></section>
+<section class="doc" id="doc4"><div class="doc-h"><span class="no">04</span><h2>第 4 篇 · 智能体工程：让模型自己调用工具</h2></div><div class="doc-body"><p>前面两层解决“答得对不对”。到了这一层，模型不再只输出文字，而是开始调用工具去查、去算、去执行。智能体工程管的不是模型更聪明，而是让它多出一双手脚。</p>
+<h2 id="s4-1-前提边界">前提边界</h2>
+<ul><li>讨论的是单任务内调用工具的智能体，不涉及多智能体协作（那是图工程）。</li><li>智能体工程不解决权限边界与结果验证，那是驾驭层的事。</li><li>课堂练习只调用只读接口或本地模拟函数，不连接真实生产系统。</li></ul>
+<h2 id="s4-2-一-原理-智能体到底新在哪">一、原理 · 智能体到底新在哪</h2>
+<h3 id="s4-3-1-1-从生成文本到调用工具">1.1 从生成文本到调用工具</h3>
+<p>没有工具时，模型只能凭已有知识回答“今天的课表是什么”，答不准。给它一个查询课表的函数，它就能先调用、再根据返回结果作答。变化不在于回答更流畅，而在于任务能不能完成：考核指标从回答质量变成了任务完成率。</p>
+<figure>
+<svg viewBox="0 0 680 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="智能体的观察行动循环">
+<rect width="680" height="260" fill="#f7fbfc"/>
+<rect x="30" y="100" width="110" height="54" rx="7" fill="#e3f2f0" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="85" y="131" font-size="13" fill="#17384c" text-anchor="middle" font-weight="bold">任务目标</text>
+<rect x="200" y="86" width="150" height="82" rx="7" fill="#dbe9f7" stroke="#2f6fb0" stroke-width="1.4"/>
+<text x="275" y="118" font-size="14" fill="#17384c" text-anchor="middle" font-weight="bold">模型</text>
+<text x="275" y="140" font-size="10" fill="#6b8494" text-anchor="middle">决定下一步</text>
+<rect x="420" y="86" width="150" height="82" rx="7" fill="#f6ecd4" stroke="#b07d1f" stroke-width="1.4"/>
+<text x="495" y="118" font-size="14" fill="#17384c" text-anchor="middle" font-weight="bold">工具</text>
+<text x="495" y="140" font-size="10" fill="#6b8494" text-anchor="middle">查询 / 计算 / 执行</text>
+<rect x="200" y="196" width="150" height="44" rx="7" fill="#eef5ff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="275" y="222" font-size="12" fill="#17384c" text-anchor="middle">观察结果</text>
+<line x1="140" y1="127" x2="196" y2="127" stroke="#00796c" stroke-width="2"/><path d="M188 122 L196 127 L188 132" fill="none" stroke="#00796c" stroke-width="2"/>
+<line x1="350" y1="110" x2="416" y2="110" stroke="#00796c" stroke-width="2"/><path d="M408 105 L416 110 L408 115" fill="none" stroke="#00796c" stroke-width="2"/>
+<text x="383" y="100" font-size="10" fill="#6b8494" text-anchor="middle">调用</text>
+<line x1="495" y1="168" x2="495" y2="194" stroke="#b07d1f" stroke-width="2"/><path d="M487 189 L495 194 L487 199" fill="none" stroke="#b07d1f" stroke-width="2"/>
+<line x1="420" y1="218" x2="354" y2="218" stroke="#2f6fb0" stroke-width="2"/><path d="M346 213 L354 218 L346 223" fill="none" stroke="#2f6fb0" stroke-width="2"/>
+<line x1="275" y1="196" x2="275" y2="172" stroke="#2f6fb0" stroke-width="2"/><path d="M267 167 L275 172 L267 177" fill="none" stroke="#2f6fb0" stroke-width="2"/>
+<text x="340" y="40" font-size="12" fill="#00796c" text-anchor="middle" font-weight="bold">三件事：任务规划 · 工具调用 · 观察与行动</text>
+<text x="85" y="180" font-size="10" fill="#6b8494" text-anchor="middle">决定调用什么</text>
+<text x="340" y="252" font-size="11" fill="#6b8494" text-anchor="middle">失败要如实返回，模型才能如实回答</text>
+</svg>
+<figcaption>图 4-1　智能体的观察行动循环</figcaption>
+</figure>
+<h3 id="s4-4-1-2-智能体层只管三件事">1.2 智能体层只管三件事</h3>
+<table>
+<tr><th>要素</th><th>解决什么</th><th>常见失败</th></tr>
+<tr><td>任务规划</td><td>把目标拆成可执行的步骤</td><td>步骤缺失或顺序错乱</td></tr>
+<tr><td>工具调用</td><td>选对工具、填对参数</td><td>选错工具、参数格式错、调用不存在的函数</td></tr>
+<tr><td>观察与行动循环</td><td>根据返回结果决定下一步</td><td>工具报错仍继续编答案</td></tr>
+</table>
+<p>这三件事构成一个基本循环：模型决定调用什么工具，拿到返回结果，再判断是继续调用还是给出结论。</p>
+<h3 id="s4-5-1-3-智能体层的边界">1.3 智能体层的边界</h3>
+<p>它不解决越权与验证。模型可以调用工具，但谁允许它调用、调用失败怎么办，属于驾驭层。它也不解决跨时间的持续迭代，那是循环层。</p>
+<figure>
+<svg viewBox="0 0 680 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="工具说明卡的五个字段与对应错法">
+<rect width="680" height="310" fill="#f7fbfc"/>
+<rect x="24" y="34" width="270" height="230" rx="7" fill="#ffffff" stroke="#00796c" stroke-width="1.4"/>
+<rect x="24" y="34" width="270" height="30" rx="7" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="159" y="54" font-size="11" fill="#17384c" text-anchor="middle" font-weight="bold">query_course_week</text>
+<text x="36" y="76" font-size="9.5" fill="#5f7887" text-anchor="start">名称</text>
+<text x="36" y="90" font-size="10" fill="#17384c" text-anchor="start">query_course_week</text>
+<line x1="30" y1="96" x2="288" y2="96" stroke="#cfe0e6" stroke-width="0.8"/>
+<text x="36" y="109" font-size="9.5" fill="#5f7887" text-anchor="start">用途</text>
+<text x="36" y="123" font-size="10" fill="#17384c" text-anchor="start">查某周某天的课程</text>
+<line x1="30" y1="129" x2="288" y2="129" stroke="#cfe0e6" stroke-width="0.8"/>
+<text x="36" y="142" font-size="9.5" fill="#5f7887" text-anchor="start">何时用</text>
+<text x="36" y="156" font-size="10" fill="#17384c" text-anchor="start">用户问“哪天、下周几有什么课”</text>
+<line x1="30" y1="162" x2="288" y2="162" stroke="#cfe0e6" stroke-width="0.8"/>
+<text x="36" y="175" font-size="9.5" fill="#5f7887" text-anchor="start">参数</text>
+<text x="36" y="189" font-size="10" fill="#17384c" text-anchor="start">week: int, day: int（1-7）</text>
+<line x1="30" y1="195" x2="288" y2="195" stroke="#cfe0e6" stroke-width="0.8"/>
+<text x="36" y="208" font-size="9.5" fill="#5f7887" text-anchor="start">返回</text>
+<text x="36" y="222" font-size="10" fill="#17384c" text-anchor="start">course, time, room</text>
+<line x1="30" y1="228" x2="288" y2="228" stroke="#cfe0e6" stroke-width="0.8"/>
+<text x="36" y="241" font-size="9.5" fill="#5f7887" text-anchor="start">示例</text>
+<text x="36" y="255" font-size="10" fill="#17384c" text-anchor="start">query_course_week(week=12, day=3)</text>
+<line x1="300" y1="79" x2="326" y2="79" stroke="#b32718" stroke-width="1.4"/><path d="M318.7 82.3 L326 79 L318.7 75.7" fill="none" stroke="#b32718" stroke-width="1.4"/>
+<rect x="330" y="66" width="310" height="26" rx="5" fill="#fdeceb" stroke="#b32718" stroke-width="1.4"/>
+<text x="342" y="83" font-size="10" fill="#17384c" text-anchor="start">名称相似 → 选错工具</text>
+<line x1="300" y1="112" x2="326" y2="112" stroke="#b32718" stroke-width="1.4"/><path d="M318.7 115.3 L326 112 L318.7 108.7" fill="none" stroke="#b32718" stroke-width="1.4"/>
+<rect x="330" y="99" width="310" height="26" rx="5" fill="#fdeceb" stroke="#b32718" stroke-width="1.4"/>
+<text x="342" y="116" font-size="10" fill="#17384c" text-anchor="start">用途含糊 → 该用不用</text>
+<line x1="300" y1="178" x2="326" y2="178" stroke="#b32718" stroke-width="1.4"/><path d="M318.7 181.3 L326 178 L318.7 174.7" fill="none" stroke="#b32718" stroke-width="1.4"/>
+<rect x="330" y="165" width="310" height="26" rx="5" fill="#fdeceb" stroke="#b32718" stroke-width="1.4"/>
+<text x="342" y="182" font-size="10" fill="#17384c" text-anchor="start">类型没写 → 传错格式</text>
+<line x1="300" y1="211" x2="326" y2="211" stroke="#b32718" stroke-width="1.4"/><path d="M318.7 214.3 L326 211 L318.7 207.7" fill="none" stroke="#b32718" stroke-width="1.4"/>
+<rect x="330" y="198" width="310" height="26" rx="5" fill="#fdeceb" stroke="#b32718" stroke-width="1.4"/>
+<text x="342" y="215" font-size="10" fill="#17384c" text-anchor="start">字段没写 → 读错结果</text>
+<line x1="300" y1="244" x2="326" y2="244" stroke="#b32718" stroke-width="1.4"/><path d="M318.7 247.3 L326 244 L318.7 240.7" fill="none" stroke="#b32718" stroke-width="1.4"/>
+<rect x="330" y="231" width="310" height="26" rx="5" fill="#fdeceb" stroke="#b32718" stroke-width="1.4"/>
+<text x="342" y="248" font-size="10" fill="#17384c" text-anchor="start">没有示例 → 首次就调错</text>
+<text x="340" y="296" font-size="11" fill="#5f7887" text-anchor="middle">模型看不到代码，只看到这张卡：五个字段各对应一种错法</text>
+</svg>
+<figcaption>图 4-2　工具说明卡的五个字段与对应错法</figcaption>
+</figure>
+<h3 id="s4-6-1-4-一图看全-模型看的是工具说明-不是代码">1.4 一图看全：模型看的是工具说明，不是代码</h3>
+<p>一个工具交给模型时，它实际能看到的只有五个字段：名称、用途、何时用、参数、返回。代码写得再漂亮，说明含糊它就选错。五个字段各自对应一种错法：名称相似选错工具，用途含糊该用不用，参数类型没写传错格式，返回字段没写读错结果，没有示例第一次调用就出错。工具接得对不对，先看这张说明卡写得全不全。</p>
+<h2 id="s4-7-二-逻辑-工具是手脚-描述是说明书">二、逻辑 · 工具是手脚，描述是说明书</h2>
+<h3 id="s4-8-2-1-工具选得对不对-取决于说明写得清不清">2.1 工具选得对不对，取决于说明写得清不清</h3>
+<p>模型不是看代码选工具，而是看工具的名称、用途描述和参数说明。描述写得含糊，它就会选错工具；参数格式没写清，它就会传错。给每个工具写清楚：做什么、什么时候用、参数是什么类型、返回什么。</p>
+<h3 id="s4-9-2-2-观察环节要如实返回">2.2 观察环节要如实返回</h3>
+<p>工具返回错误时，必须把错误如实交给模型，而不是吞掉。吞掉错误，模型只能猜，猜出来的答案往往比报错更危险。</p>
+<h3 id="s4-10-2-3-用任务完成率验收">2.3 用任务完成率验收</h3>
+<p>评价一个智能体，不看它答得像不像，而看它把任务做完的比例：调用了正确的工具、拿到了正确的结果、给出了可用的结论。这个比例才是工程指标。</p>
+<figure>
+<svg viewBox="0 0 680 296" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="把业务动作封装成工具的四步">
+<rect width="680" height="296" fill="#f7fbfc"/>
+<rect x="16" y="22" width="300" height="74" rx="7" fill="#fdeceb" stroke="#b32718" stroke-width="1.4"/>
+<text x="30" y="44" font-size="10.5" fill="#b32718" text-anchor="start" font-weight="bold">一个通用查询口</text>
+<text x="30" y="62" font-size="9.5" fill="#17384c" text-anchor="start">参数能写成任意 SQL，返回整张表</text>
+<text x="30" y="82" font-size="9.5" fill="#b32718" text-anchor="start">→ 条件写错、查错范围、结果读不完</text>
+<line x1="320" y1="58" x2="344" y2="58" stroke="#00796c" stroke-width="1.8"/><path d="M336.7 61.3 L344 58 L336.7 54.7" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<rect x="350" y="22" width="314" height="74" rx="7" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="364" y="44" font-size="10.5" fill="#00796c" text-anchor="start" font-weight="bold">四个业务工具</text>
+<rect x="364" y="54" width="64" height="22" rx="11.0" fill="#ffffff" stroke="#00796c" stroke-width="1.4"/><text x="396.0" y="68.42" font-size="9.5" fill="#17384c" text-anchor="middle">查设备</text>
+<rect x="436" y="54" width="64" height="22" rx="11.0" fill="#ffffff" stroke="#00796c" stroke-width="1.4"/><text x="468.0" y="68.42" font-size="9.5" fill="#17384c" text-anchor="middle">查工单</text>
+<rect x="508" y="54" width="64" height="22" rx="11.0" fill="#ffffff" stroke="#00796c" stroke-width="1.4"/><text x="540.0" y="68.42" font-size="9.5" fill="#17384c" text-anchor="middle">查维修</text>
+<rect x="580" y="54" width="64" height="22" rx="11.0" fill="#ffffff" stroke="#00796c" stroke-width="1.4"/><text x="612.0" y="68.42" font-size="9.5" fill="#17384c" text-anchor="middle">查手册</text>
+<text x="364" y="90" font-size="9" fill="#5f7887" text-anchor="start">字段有限、返回明确、命名统一</text>
+<rect x="16" y="116" width="152" height="96" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<circle cx="36" cy="136" r="10" fill="#00796c"/><text x="36" y="140" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">1</text>
+<text x="28" y="160" font-size="10.5" fill="#17384c" text-anchor="start" font-weight="bold">列动宾动作</text>
+<text x="28" y="180" font-size="9" fill="#5f7887" text-anchor="start"><tspan x="28" dy="0">这个岗位实际会做什么</tspan></text>
+<line x1="170" y1="164" x2="178" y2="164" stroke="#00796c" stroke-width="1.8"/><path d="M170.7 167.3 L178 164 L170.7 160.7" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<rect x="182" y="116" width="152" height="96" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<circle cx="202" cy="136" r="10" fill="#00796c"/><text x="202" y="140" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">2</text>
+<text x="194" y="160" font-size="10.5" fill="#17384c" text-anchor="start" font-weight="bold">定有限字段</text>
+<text x="194" y="180" font-size="9" fill="#5f7887" text-anchor="start"><tspan x="194" dy="0">输入与返回都只留必需</tspan></text>
+<line x1="336" y1="164" x2="344" y2="164" stroke="#00796c" stroke-width="1.8"/><path d="M336.7 167.3 L344 164 L336.7 160.7" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<rect x="348" y="116" width="152" height="96" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<circle cx="368" cy="136" r="10" fill="#00796c"/><text x="368" y="140" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">3</text>
+<text x="360" y="160" font-size="10.5" fill="#17384c" text-anchor="start" font-weight="bold">写说明 + 示例</text>
+<text x="360" y="180" font-size="9" fill="#5f7887" text-anchor="start"><tspan x="360" dy="0">用途 · 何时用 · 参数 · </tspan><tspan x="360" dy="12">返回 · 示例</tspan></text>
+<line x1="502" y1="164" x2="510" y2="164" stroke="#00796c" stroke-width="1.8"/><path d="M502.7 167.3 L510 164 L502.7 160.7" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<rect x="514" y="116" width="152" height="96" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<circle cx="534" cy="136" r="10" fill="#00796c"/><text x="534" y="140" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">4</text>
+<text x="526" y="160" font-size="10.5" fill="#17384c" text-anchor="start" font-weight="bold">定三种失败返回</text>
+<text x="526" y="180" font-size="9" fill="#5f7887" text-anchor="start"><tspan x="526" dy="0">报错 · 超时 · 空结果，各不</tspan><tspan x="526" dy="12">一样</tspan></text>
+<text x="340" y="252" font-size="10.5" fill="#b32718" text-anchor="middle">判断点：参数能写成任意 SQL，说明封装的不是业务动作，是数据库</text>
+<text x="340" y="280" font-size="10.5" fill="#5f7887" text-anchor="middle">工具少而明确，模型才选得对</text>
+</svg>
+<figcaption>图 4-3　把业务动作封装成工具的四步</figcaption>
+</figure>
+<h3 id="s4-11-2-4-方法-把业务动作封装成工具的四步">2.4 方法：把业务动作封装成工具的四步</h3>
+<p>第一步，列出这个岗位实际会做的动作，用动宾短语写，比如“查某台设备的历史工单”；第二步，给每个动作定有限的输入字段和返回字段；第三步，写清用途、何时用、参数格式，并附一个调用示例；第四步，定好三种失败返回：报错、超时、空结果。</p>
+<p>判断点：如果一个工具的参数可以写成任意 SQL，说明封装的不是业务动作，是数据库。工具数量少而明确，模型才选得对。</p>
+<h2 id="s4-12-三-工程-做一个能查课表的对话助手">三、工程 · 做一个能查课表的对话助手</h2>
+<p>任务：用户问“下周三有什么课”，助手要查出结果并回答。</p>
+<p>第一步，定义工具：查询某周某天的课程，参数是周次和星期，返回课程名、时间、地点。</p>
+<p>第二步，写清工具说明：说明用途、参数格式、返回字段，并给一个调用示例。</p>
+<p>第三步，把工具交给模型，要求它“需要课表数据时调用工具，不得凭记忆回答”。</p>
+<p>第四步，观察行动循环：模型发出调用，拿到返回，再组织答案；如果返回为空，回答“该日无课”而不是编造。</p>
+<blockquote>带伤疤的现场：有小组做的图书查询助手，在工具接口报错时没有把错误传回模型，模型于是编了一句“该书已借出”。用户看到的是一句流畅的假话。修正方法很简单：把错误信息显式返回，并要求模型在工具失败时如实说明失败原因。<strong>工具失败不可怕，失败被藏起来才可怕。</strong></blockquote>
+<figure>
+<svg viewBox="0 0 680 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一句流畅的假话：工具报错被吞掉之后">
+<rect width="680" height="330" fill="#f7fbfc"/>
+<text x="16" y="22" font-size="9.5" fill="#5f7887" text-anchor="start">之前</text>
+<rect x="16" y="30" width="96" height="40" rx="7" fill="#eef5ff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="64" y="55" font-size="9.5" fill="#17384c" text-anchor="middle">问：在架吗</text>
+<rect x="124" y="30" width="110" height="40" rx="7" fill="#eef5ff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="179" y="48" font-size="9.2" fill="#17384c" text-anchor="middle">模型调</text>
+<text x="179" y="62" font-size="8.8" fill="#5f7887" text-anchor="middle">query_book</text>
+<rect x="246" y="30" width="96" height="40" rx="7" fill="#fdeceb" stroke="#b32718" stroke-width="1.4"/>
+<text x="294" y="55" font-size="9.5" fill="#17384c" text-anchor="middle">接口 500</text>
+<rect x="354" y="30" width="140" height="40" rx="7" fill="#fdeceb" stroke="#b32718" stroke-width="1.4"/>
+<text x="424" y="48" font-size="9.2" fill="#17384c" text-anchor="middle">except:</text>
+<text x="424" y="62" font-size="8.8" fill="#5f7887" text-anchor="middle">return []</text>
+<line x1="112" y1="50" x2="122" y2="50" stroke="#00796c" stroke-width="1.8"/><path d="M114.7 53.3 L122 50 L114.7 46.7" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<line x1="234" y1="50" x2="244" y2="50" stroke="#00796c" stroke-width="1.8"/><path d="M236.7 53.3 L244 50 L236.7 46.7" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<line x1="342" y1="50" x2="352" y2="50" stroke="#00796c" stroke-width="1.8"/><path d="M344.7 53.3 L352 50 L344.7 46.7" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<rect x="16" y="90" width="126" height="40" rx="7" fill="#eef5ff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="79" y="115" font-size="9.5" fill="#17384c" text-anchor="middle">模型看到空列表</text>
+<rect x="154" y="90" width="150" height="40" rx="7" fill="#fdeceb" stroke="#b32718" stroke-width="1.4"/>
+<text x="229" y="115" font-size="9.8" fill="#17384c" text-anchor="middle" font-weight="bold">答“该书已借出”</text>
+<rect x="316" y="90" width="170" height="40" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="401" y="115" font-size="9.5" fill="#17384c" text-anchor="middle">用户到馆：书就在架上</text>
+<rect x="498" y="90" width="166" height="40" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="581" y="115" font-size="9.5" fill="#b32718" text-anchor="middle">假话被当场拆穿</text>
+<line x1="492" y1="70" x2="492" y2="78" stroke="#b32718" stroke-width="1.4"/><path d="M488.7 70.7 L492 78 L495.3 70.7" fill="none" stroke="#b32718" stroke-width="1.4"/>
+<path d="M492 78 L79 78 L79 88" fill="none" stroke="#b32718" stroke-width="1.4" stroke-dasharray="5 4"/>
+<line x1="79" y1="82" x2="79" y2="88" stroke="#b32718" stroke-width="1.4"/><path d="M75.7 80.7 L79 88 L82.3 80.7" fill="none" stroke="#b32718" stroke-width="1.4"/>
+<rect x="16" y="146" width="648" height="70" rx="7" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="30" y="166" font-size="10" fill="#00796c" text-anchor="start" font-weight="bold">改动：两处，缺一不可</text>
+<text x="30" y="186" font-size="9.5" fill="#17384c" text-anchor="start">① 包装函数不再吞异常：失败返回 {ok:false, error}，成功返回数据，结构上分得开</text>
+<text x="30" y="206" font-size="9.5" fill="#17384c" text-anchor="start">② 指令加一句：工具失败时如实说明，不得推测</text>
+<text x="16" y="240" font-size="9.5" fill="#5f7887" text-anchor="start">之后</text>
+<rect x="16" y="248" width="110" height="38" rx="7" fill="#eef5ff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="71" y="272" font-size="9.5" fill="#17384c" text-anchor="middle">接口 500</text>
+<rect x="138" y="248" width="152" height="38" rx="7" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="214" y="272" font-size="9.5" fill="#17384c" text-anchor="middle">{ok:false, error}</text>
+<rect x="302" y="248" width="206" height="38" rx="7" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="405" y="272" font-size="9.5" fill="#17384c" text-anchor="middle">答“服务不可用，无法确认”</text>
+<rect x="520" y="248" width="144" height="38" rx="7" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="592" y="272" font-size="9.5" fill="#00796c" text-anchor="middle">不再编造状态 ✓</text>
+<line x1="126" y1="267" x2="136" y2="267" stroke="#00796c" stroke-width="1.8"/><path d="M128.7 270.3 L136 267 L128.7 263.7" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<line x1="290" y1="267" x2="300" y2="267" stroke="#00796c" stroke-width="1.8"/><path d="M292.7 270.3 L300 267 L292.7 263.7" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<line x1="508" y1="267" x2="518" y2="267" stroke="#00796c" stroke-width="1.8"/><path d="M510.7 270.3 L518 267 L510.7 263.7" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<text x="340" y="314" font-size="10" fill="#5f7887" text-anchor="middle">复测先测失败：断接口、空参数、超长书名，三种都如实说明</text>
+</svg>
+<figcaption>图 4-4　一句流畅的假话是怎么产生的</figcaption>
+</figure>
+<h2 id="s4-13-四-案例-一句流畅的假话-工具报错被吞掉之后">四、案例 · 一句流畅的假话：工具报错被吞掉之后</h2>
+<p>任务：小组作业，做一个图书馆藏书查询助手，输入书名，输出在架状态与馆藏位置。</p>
+<table>
+<tr><th>阶段</th><th>做法</th><th>现象</th></tr>
+<tr><td>起点</td><td>调图书馆查询接口，接口返回 JSON</td><td>正常时回答准确</td></tr>
+<tr><td>卡点</td><td>接口超时返回 500，包装函数里写了 except 返回空列表</td><td>助手回答“该书已借出”，语气肯定</td></tr>
+<tr><td>发现</td><td>同学拿这本书去借，书就在架上</td><td>假话被当场拆穿</td></tr>
+<tr><td>改动</td><td>包装函数不再吞异常，改为返回 {ok:false, error:“接口超时”}；指令加一句“工具失败时如实说明，不得推测”</td><td>助手回答“查询服务暂时不可用，无法确认馆藏状态”</td></tr>
+<tr><td>复测</td><td>断开接口重跑同一问题</td><td>失败被如实说出，不再出现编造状态</td></tr>
+</table>
+<h3 id="s4-14-4-1-假话是怎么来的">4.1 假话是怎么来的</h3>
+<p>模型拿到的返回是一个空列表。空列表在它看来和“查到了，但没有结果”长得一样，于是按常识补了一句“已借出”。问题不在模型爱撒谎，在于包装函数把“没查成”改写成了“查了没有”。这个改写发生在代码里，模型无从分辨。</p>
+<h3 id="s4-15-4-2-改动只有两处">4.2 改动只有两处</h3>
+<p>一处是返回结构：失败时返回带 ok 标志和错误信息的对象，成功时返回数据，两种情况在结构上就能区分。一处是指令：工具失败时如实说明失败原因。前者让模型能分辨，后者让模型知道该怎么答。只改指令不改返回，模型仍然看不到区别。</p>
+<h3 id="s4-16-4-3-复测-先断接口-再看回答">4.3 复测：先断接口，再看回答</h3>
+<p>复测不是问几个正常问题，而是故意制造失败：断接口、传空参数、给超长书名。三种失败下助手都如实说明，没有一次编造。验收指标也从“答得像不像”换成了“三次失败里几次说对了”。</p>
+<h3 id="s4-17-4-4-可迁移的三步">4.4 可迁移的三步</h3>
+<ol><li>写包装函数时，失败和空结果是两件事，不要用同一个返回值。</li><li>工具说明写全五个字段，示例不能省。</li><li>复测先测失败路径，再测正常路径。</li></ol>
+<h2 id="s4-18-本章判断">本章判断</h2>
+<p class="judge">智能体不是更聪明的模型，而是能调用工具的模型；它的考核指标是任务完成率，不是回答漂亮程度。工具失败要显式返回，不能让模型用猜测补上。</p>
+<h2 id="s4-19-练习">练习</h2>
+<ol><li>给“查空教室”设计一个工具，写出名称、参数、返回字段和一段说明。</li><li>画出一次工具调用的观察行动循环，标出模型可能出错的三个位置。</li><li>选做：故意让工具返回一个错误，观察你的助手会不会编答案，并修正它。</li><li>找出你写过的一个 except 或 catch，问一句：它把失败改写成了什么？</li></ol>
+<details>
+<summary>参考答案要点</summary>
+<p>1. 工具名如 query_free_rooms，参数为日期、时间段、楼栋，返回教室号与容量；说明里要写参数格式和调用示例。</p>
+<p>2. 三个易错位置：选错工具、参数填错、工具报错后编造结果。</p>
+<p>3. 修正要点：把错误信息原样返回给模型，并在指令里要求“工具失败时说明失败，不得推测结果”。</p>
+<p>4. 常见改写是返回空列表、空字符串或默认值；改法是让失败带结构化的错误标志，并让指令要求如实说明。</p>
+</details>
+<h2 id="s4-20-核验标准">核验标准</h2>
+<table>
+<tr><th>等级</th><th>标准</th></tr>
+<tr><td>合格</td><td>能说出智能体的三件事，能定义一个有说明的工具</td></tr>
+<tr><td>良好</td><td>能画出观察行动循环，能指出三个易错位置</td></tr>
+<tr><td>优秀</td><td>能处理工具失败与空结果，能用任务完成率评价助手</td></tr>
+</table>
+<h2 id="s4-21-关键术语">关键术语</h2>
+<table>
+<tr><th>术语</th><th>英文</th><th>含义</th></tr>
+<tr><td>工具调用</td><td>Tool Calling</td><td>模型按约定格式请求调用外部函数</td></tr>
+<tr><td>观察行动循环</td><td>Observation-Action Loop</td><td>模型根据工具返回决定下一步的循环</td></tr>
+<tr><td>任务完成率</td><td>Task Success Rate</td><td>任务被正确完成的比例</td></tr>
+<tr><td>函数说明</td><td>Tool Schema</td><td>工具的名称、用途、参数与返回定义</td></tr>
+</table>
+<blockquote class="mentor">双师批注：教学上，学生容易把“接上了一个 API”当成“做好了智能体”，忽略了工具说明和错误处理。工程上，智能体上线后最常见的故障不是模型笨，而是接口超时、参数变更、返回为空。课堂上故意制造一次工具失败，比讲十遍“要做好异常处理”都管用。</blockquote>
+<p class="src-note">资料来源：智能体工程实践与函数调用为公开资料归纳（V2）；三要素与任务完成率为教学归纳（V3）。</p></div></section>
+<section class="doc" id="doc5"><div class="doc-h"><span class="no">05</span><h2>第 5 篇 · 驾驭工程：给智能体搭一个稳定的壳</h2></div><div class="doc-body"><p>智能体会调用工具之后，新的问题出现了：它能做的事越多，做错事的后果越大。这一层不教模型怎么更聪明，而是给它搭一个壳：能做什么、不能做什么、做错了怎么被发现。公式很直白：智能体 = 模型 + 驾驭环境。</p>
+<h2 id="s5-1-前提边界">前提边界</h2>
+<ul><li>驾驭工程管单次任务的可靠运行，不管跨时间的持续收敛，那是下一篇循环工程。</li><li>它不提升模型能力，只限制和验证模型行为。</li><li>课堂练习在本地环境进行，使用只读接口和模拟数据，不连接真实系统。</li></ul>
+<h2 id="s5-2-一-原理-为什么需要一个壳">一、原理 · 为什么需要一个壳</h2>
+<h3 id="s5-3-1-1-能力不只取决于模型多聪明">1.1 能力不只取决于模型多聪明</h3>
+<p>同一个模型，放进一个没有权限限制、没有超时、没有验证的环境，和一个有沙箱、有预算、有日志的环境，结果完全不同。模型是发动机，驾驭环境是方向盘、刹车和仪表盘。没有壳的智能体只能演示，不能交付。</p>
+<h3 id="s5-4-1-2-语言说服不可靠-代码强制才可靠">1.2 语言说服不可靠，代码强制才可靠</h3>
+<p>在提示词里写“不要删除数据”，是柔性约束，模型可能照做，也可能在某一次理解偏差时照删。在系统层面把删除接口移除，是刚性约束，模型想删也删不了。</p>
+<table>
+<tr><th>要求</th><th>柔性写法</th><th>刚性写法</th></tr>
+<tr><td>不删数据</td><td>提示词里声明</td><td>不提供删除接口，或只读权限</td></tr>
+<tr><td>返回格式正确</td><td>提醒“请返回 JSON”</td><td>用 Schema 校验，不合规就拒绝</td></tr>
+<tr><td>控制成本</td><td>提示“尽量简短”</td><td>设置调用预算与超时</td></tr>
+<tr><td>人工确认</td><td>提示“重要操作先问用户”</td><td>在高风险操作前插入审批节点</td></tr>
+</table>
+<h3 id="s5-5-1-3-驾驭层的边界">1.3 驾驭层的边界</h3>
+<p>它保证单次任务在边界内可靠完成，不保证任务在长时间里持续逼近目标。它也不替代人工判断：审批点、放行规则仍然由人设定。</p>
+<figure>
+<svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="壳的五层：每层拿掉会怎样">
+<rect width="680" height="300" fill="#f7fbfc"/>
+<rect x="16" y="26" width="428" height="248" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="26" y="44" font-size="10" fill="#5f7887" text-anchor="start">记录与审批：日志 · 人工确认</text>
+<rect x="52" y="50" width="356" height="200" rx="7" fill="#ffffff" stroke="#2f6fb0" stroke-width="1.4"/>
+<text x="62" y="68" font-size="10" fill="#5f7887" text-anchor="start">结果校验：Schema · 验证器</text>
+<rect x="88" y="74" width="284" height="152" rx="7" fill="#ffffff" stroke="#a8741a" stroke-width="1.4"/>
+<text x="98" y="92" font-size="10" fill="#5f7887" text-anchor="start">运行限制：沙箱 · 超时 · 重试 · 预算</text>
+<rect x="124" y="98" width="212" height="104" rx="7" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="134" y="116" font-size="10" fill="#5f7887" text-anchor="start">工具白名单</text>
+<rect x="160" y="122" width="140" height="56" rx="7" fill="#dbe9f7" stroke="#2f6fb0" stroke-width="1.4"/>
+<text x="230" y="155" font-size="14" fill="#17384c" text-anchor="middle" font-weight="bold">模型</text>
+<rect x="458" y="40" width="206" height="46" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="468" y="59" font-size="10.5" fill="#b32718" text-anchor="start" font-weight="bold">拿掉审批与日志</text>
+<text x="468" y="77" font-size="9.5" fill="#5f7887" text-anchor="start">→ 出错只能靠猜，追不到人</text>
+<rect x="458" y="100" width="206" height="46" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="468" y="119" font-size="10.5" fill="#b32718" text-anchor="start" font-weight="bold">拿掉校验</text>
+<text x="468" y="137" font-size="9.5" fill="#5f7887" text-anchor="start">→ 错格式的数据流到下游</text>
+<rect x="458" y="160" width="206" height="46" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="468" y="179" font-size="10.5" fill="#b32718" text-anchor="start" font-weight="bold">拿掉超时与预算</text>
+<text x="468" y="197" font-size="9.5" fill="#5f7887" text-anchor="start">→ 一个卡住的请求拖住整个队列</text>
+<rect x="458" y="220" width="206" height="46" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="468" y="239" font-size="10.5" fill="#b32718" text-anchor="start" font-weight="bold">拿掉白名单</text>
+<text x="468" y="257" font-size="9.5" fill="#5f7887" text-anchor="start">→ 模型会去调不存在的接口</text>
+<text x="340" y="292" font-size="10.5" fill="#5f7887" text-anchor="middle">逐层问一句“这层拿掉会怎样”：答不出后果的层，可能本来就不需要</text>
+</svg>
+<figcaption>图 5-2　壳的五层：每层拿掉会怎样</figcaption>
+</figure>
+<h3 id="s5-6-1-4-一图看全-壳的五层-每层拿掉会怎样">1.4 一图看全：壳的五层，每层拿掉会怎样</h3>
+<p>把壳拆开，从里到外是五层：模型、工具白名单、运行限制（沙箱、超时、重试上限、预算）、结果校验（Schema、验证器）、记录与审批（日志、人工确认）。每一层都能单独拿掉，拿掉之后的后果也可以预先说出来：拿掉白名单，模型会去调不存在的接口；拿掉超时，一个卡住的请求会拖住整个队列；拿掉校验，错格式的数据会悄悄流到下游；拿掉日志，出错只能靠猜。这张图还有一个用法：逐层问“这层拿掉会怎样”，答不出后果的层，可能本来就不需要。</p>
+<figure>
+<svg viewBox="0 0 700 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="运行前中后三道闸门">
+<rect width="700" height="250" fill="#f7fbfc"/>
+<text x="18" y="112" font-size="10" fill="#6b8494" text-anchor="start">任务</text>
+<line x1="18" y1="125" x2="94" y2="125" stroke="#00796c" stroke-width="2"/><path d="M86 120 L94 125 L86 130" fill="none" stroke="#00796c" stroke-width="2"/>
+<rect x="96" y="60" width="156" height="130" rx="7" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="174" y="90" font-size="14" fill="#17384c" text-anchor="middle" font-weight="bold">运行前</text>
+<text x="174" y="120" font-size="10.5" fill="#17384c" text-anchor="middle">· 工具白名单</text>
+<text x="174" y="146" font-size="10.5" fill="#17384c" text-anchor="middle">· 权限分级</text>
+<text x="174" y="172" font-size="10.5" fill="#17384c" text-anchor="middle">· 初始校验</text>
+<line x1="252" y1="125" x2="280" y2="125" stroke="#00796c" stroke-width="2"/><path d="M272 120 L280 125 L272 130" fill="none" stroke="#00796c" stroke-width="2"/>
+<rect x="282" y="60" width="156" height="130" rx="7" fill="#dbe9f7" stroke="#2f6fb0" stroke-width="1.4"/>
+<text x="360" y="90" font-size="14" fill="#17384c" text-anchor="middle" font-weight="bold">运行中</text>
+<text x="360" y="120" font-size="10.5" fill="#17384c" text-anchor="middle">· 沙箱</text>
+<text x="360" y="146" font-size="10.5" fill="#17384c" text-anchor="middle">· 超时 / 重试上限</text>
+<text x="360" y="172" font-size="10.5" fill="#17384c" text-anchor="middle">· 预算上限</text>
+<line x1="438" y1="125" x2="466" y2="125" stroke="#00796c" stroke-width="2"/><path d="M458 120 L466 125 L458 130" fill="none" stroke="#00796c" stroke-width="2"/>
+<rect x="468" y="60" width="156" height="130" rx="7" fill="#f6ecd4" stroke="#b07d1f" stroke-width="1.4"/>
+<text x="546" y="90" font-size="14" fill="#17384c" text-anchor="middle" font-weight="bold">运行后</text>
+<text x="546" y="120" font-size="10.5" fill="#17384c" text-anchor="middle">· Schema 校验</text>
+<text x="546" y="146" font-size="10.5" fill="#17384c" text-anchor="middle">· 日志</text>
+<text x="546" y="172" font-size="10.5" fill="#17384c" text-anchor="middle">· 人工审批</text>
+<line x1="654" y1="125" x2="678" y2="125" stroke="#00796c" stroke-width="2"/><path d="M670 120 L678 125 L670 130" fill="none" stroke="#00796c" stroke-width="2"/>
+<text x="682" y="129" font-size="10" fill="#6b8494" text-anchor="end">结果</text>
+<text x="350" y="224" font-size="12" fill="#b32718" text-anchor="middle" font-weight="bold">宁可响亮失败，不要静默降级</text>
+</svg>
+<figcaption>图 5-1　运行前中后三道闸门</figcaption>
+</figure>
+<h2 id="s5-7-二-逻辑-三道闸门与响亮失败">二、逻辑 · 三道闸门与响亮失败</h2>
+<h3 id="s5-8-2-1-三道闸门-运行前-运行中-运行后">2.1 三道闸门：运行前、运行中、运行后</h3>
+<table>
+<tr><th>阶段</th><th>管什么</th><th>做法</th></tr>
+<tr><td>运行前</td><td>工具、权限、初始状态</td><td>工具白名单、权限分级、初始参数校验</td></tr>
+<tr><td>运行中</td><td>过程不失控</td><td>沙箱、超时、重试上限、预算上限</td></tr>
+<tr><td>运行后</td><td>结果可信</td><td>测试、Schema 校验、日志、人工审批</td></tr>
+</table>
+<h3 id="s5-9-2-2-响亮失败-宁可报错-不要假装成功">2.2 响亮失败：宁可报错，不要假装成功</h3>
+<p>缺配置就显式报错，接口失败就如实返回，格式不合规就拒绝并说明原因。静默回退看起来让系统更“稳”，实际上是把问题藏起来，让用户以为成功了。</p>
+<h3 id="s5-10-2-3-校验要放在解析之前">2.3 校验要放在解析之前</h3>
+<p>模型返回的结构化数据要先按 Schema 校验，再交给后续程序使用。解析顺序写反，或者不做校验直接取字段，会让一条错误数据悄悄流到下游。</p>
+<figure>
+<svg viewBox="0 0 680 296" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="把一条柔性约束改成刚性约束的五步">
+<rect width="680" height="296" fill="#f7fbfc"/>
+<rect x="16" y="32" width="120" height="96" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<circle cx="36" cy="52" r="10" fill="#00796c"/><text x="36" y="56" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">1</text>
+<text x="28" y="76" font-size="10.5" fill="#17384c" text-anchor="start" font-weight="bold">挑出柔性词</text>
+<text x="28" y="96" font-size="8.8" fill="#5f7887" text-anchor="start"><tspan x="28" dy="0">不要 · 请 · 尽量 ·</tspan><tspan x="28" dy="12"> 注意</tspan></text>
+<line x1="138" y1="80" x2="146" y2="80" stroke="#00796c" stroke-width="1.8"/><path d="M138.7 83.3 L146 80 L138.7 76.7" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<rect x="148" y="32" width="120" height="96" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<circle cx="168" cy="52" r="10" fill="#00796c"/><text x="168" y="56" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">2</text>
+<text x="160" y="76" font-size="10.5" fill="#17384c" text-anchor="start" font-weight="bold">判断后果</text>
+<text x="160" y="96" font-size="8.8" fill="#5f7887" text-anchor="start"><tspan x="160" dy="0">数据 · 资金 · 合规 </tspan><tspan x="160" dy="12">· 发布</tspan></text>
+<line x1="270" y1="80" x2="278" y2="80" stroke="#00796c" stroke-width="1.8"/><path d="M270.7 83.3 L278 80 L270.7 76.7" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<rect x="280" y="32" width="120" height="96" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<circle cx="300" cy="52" r="10" fill="#00796c"/><text x="300" y="56" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">3</text>
+<text x="292" y="76" font-size="10.5" fill="#17384c" text-anchor="start" font-weight="bold">选落点</text>
+<text x="292" y="96" font-size="8.8" fill="#5f7887" text-anchor="start"><tspan x="292" dy="0">接口 · 校验 · 预算 </tspan><tspan x="292" dy="12">· 审批</tspan></text>
+<line x1="402" y1="80" x2="410" y2="80" stroke="#00796c" stroke-width="1.8"/><path d="M402.7 83.3 L410 80 L402.7 76.7" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<rect x="412" y="32" width="120" height="96" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<circle cx="432" cy="52" r="10" fill="#00796c"/><text x="432" y="56" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">4</text>
+<text x="424" y="76" font-size="10.5" fill="#17384c" text-anchor="start" font-weight="bold">改写并记层</text>
+<text x="424" y="96" font-size="8.8" fill="#5f7887" text-anchor="start"><tspan x="424" dy="0">改在哪一层，写进文档</tspan></text>
+<line x1="534" y1="80" x2="542" y2="80" stroke="#00796c" stroke-width="1.8"/><path d="M534.7 83.3 L542 80 L534.7 76.7" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<rect x="544" y="32" width="120" height="96" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<circle cx="564" cy="52" r="10" fill="#00796c"/><text x="564" y="56" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">5</text>
+<text x="556" y="76" font-size="10.5" fill="#17384c" text-anchor="start" font-weight="bold">拔护栏实验</text>
+<text x="556" y="96" font-size="8.8" fill="#5f7887" text-anchor="start"><tspan x="556" dy="0">拿掉它，错误是否复发</tspan></text>
+<text x="340" y="146" font-size="9.5" fill="#5f7887" text-anchor="middle">② 的答案若是“后果轻”，就保留柔性，不必强改</text>
+<rect x="16" y="164" width="648" height="70" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="30" y="184" font-size="10" fill="#00796c" text-anchor="start" font-weight="bold">例：提示词里写着“不要删除数据”</text>
+<rect x="30" y="196" width="140" height="26" rx="5" fill="#fdeceb" stroke="#b32718" stroke-width="1.4"/>
+<text x="100" y="213" font-size="9.5" fill="#17384c" text-anchor="middle">提示词声明</text>
+<line x1="172" y1="209" x2="184" y2="209" stroke="#00796c" stroke-width="1.8"/><path d="M176.7 212.3 L184 209 L176.7 205.7" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<rect x="188" y="196" width="140" height="26" rx="5" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="258" y="213" font-size="9.5" fill="#17384c" text-anchor="middle">移除删除接口</text>
+<line x1="330" y1="209" x2="342" y2="209" stroke="#00796c" stroke-width="1.8"/><path d="M334.7 212.3 L342 209 L334.7 205.7" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<rect x="346" y="196" width="140" height="26" rx="5" fill="#eef5ff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="416" y="213" font-size="9.5" fill="#17384c" text-anchor="middle">恢复接口重跑</text>
+<line x1="488" y1="209" x2="500" y2="209" stroke="#00796c" stroke-width="1.8"/><path d="M492.7 212.3 L500 209 L492.7 205.7" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<rect x="504" y="196" width="140" height="26" rx="5" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="574" y="213" font-size="9.5" fill="#17384c" text-anchor="middle">错误复发 = 必要</text>
+<text x="340" y="272" font-size="10.5" fill="#5f7887" text-anchor="middle">判断点：改完还要靠模型自觉的，不算刚性</text>
+</svg>
+<figcaption>图 5-3　把柔性约束改成刚性约束的五步</figcaption>
+</figure>
+<h3 id="s5-11-2-4-方法-把一条柔性约束改成刚性约束的五步">2.4 方法：把一条柔性约束改成刚性约束的五步</h3>
+<p>第一步，把提示词里所有“不要”“请”“尽量”“注意”挑出来，列成一张清单；第二步，逐条判断后果：涉及数据、资金、合规、对外发布的，必须刚性；第三步，选落点：接口层删掉能力、校验层拒绝不合规、预算层设上限、流程层插审批；第四步，改写并记录改在哪一层；第五步，做拔护栏实验：把这条约束拿掉，看同类错误会不会复发，复发说明必要，不复发说明可以撤。</p>
+<p>判断点：改完仍要靠模型自觉的，不算刚性。</p>
+<h2 id="s5-12-三-工程-给课表助手加三道闸门">三、工程 · 给课表助手加三道闸门</h2>
+<p>第一步，运行前：助手只允许调用查询类工具，不提供任何修改课表的接口。</p>
+<p>第二步，运行中：每次工具调用设五秒超时、最多重试一次；单次对话设置调用次数上限。</p>
+<p>第三步，运行后：对返回结果做格式校验，缺字段就报错；记录每次调用的时间、参数、结果，便于排查。</p>
+<blockquote>带伤疤的现场：有小组的查询按钮在接口报错时仍然显示“查询成功”，只是结果为空，用户以为当天没课。修法是把错误状态显式显示出来，并在日志里记下失败原因。<strong>看起来可用，比明确失败更危险。</strong> 一个检验方法是：拔掉一条护栏，看同类错误多久会再出现。如果立刻复发，说明这条护栏是必要的。</blockquote>
+<figure>
+<svg viewBox="0 0 680 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="「查询成功」四个字，让一整天没课看起来正常">
+<rect width="680" height="330" fill="#f7fbfc"/>
+<text x="16" y="22" font-size="9.5" fill="#5f7887" text-anchor="start">之前</text>
+<rect x="16" y="28" width="92" height="40" rx="7" fill="#eef5ff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="62" y="53" font-size="9.5" fill="#17384c" text-anchor="middle">点查询</text>
+<rect x="120" y="28" width="100" height="40" rx="7" fill="#eef5ff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="170" y="53" font-size="9.5" fill="#17384c" text-anchor="middle">前端调接口</text>
+<rect x="232" y="28" width="104" height="40" rx="7" fill="#fdeceb" stroke="#b32718" stroke-width="1.4"/>
+<text x="284" y="53" font-size="9.5" fill="#17384c" text-anchor="middle">后端超时 500</text>
+<rect x="348" y="28" width="140" height="40" rx="7" fill="#fdeceb" stroke="#b32718" stroke-width="1.4"/>
+<text x="418" y="46" font-size="9.2" fill="#17384c" text-anchor="middle">catch:</text>
+<text x="418" y="60" font-size="8.8" fill="#5f7887" text-anchor="middle">return []</text>
+<line x1="108" y1="48" x2="118" y2="48" stroke="#00796c" stroke-width="1.8"/><path d="M110.7 51.3 L118 48 L110.7 44.7" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<line x1="220" y1="48" x2="230" y2="48" stroke="#00796c" stroke-width="1.8"/><path d="M222.7 51.3 L230 48 L222.7 44.7" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<line x1="336" y1="48" x2="346" y2="48" stroke="#00796c" stroke-width="1.8"/><path d="M338.7 51.3 L346 48 L338.7 44.7" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<rect x="16" y="86" width="170" height="40" rx="7" fill="#fdeceb" stroke="#b32718" stroke-width="1.4"/>
+<text x="101" y="111" font-size="9.5" fill="#17384c" text-anchor="middle" font-weight="bold">“查询成功” + 空列表</text>
+<rect x="198" y="86" width="150" height="40" rx="7" fill="#eef5ff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="273" y="111" font-size="9.5" fill="#17384c" text-anchor="middle">用户以为当天没课</text>
+<rect x="360" y="86" width="170" height="40" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="445" y="111" font-size="9.5" fill="#17384c" text-anchor="middle">到教学楼：教室空着</text>
+<rect x="542" y="86" width="122" height="40" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="603" y="111" font-size="9.5" fill="#b32718" text-anchor="middle">偶然发现</text>
+<line x1="488" y1="68" x2="488" y2="76" stroke="#b32718" stroke-width="1.4"/><path d="M484.7 68.7 L488 76 L491.3 68.7" fill="none" stroke="#b32718" stroke-width="1.4"/>
+<path d="M488 76 L101 76 L101 84" fill="none" stroke="#b32718" stroke-width="1.4" stroke-dasharray="5 4"/>
+<line x1="101" y1="80" x2="101" y2="84" stroke="#b32718" stroke-width="1.4"/><path d="M97.7 76.7 L101 84 L104.3 76.7" fill="none" stroke="#b32718" stroke-width="1.4"/>
+<rect x="16" y="144" width="648" height="66" rx="7" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="30" y="164" font-size="10" fill="#00796c" text-anchor="start" font-weight="bold">改动三处，缺一处就白改</text>
+<text x="30" y="184" font-size="9.5" fill="#17384c" text-anchor="start">后端返回错误态 · 前端为错误态单独写文案 · 日志记时间、参数、失败原因</text>
+<text x="30" y="202" font-size="9.2" fill="#b32718" text-anchor="start">只改后端，前端仍显示空列表，等于没改</text>
+<text x="16" y="234" font-size="9.5" fill="#5f7887" text-anchor="start">之后</text>
+<rect x="16" y="242" width="120" height="38" rx="7" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="76" y="266" font-size="9.5" fill="#17384c" text-anchor="middle">后端错误态</text>
+<rect x="148" y="242" width="190" height="38" rx="7" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="243" y="266" font-size="9.5" fill="#17384c" text-anchor="middle">“查询失败，请重试”</text>
+<rect x="350" y="242" width="130" height="38" rx="7" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="415" y="266" font-size="9.5" fill="#17384c" text-anchor="middle">日志有记录</text>
+<rect x="492" y="242" width="172" height="38" rx="7" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="578" y="266" font-size="9.5" fill="#00796c" text-anchor="middle">用户重试 ✓</text>
+<line x1="136" y1="261" x2="146" y2="261" stroke="#00796c" stroke-width="1.8"/><path d="M138.7 264.3 L146 261 L138.7 257.7" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<line x1="338" y1="261" x2="348" y2="261" stroke="#00796c" stroke-width="1.8"/><path d="M340.7 264.3 L348 261 L340.7 257.7" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<line x1="480" y1="261" x2="490" y2="261" stroke="#00796c" stroke-width="1.8"/><path d="M482.7 264.3 L490 261 L482.7 257.7" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<text x="340" y="314" font-size="10" fill="#5f7887" text-anchor="middle">拔护栏：把错误态改回空数组，假“查询成功”立刻复发 → 这条护栏必要</text>
+</svg>
+<figcaption>图 5-4　“查询成功”背后的静默降级链路</figcaption>
+</figure>
+<h2 id="s5-13-四-案例-查询成功-四个字-让一整天没课看起来正">四、案例 · “查询成功”四个字，让一整天没课看起来正常</h2>
+<p>任务：课程小组做的空教室查询助手，输入日期与时间段，输出可用教室。</p>
+<table>
+<tr><th>阶段</th><th>做法</th><th>现象</th></tr>
+<tr><td>起点</td><td>前端调用查询接口，接口异常时后端 catch 后返回空数组</td><td>界面显示“查询成功”，列表为空</td></tr>
+<tr><td>卡点</td><td>某天接口超时，用户看到“当天无可用教室”</td><td>用户以为真的没教室，改去图书馆</td></tr>
+<tr><td>发现</td><td>同学到教学楼发现教室空着</td><td>静默失败被偶然发现</td></tr>
+<tr><td>改动</td><td>后端返回错误态；前端区分“查询失败”和“没有结果”；日志记录失败原因与时间</td><td>失败时显示“查询失败，请重试”</td></tr>
+<tr><td>复测</td><td>断网、接口超时各测一次</td><td>两次都明确报错，日志有记录</td></tr>
+</table>
+<h3 id="s5-14-4-1-静默降级为什么危险">4.1 静默降级为什么危险</h3>
+<p>返回空数组看起来让系统更稳：不报错，界面不崩。但它把“没查成”和“查了没有”合并成了一种结果，用户失去判断依据。静默失败不会立刻被发现，往往要等到人用现实去核对才暴露，代价比一次报错大得多。</p>
+<h3 id="s5-15-4-2-改动的落点-错误要能走到用户眼前">4.2 改动的落点：错误要能走到用户眼前</h3>
+<p>后端把异常改成显式的错误态，前端为错误态单独准备文案，日志记下时间、参数、失败原因。三处都改，错误才走得到用户眼前。只改后端，前端仍然显示空列表，等于没改。</p>
+<h3 id="s5-16-4-3-复测-拔掉护栏看复发">4.3 复测：拔掉护栏看复发</h3>
+<p>复测时把错误态改回空数组，重跑同一场景，假“查询成功”立刻复发；恢复后再次消失。这个实验证明这条护栏是必要的，也给了它留在系统里的理由。</p>
+<h3 id="s5-17-4-4-可迁移的三步">4.4 可迁移的三步</h3>
+<ol><li>代码里每一个 catch，都问一句：失败被改写成了什么。</li><li>错误态、空结果、正常结果，在返回结构和界面文案上要三样分开。</li><li>新加的每条约束，都做一次拔护栏实验。</li></ol>
+<h2 id="s5-18-本章判断">本章判断</h2>
+<p class="judge">提示词说“应该怎么做”，驾驭环境定“实际允许怎么做”；语言说服不可靠，代码强制才可靠。宁可响亮失败，不要静默降级。</p>
+<h2 id="s5-19-练习">练习</h2>
+<ol><li>列出你的助手目前的三道闸门，指出缺了哪一道。</li><li>把一条柔性约束改写成刚性约束，写出具体做法。</li><li>选做：设计一个“拔掉护栏”实验，观察去掉某条约束后会出现什么错误。</li><li>给你的助手做一次拔护栏实验：拿掉一条约束，记录错误是否复发、多久复发。</li></ol>
+<details>
+<summary>参考答案要点</summary>
+<p>1. 常见缺口：没有超时、没有格式校验、失败被吞掉。对照运行前中后三段逐项检查。</p>
+<p>2. 例如把“不要输出多余字段”改为 Schema 校验，多余字段直接拒绝；把“注意别花太多钱”改为预算上限。</p>
+<p>3. 记录拔掉前后的失败次数与类型，能复现说明该护栏有效。</p>
+<p>4. 记录拔掉前后的失败次数与类型；能复现说明这条约束必要，不能复现则评估是否可撤。</p>
+</details>
+<h2 id="s5-20-核验标准">核验标准</h2>
+<table>
+<tr><th>等级</th><th>标准</th></tr>
+<tr><td>合格</td><td>能说出 Agent = Model + Harness，能区分柔性约束与刚性约束</td></tr>
+<tr><td>良好</td><td>能画出三道闸门，能为自己的助手补上一道</td></tr>
+<tr><td>优秀</td><td>能做到响亮失败与格式校验，能用拔护栏实验验证约束是否必要</td></tr>
+</table>
+<h2 id="s5-21-关键术语">关键术语</h2>
+<table>
+<tr><th>术语</th><th>英文</th><th>含义</th></tr>
+<tr><td>驾驭环境</td><td>Harness</td><td>约束模型行为、验证结果的运行环境</td></tr>
+<tr><td>沙箱</td><td>Sandbox</td><td>限制操作范围的隔离运行环境</td></tr>
+<tr><td>模式校验</td><td>Schema Validation</td><td>按预定义结构检查数据是否合规</td></tr>
+<tr><td>静默降级</td><td>Silent Degradation</td><td>出错后不报错、悄悄退回低质量结果</td></tr>
+</table>
+<blockquote class="mentor">双师批注：教学上，学生常觉得“在提示词里提醒过了”就算做了约束，直到工具真的删了东西才明白提醒不等于限制。工程上，甲方最终能验收的往往不是模型多聪明，而是这套壳：权限清不清、失败报不报、日志查不查得到。把壳搭好，演示才敢变成交付。</blockquote>
+<p class="src-note">资料来源：Agent = Model + Harness 为产业界通行表述（V2）；运行前中后三段与刚性柔性对照为工程实践归纳（V3）。</p></div></section>
+<section class="doc" id="doc6"><div class="doc-h"><span class="no">06</span><h2>第 6 篇 · 循环工程：让目标—执行—反馈—修正自转</h2></div><div class="doc-body"><p>前五层解决“一次做对”。但真实任务常常一次做不对：模型写了一段代码没跑通，查到的资料不完整，生成的表格漏了两行。循环工程要做的，是让系统自己发现不对、自己改，而不是每轮都等人推。</p>
+<h2 id="s6-1-前提边界">前提边界</h2>
+<ul><li>循环工程建立在驾驭层之上：没有边界与验证的循环，只会更快地重复错误。</li><li>它不解决多角色协作与责任归属，那是图工程。</li><li>课堂练习使用本地任务与可控预算，不接生产系统。</li></ul>
+<h2 id="s6-2-一-原理-没有反馈的循环只是更贵的重试">一、原理 · 没有反馈的循环只是更贵的重试</h2>
+<h3 id="s6-3-1-1-一次做不对是常态">1.1 一次做不对是常态</h3>
+<p>大模型的输出有概率性，一次就完全正确反而少见。工程目标不是要求它一次做对，而是设计一个机制：做完之后能被检查，检查不通过能回到修正，修正后能收敛。</p>
+<h3 id="s6-4-1-2-循环的基本形态">1.2 循环的基本形态</h3>
+<p>一个可用的循环包含七个动作：观察当前状态、判断是否达标、决定下一步行动、执行、取回反馈、验证结果、更新状态。缺了“取回反馈”和“验证”，循环就退化成机械重试。</p>
+<h3 id="s6-5-1-3-三态区分-继续-完成-无法继续">1.3 三态区分：继续、完成、无法继续</h3>
+<p>每一轮结束时，系统必须落在三种状态之一：还需要继续、已经完成、无法继续。第三种最容易被忽略。没有“无法继续”这一态，系统会在做不到的任务上空转到预算耗尽。</p>
+<h3 id="s6-6-1-4-边界-循环不制造正确-只逼近正确">1.4 边界：循环不制造正确，只逼近正确</h3>
+<p>循环能让系统围绕目标反复修正，但前提是存在可信的反馈信号。反馈本身错了，循环只会更快地走向错误答案。</p>
+<figure>
+<svg viewBox="0 0 680 316" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一本账、四条上限、三个出口">
+<rect width="680" height="316" fill="#f7fbfc"/>
+<rect x="16" y="20" width="152" height="46" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="28" y="38" font-size="10.5" fill="#17384c" text-anchor="start" font-weight="bold">轮次</text>
+<text x="156" y="38" font-size="9.5" fill="#5f7887" text-anchor="end">上限 3</text>
+<rect x="28" y="46" width="128" height="6" rx="3" fill="#e6eef1"/>
+<rect x="28" y="46" width="42.24" height="6" rx="3" fill="#00796c"/>
+<rect x="182" y="20" width="152" height="46" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="194" y="38" font-size="10.5" fill="#17384c" text-anchor="start" font-weight="bold">调用</text>
+<text x="322" y="38" font-size="9.5" fill="#5f7887" text-anchor="end">上限 10 次/轮</text>
+<rect x="194" y="46" width="128" height="6" rx="3" fill="#e6eef1"/>
+<rect x="194" y="46" width="51.2" height="6" rx="3" fill="#00796c"/>
+<rect x="348" y="20" width="152" height="46" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="360" y="38" font-size="10.5" fill="#17384c" text-anchor="start" font-weight="bold">时间</text>
+<text x="488" y="38" font-size="9.5" fill="#5f7887" text-anchor="end">上限 30 分钟</text>
+<rect x="360" y="46" width="128" height="6" rx="3" fill="#e6eef1"/>
+<rect x="360" y="46" width="64.0" height="6" rx="3" fill="#00796c"/>
+<rect x="514" y="20" width="152" height="46" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="526" y="38" font-size="10.5" fill="#17384c" text-anchor="start" font-weight="bold">预算</text>
+<text x="654" y="38" font-size="9.5" fill="#5f7887" text-anchor="end">设死上限</text>
+<rect x="526" y="46" width="128" height="6" rx="3" fill="#e6eef1"/>
+<rect x="526" y="46" width="32.0" height="6" rx="3" fill="#00796c"/>
+<ellipse cx="150" cy="188" rx="98" ry="40" fill="none" stroke="#00796c" stroke-width="2"/>
+<text x="150" y="184" font-size="12" fill="#17384c" text-anchor="middle" font-weight="bold">一轮</text>
+<text x="150" y="204" font-size="8.8" fill="#5f7887" text-anchor="middle">观察 · 判断 · 行动 · 取反馈 · 验证 · 更新</text>
+<rect x="286" y="138" width="116" height="30" rx="7" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="344" y="158" font-size="9.5" fill="#17384c" text-anchor="middle">继续 → 下一轮</text>
+<line x1="250" y1="188" x2="282" y2="153" stroke="#00796c" stroke-width="1.4"/><path d="M279.5 160.6 L282 153 L274.7 156.2" fill="none" stroke="#00796c" stroke-width="1.4"/>
+<rect x="286" y="182" width="116" height="30" rx="7" fill="#dbe9f7" stroke="#2f6fb0" stroke-width="1.4"/>
+<text x="344" y="202" font-size="9.5" fill="#17384c" text-anchor="middle">完成（有证据）</text>
+<line x1="250" y1="188" x2="282" y2="197" stroke="#2f6fb0" stroke-width="1.4"/><path d="M274.1 198.2 L282 197 L275.9 191.9" fill="none" stroke="#2f6fb0" stroke-width="1.4"/>
+<rect x="286" y="226" width="116" height="30" rx="7" fill="#fdeceb" stroke="#b32718" stroke-width="1.4"/>
+<text x="344" y="246" font-size="9.5" fill="#17384c" text-anchor="middle">无法继续 → 停止交人</text>
+<line x1="250" y1="188" x2="282" y2="241" stroke="#b32718" stroke-width="1.4"/><path d="M275.4 236.4 L282 241 L281.0 233.1" fill="none" stroke="#b32718" stroke-width="1.4"/>
+<text x="540" y="100" font-size="10.5" fill="#5f7887" text-anchor="middle">账本：每轮一行</text>
+<rect x="414" y="110" width="44" height="22" rx="0" fill="#e3f2f0" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="436.0" y="125" font-size="9.5" fill="#17384c" text-anchor="middle" font-weight="bold">轮次</text>
+<rect x="458" y="110" width="66" height="22" rx="0" fill="#e3f2f0" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="491.0" y="125" font-size="9.5" fill="#17384c" text-anchor="middle" font-weight="bold">耗时</text>
+<rect x="524" y="110" width="58" height="22" rx="0" fill="#e3f2f0" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="553.0" y="125" font-size="9.5" fill="#17384c" text-anchor="middle" font-weight="bold">条数</text>
+<rect x="582" y="110" width="76" height="22" rx="0" fill="#e3f2f0" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="620.0" y="125" font-size="9.5" fill="#17384c" text-anchor="middle" font-weight="bold">回滚</text>
+<rect x="414" y="132" width="44" height="22" rx="0" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="436.0" y="147" font-size="9.5" fill="#17384c" text-anchor="middle">1</text>
+<rect x="458" y="132" width="66" height="22" rx="0" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="491.0" y="147" font-size="9.5" fill="#17384c" text-anchor="middle">2&#x27;10&quot;</text>
+<rect x="524" y="132" width="58" height="22" rx="0" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="553.0" y="147" font-size="9.5" fill="#17384c" text-anchor="middle">14</text>
+<rect x="582" y="132" width="76" height="22" rx="0" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="620.0" y="147" font-size="9.5" fill="#17384c" text-anchor="middle">否</text>
+<rect x="414" y="154" width="44" height="22" rx="0" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="436.0" y="169" font-size="9.5" fill="#17384c" text-anchor="middle">2</text>
+<rect x="458" y="154" width="66" height="22" rx="0" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="491.0" y="169" font-size="9.5" fill="#17384c" text-anchor="middle">2&#x27;40&quot;</text>
+<rect x="524" y="154" width="58" height="22" rx="0" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="553.0" y="169" font-size="9.5" fill="#17384c" text-anchor="middle">11</text>
+<rect x="582" y="154" width="76" height="22" rx="0" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="620.0" y="169" font-size="9.5" fill="#17384c" text-anchor="middle">否</text>
+<rect x="414" y="176" width="44" height="22" rx="0" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="436.0" y="191" font-size="9.5" fill="#17384c" text-anchor="middle">3</text>
+<rect x="458" y="176" width="66" height="22" rx="0" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="491.0" y="191" font-size="9.5" fill="#17384c" text-anchor="middle">2&#x27;05&quot;</text>
+<rect x="524" y="176" width="58" height="22" rx="0" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="553.0" y="191" font-size="9.5" fill="#17384c" text-anchor="middle">0</text>
+<rect x="582" y="176" width="76" height="22" rx="0" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="620.0" y="191" font-size="9.5" fill="#17384c" text-anchor="middle">是</text>
+<rect x="414" y="198" width="44" height="22" rx="0" fill="#fdeceb" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="436.0" y="213" font-size="9.5" fill="#17384c" text-anchor="middle">4</text>
+<rect x="458" y="198" width="66" height="22" rx="0" fill="#fdeceb" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="491.0" y="213" font-size="9.5" fill="#17384c" text-anchor="middle">—</text>
+<rect x="524" y="198" width="58" height="22" rx="0" fill="#fdeceb" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="553.0" y="213" font-size="9.5" fill="#17384c" text-anchor="middle">—</text>
+<rect x="582" y="198" width="76" height="22" rx="0" fill="#fdeceb" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="620.0" y="213" font-size="9.5" fill="#17384c" text-anchor="middle">停止</text>
+<text x="340" y="302" font-size="10.5" fill="#5f7887" text-anchor="middle">少了上限会空转；少了“无法继续”，做不到的任务会转到预算耗尽</text>
+</svg>
+<figcaption>图 6-2　一本账、四条上限、三个出口</figcaption>
+</figure>
+<h3 id="s6-7-1-4-一图看全-一本账-四条上限-三个出口">1.4 一图看全：一本账、四条上限、三个出口</h3>
+<p>把循环拆开，是四个零件：目标与判据、每轮带入的状态、四条上限（轮次、调用次数、时间、预算）、三个出口（继续、完成、无法继续）。上限决定它最多花多少，出口决定它什么时候停。少了上限，循环会空转；少了“无法继续”，做不到的任务会被反复重试到预算耗尽。账本记的是每轮的轮次、耗时、处理条数、是否回滚，它不参与决策，但让每一轮可解释。</p>
+<figure>
+<svg viewBox="0 0 680 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="循环的六个动作与三种状态">
+<rect width="680" height="290" fill="#f7fbfc"/>
+<rect x="210.0" y="54.0" width="80" height="36" rx="6" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="250.0" y="76.0" font-size="11.5" fill="#17384c" text-anchor="middle" font-weight="bold">观察</text>
+<rect x="339.9038105676658" y="93.0" width="80" height="36" rx="6" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="379.9038105676658" y="115.0" font-size="11.5" fill="#17384c" text-anchor="middle" font-weight="bold">判断</text>
+<rect x="339.9038105676658" y="171.0" width="80" height="36" rx="6" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="379.9038105676658" y="193.0" font-size="11.5" fill="#17384c" text-anchor="middle" font-weight="bold">行动</text>
+<rect x="210.0" y="210.0" width="80" height="36" rx="6" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="250.0" y="232.0" font-size="11.5" fill="#17384c" text-anchor="middle" font-weight="bold">反馈</text>
+<rect x="80.0961894323342" y="171.0" width="80" height="36" rx="6" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="120.0961894323342" y="193.0" font-size="11.5" fill="#17384c" text-anchor="middle" font-weight="bold">验证</text>
+<rect x="80.0961894323342" y="93.0" width="80" height="36" rx="6" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="120.0961894323342" y="115.0" font-size="11.5" fill="#17384c" text-anchor="middle" font-weight="bold">更新</text>
+<line x1="294.05731456559624" y1="78.90103370117941" x2="335.84649600206956" y2="104.09896629882059" stroke="#00796c" stroke-width="1.8"/><path d="M327.84649600206956 99.09896629882059 L335.84649600206956 104.09896629882059 L327.84649600206956 109.09896629882059" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<line x1="379.9038105676658" y1="135.0" x2="379.9038105676658" y2="165.0" stroke="#00796c" stroke-width="1.8"/><path d="M371.9038105676658 160.0 L379.9038105676658 165.0 L371.9038105676658 170.0" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<line x1="335.84649600206956" y1="195.90103370117941" x2="294.05731456559624" y2="221.09896629882059" stroke="#00796c" stroke-width="1.8"/><path d="M286.05731456559624 216.09896629882059 L294.05731456559624 221.09896629882059 L286.05731456559624 226.09896629882059" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<line x1="205.94268543440376" y1="221.09896629882059" x2="164.15350399793044" y2="195.90103370117941" stroke="#00796c" stroke-width="1.8"/><path d="M156.15350399793044 190.90103370117941 L164.15350399793044 195.90103370117941 L156.15350399793044 200.90103370117941" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<line x1="120.0961894323342" y1="165.0" x2="120.0961894323342" y2="135.0" stroke="#00796c" stroke-width="1.8"/><path d="M112.0961894323342 130.0 L120.0961894323342 135.0 L112.0961894323342 140.0" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<line x1="164.15350399793044" y1="104.09896629882059" x2="205.94268543440376" y2="78.90103370117941" stroke="#00796c" stroke-width="1.8"/><path d="M197.94268543440376 73.90103370117941 L205.94268543440376 78.90103370117941 L197.94268543440376 83.90103370117941" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<text x="250" y="148" font-size="13" fill="#00796c" text-anchor="middle" font-weight="bold">目标</text>
+<text x="250" y="168" font-size="10.5" fill="#6b8494" text-anchor="middle">七问</text>
+<rect x="470" y="82" width="180" height="48" rx="7" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="560" y="104" font-size="12.5" fill="#17384c" text-anchor="middle" font-weight="bold">继续</text>
+<text x="560" y="121" font-size="9.5" fill="#6b8494" text-anchor="middle">循环下一轮</text>
+<rect x="470" y="148" width="180" height="48" rx="7" fill="#dbe9f7" stroke="#2f6fb0" stroke-width="1.4"/>
+<text x="560" y="170" font-size="12.5" fill="#17384c" text-anchor="middle" font-weight="bold">完成</text>
+<text x="560" y="187" font-size="9.5" fill="#6b8494" text-anchor="middle">出现完成证据</text>
+<rect x="470" y="214" width="180" height="48" rx="7" fill="#f6d9d4" stroke="#b32718" stroke-width="1.4"/>
+<text x="560" y="236" font-size="12.5" fill="#17384c" text-anchor="middle" font-weight="bold">无法继续</text>
+<text x="560" y="253" font-size="9.5" fill="#6b8494" text-anchor="middle">停止并交人</text>
+<text x="560" y="64" font-size="11" fill="#6b8494" text-anchor="middle">每轮必须落在三态之一</text>
+<text x="340" y="280" font-size="11" fill="#6b8494" text-anchor="middle">缺了反馈与验证，循环就退化为机械重试</text>
+</svg>
+<figcaption>图 6-1　循环的六个动作与三种状态</figcaption>
+</figure>
+<h2 id="s6-8-二-逻辑-循环设计的七问">二、逻辑 · 循环设计的七问</h2>
+<table>
+<tr><th>问题</th><th>要定的事</th></tr>
+<tr><td>何时触发</td><td>定时、事件触发，还是人工启动</td></tr>
+<tr><td>每轮看什么</td><td>每轮需要带入的上下文与状态</td></tr>
+<tr><td>进展怎么判</td><td>什么算有进展，什么算原地打转</td></tr>
+<tr><td>失败怎么办</td><td>重试几次、跳过还是中止</td></tr>
+<tr><td>预算多少</td><td>轮次上限、调用上限、时间上限</td></tr>
+<tr><td>何时停止</td><td>达标条件与强制停止条件</td></tr>
+<tr><td>人何时介入</td><td>哪些情况必须交回人判断</td></tr>
+</table>
+<p>配套还有两条规则。第一是 <strong>Proof-of-Done</strong>：只有出现指定证据才宣布完成，例如测试通过、文件生成、校验通过，而不是模型自己说“已完成”。第二是<strong>独立闸门</strong>：做的和查的必须分开，自己检查自己的结果不可靠。</p>
+<p>成本观也要摆正：优秀的循环不是跑得多，而是<strong>少跑几轮</strong>。</p>
+<figure>
+<svg viewBox="0 0 680 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="把七问落成数值和条件">
+<rect width="680" height="340" fill="#f7fbfc"/>
+<rect x="16" y="26" width="150" height="30" rx="7" fill="#e3f2f0" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="91" y="46" font-size="10" fill="#17384c" text-anchor="middle" font-weight="bold">何时触发</text>
+<rect x="174" y="26" width="490" height="30" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="188" y="46" font-size="10" fill="#17384c" text-anchor="start">每周日晚 20:00</text>
+<rect x="16" y="60" width="150" height="30" rx="7" fill="#e3f2f0" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="91" y="80" font-size="10" fill="#17384c" text-anchor="middle" font-weight="bold">每轮看什么</text>
+<rect x="174" y="60" width="490" height="30" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="188" y="80" font-size="10" fill="#17384c" text-anchor="start">本周新收到的反馈文件 + 上周清单</text>
+<rect x="16" y="94" width="150" height="30" rx="7" fill="#e3f2f0" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="91" y="114" font-size="10" fill="#17384c" text-anchor="middle" font-weight="bold">进展怎么判</text>
+<rect x="174" y="94" width="490" height="30" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="188" y="114" font-size="10" fill="#17384c" text-anchor="start">新增条目数 &gt; 0</text>
+<rect x="16" y="128" width="150" height="30" rx="7" fill="#e3f2f0" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="91" y="148" font-size="10" fill="#17384c" text-anchor="middle" font-weight="bold">失败怎么办</text>
+<rect x="174" y="128" width="490" height="30" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="188" y="148" font-size="10" fill="#17384c" text-anchor="start">重试一次，仍失败则跳过并标记</text>
+<rect x="16" y="162" width="150" height="30" rx="7" fill="#e3f2f0" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="91" y="182" font-size="10" fill="#17384c" text-anchor="middle" font-weight="bold">预算多少</text>
+<rect x="174" y="162" width="490" height="30" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="188" y="182" font-size="10" fill="#17384c" text-anchor="start">最多 3 轮，每轮调用 ≤ 10 次</text>
+<rect x="16" y="196" width="150" height="30" rx="7" fill="#e3f2f0" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="91" y="216" font-size="10" fill="#17384c" text-anchor="middle" font-weight="bold">何时停止</text>
+<rect x="174" y="196" width="490" height="30" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="188" y="216" font-size="10" fill="#17384c" text-anchor="start">全部文件处理完，或触达预算上限</text>
+<rect x="16" y="230" width="150" height="30" rx="7" fill="#e3f2f0" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="91" y="250" font-size="10" fill="#17384c" text-anchor="middle" font-weight="bold">人何时介入</text>
+<rect x="174" y="230" width="490" height="30" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="188" y="250" font-size="10" fill="#17384c" text-anchor="start">出现无法解析的文件</text>
+<rect x="16" y="272" width="316" height="48" rx="7" fill="#dbe9f7" stroke="#2f6fb0" stroke-width="1.4"/>
+<text x="30" y="292" font-size="9.5" fill="#2f6fb0" text-anchor="start" font-weight="bold">Proof-of-Done</text>
+<text x="30" y="310" font-size="9" fill="#17384c" text-anchor="start">清单条数 = 输入文件数，抽 5 条对得上原文</text>
+<rect x="348" y="272" width="316" height="48" rx="7" fill="#f6ecd4" stroke="#a8741a" stroke-width="1.4"/>
+<text x="362" y="292" font-size="9.5" fill="#a8741a" text-anchor="start" font-weight="bold">独立闸门</text>
+<text x="362" y="310" font-size="9" fill="#17384c" text-anchor="start">整理的与抽查的分开，不自己查自己</text>
+</svg>
+<figcaption>图 6-3　把七问落成数值和条件</figcaption>
+</figure>
+<h3 id="s6-9-2-4-方法-把七问落成数值和条件">2.4 方法：把七问落成数值和条件</h3>
+<p>七问不是七个词，是七条要写进设计的答案：何时触发、每轮带入什么、进展怎么判、失败怎么办、预算多少、何时停止、人何时介入。写法有两条要求：能写数值的写数值，写不出数值的写条件。比如“失败怎么办”写“重试一次，仍失败则跳过并标记”，不写“尽量处理”。另外补两条：完成要有证据（Proof-of-Done），做和查要分开（独立闸门）。七问答完，循环才能开工。</p>
+<h2 id="s6-10-三-工程-每周自动整理一次作业反馈">三、工程 · 每周自动整理一次作业反馈</h2>
+<p>任务：每周日把本周收到的作业反馈汇总成一张清单。</p>
+<p>七问落地：触发定在每周日晚八点；每轮带入本周新收到的反馈文件与上周清单；进展判据是新增条目数大于零；失败时重试一次，仍失败则跳过并标记；预算为最多三轮、每轮调用不超过十次；停止条件为全部文件处理完或触发预算上限；出现无法解析的文件时交回人工。</p>
+<p>账本记录每轮的轮次、耗时、处理条数、是否回滚。跑完后人工抽查五条，确认没有漏项。</p>
+<blockquote>带伤疤的现场：有同学的自动整理脚本没有停止条件，接口一失败就无限重试，一个晚上把调用额度用完，还留下一堆半成品。复盘时发现，问题不在脚本写得差，而在设计时没回答“失败了怎么办、什么时候停”。<strong>循环的第一条规则不是跑起来，而是能停下来。</strong></blockquote>
+<figure>
+<svg viewBox="0 0 680 306" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一个晚上烧完调用额度：没有停止条件的循环">
+<rect width="680" height="306" fill="#f7fbfc"/>
+<line x1="30" y1="100" x2="650" y2="100" stroke="#5f7887" stroke-width="1.6"/>
+<line x1="640" y1="100" x2="652" y2="100" stroke="#5f7887" stroke-width="1.6"/><path d="M644.7 103.3 L652 100 L644.7 96.7" fill="none" stroke="#5f7887" stroke-width="1.6"/>
+<line x1="60" y1="96" x2="60" y2="104" stroke="#5f7887" stroke-width="1.4"/>
+<text x="60" y="88" font-size="9" fill="#17384c" text-anchor="middle">22:00 启动</text>
+<line x1="190" y1="96" x2="190" y2="104" stroke="#5f7887" stroke-width="1.4"/>
+<text x="190" y="88" font-size="9" fill="#17384c" text-anchor="middle">22:05 接口限流</text>
+<line x1="320" y1="96" x2="320" y2="104" stroke="#5f7887" stroke-width="1.4"/>
+<text x="320" y="88" font-size="9" fill="#17384c" text-anchor="middle">22:06 重试</text>
+<line x1="450" y1="96" x2="450" y2="104" stroke="#5f7887" stroke-width="1.4"/>
+<text x="450" y="88" font-size="9" fill="#17384c" text-anchor="middle">重试 → 失败 → 重试</text>
+<line x1="590" y1="96" x2="590" y2="104" stroke="#5f7887" stroke-width="1.4"/>
+<text x="590" y="88" font-size="9" fill="#17384c" text-anchor="middle">01:00 额度耗尽</text>
+<rect x="250" y="40" width="56" height="22" rx="5" fill="#fdeceb" stroke="#b32718" stroke-width="1.4"/>
+<text x="278" y="55" font-size="9" fill="#17384c" text-anchor="middle">重试</text>
+<rect x="330" y="40" width="56" height="22" rx="5" fill="#fdeceb" stroke="#b32718" stroke-width="1.4"/>
+<text x="358" y="55" font-size="9" fill="#17384c" text-anchor="middle">重试</text>
+<rect x="410" y="40" width="56" height="22" rx="5" fill="#fdeceb" stroke="#b32718" stroke-width="1.4"/>
+<text x="438" y="55" font-size="9" fill="#17384c" text-anchor="middle">重试</text>
+<rect x="490" y="40" width="56" height="22" rx="5" fill="#fdeceb" stroke="#b32718" stroke-width="1.4"/>
+<text x="518" y="55" font-size="9" fill="#17384c" text-anchor="middle">重试</text>
+<rect x="540" y="110" width="124" height="44" rx="7" fill="#fdeceb" stroke="#b32718" stroke-width="1.4"/>
+<text x="602" y="128" font-size="10" fill="#17384c" text-anchor="middle" font-weight="bold">额度 0</text>
+<text x="602" y="144" font-size="9" fill="#b32718" text-anchor="middle">半成品 137 个</text>
+<text x="340" y="26" font-size="10" fill="#b32718" text-anchor="middle" font-weight="bold">while 循环：失败就重试，没有次数、没有上限</text>
+<text x="16" y="180" font-size="10" fill="#00796c" text-anchor="start" font-weight="bold">改动：四条上限写进配置，三个出口写进逻辑</text>
+<rect x="16" y="190" width="154" height="32" rx="7" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="93" y="210" font-size="9.2" fill="#17384c" text-anchor="middle">最多 3 轮</text>
+<rect x="180" y="190" width="154" height="32" rx="7" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="257" y="210" font-size="9.2" fill="#17384c" text-anchor="middle">每轮 ≤ 10 次调用</text>
+<rect x="344" y="190" width="154" height="32" rx="7" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="421" y="210" font-size="9.2" fill="#17384c" text-anchor="middle">失败重试 1 次后跳过并标记</text>
+<rect x="508" y="190" width="154" height="32" rx="7" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="585" y="210" font-size="9.2" fill="#17384c" text-anchor="middle">无法解析交人工</text>
+<rect x="16" y="234" width="648" height="38" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="340" y="258" font-size="9.8" fill="#17384c" text-anchor="middle">复测：断接口重跑 → 脚本在上限内停止，标记文件与账本记下失败轮次 ✓</text>
+<text x="340" y="294" font-size="10.5" fill="#5f7887" text-anchor="middle">写循环之前先写停止条件：写不出，就先别写循环</text>
+</svg>
+<figcaption>图 6-4　一个晚上烧完调用额度</figcaption>
+</figure>
+<h2 id="s6-11-四-案例-一个晚上烧完调用额度-没有停止条件的循">四、案例 · 一个晚上烧完调用额度：没有停止条件的循环</h2>
+<p>任务：自动整理作业反馈的脚本，每晚把收到的反馈文件汇总成清单。</p>
+<table>
+<tr><th>阶段</th><th>做法</th><th>现象</th></tr>
+<tr><td>起点</td><td>写了一个 while 循环：处理文件，接口失败就重试</td><td>正常时能跑完</td></tr>
+<tr><td>卡点</td><td>某晚接口限流，返回失败</td><td>脚本立即重试，一直失败一直重试</td></tr>
+<tr><td>后果</td><td>没有任何停止条件与上限</td><td>次日早上额度耗尽，目录里一百多个半成品文件</td></tr>
+<tr><td>改动</td><td>加四条：最多三轮、每轮调用不超过十次、失败重试一次后跳过并标记、无法解析的文件交人工</td><td>再遇限流时两分钟内停止并留下标记</td></tr>
+<tr><td>复测</td><td>故意断接口重跑</td><td>脚本按上限停止，账本记录了失败轮次</td></tr>
+</table>
+<h3 id="s6-12-4-1-卡点不在代码质量">4.1 卡点不在代码质量</h3>
+<p>脚本逻辑没错，文件解析也对。缺的是设计时没回答两个问题：失败了怎么办，什么时候停。while 循环本身没有错，错在没有出口。这类问题在本地跑一次看不出来，只有在接口不稳定时才暴露。</p>
+<h3 id="s6-13-4-2-改动-给循环装上上限和出口">4.2 改动：给循环装上上限和出口</h3>
+<p>四条上限写进配置，三个出口写进逻辑：处理完是完成，触顶是无进展，文件损坏是无法继续。跳过时写标记文件，第二天人工看标记就知道哪些没处理。账本记轮次、耗时、处理条数、是否回滚，出问题时能对上是哪一轮。</p>
+<h3 id="s6-14-4-3-复测-故意让它失败">4.3 复测：故意让它失败</h3>
+<p>复测不是看它能不能跑通，而是看它能不能停下来。断接口、给一个损坏文件、把额度调小，三种情况都在上限内停止并留下记录。停得下来，才敢让它自己跑。</p>
+<h3 id="s6-15-4-4-可迁移的三步">4.4 可迁移的三步</h3>
+<ol><li>写循环之前先写停止条件，写不出就先别写循环。</li><li>每次重试都要有次数，每次运行都要有上限。</li><li>留一本账，出问题时能指到轮次。</li></ol>
+<h2 id="s6-16-本章判断">本章判断</h2>
+<p class="judge">循环工程是把人从“每轮都推一把”的位置上替换下来；没有反馈的循环只是更贵的重试。设计循环先回答七问，尤其是停止条件与失败处理。</p>
+<h2 id="s6-17-练习">练习</h2>
+<ol><li>为一个你常做的重复任务写出循环七问，重点写停止条件与失败处理。</li><li>区分下面三种情况应落在哪一态：校验通过；连续三轮无进展；输入文件损坏无法读取。</li><li>选做：给你的循环加一条 Proof-of-Done，说明用什么证据判定完成。</li><li>给案例里的脚本再加一条你之前没想到的出口，并说明它防的是哪种情况。</li></ol>
+<details>
+<summary>参考答案要点</summary>
+<p>1. 七问要具体到数值或条件，例如“最多三轮”“失败重试一次后跳过并标记”。</p>
+<p>2. 校验通过为完成；连续三轮无进展为无法继续（触发停止并交人）；文件损坏为无法继续（标记后跳过）。</p>
+<p>3. 证据示例：生成的清单条目数等于输入文件数，且抽样五条可对上原文。</p>
+<p>4. 例如“连续两轮无新增即停止”“同一文件失败两次转人工”；出口要写清触发条件与标记方式。</p>
+</details>
+<h2 id="s6-18-核验标准">核验标准</h2>
+<table>
+<tr><th>等级</th><th>标准</th></tr>
+<tr><td>合格</td><td>能说出循环的基本环节与三态</td></tr>
+<tr><td>良好</td><td>能写出七问，能区分循环、重试与死循环</td></tr>
+<tr><td>优秀</td><td>能设计 Proof-of-Done 与独立闸门，能记录循环账本并控制预算</td></tr>
+</table>
+<h2 id="s6-19-关键术语">关键术语</h2>
+<table>
+<tr><th>术语</th><th>英文</th><th>含义</th></tr>
+<tr><td>循环工程</td><td>Loop Engineering</td><td>设计目标、执行、反馈、修正的迭代机制</td></tr>
+<tr><td>完成证据</td><td>Proof-of-Done</td><td>只有出现指定证据才判定完成</td></tr>
+<tr><td>独立闸门</td><td>Independent Gate</td><td>执行与检查由不同环节承担</td></tr>
+<tr><td>循环账本</td><td>Loop Ledger</td><td>记录轮次、成本、进展与回滚的台账</td></tr>
+</table>
+<blockquote class="mentor">双师批注：教学上，学生最容易把“重试”当成“循环”，两者的差别在于有没有反馈与判断。工程上，企业引入自动循环最大的隐性成本是理解债：系统跑得越自动，人越说不清它为什么这么干。所以账本和人工抽查不能省，它们是还债的方式。</blockquote>
+<p class="src-note">资料来源：循环工程相关讨论来自公开博文与厂商资料（V2）；三态、七问、Proof-of-Done 为工程实践归纳（V3）。</p></div></section>
+<section class="doc" id="doc7"><div class="doc-h"><span class="no">07</span><h2>第 7 篇 · 图工程：当任务涉及大量关系时</h2></div><div class="doc-body"><p>到这一层，任务不再是单个模型或单条循环能完成的：要分角色、要并行、要审核、要回退。图工程把多个环节组织成一张显式的状态图。它要回答的不是“模型怎么更聪明”，而是“这么多角色怎么不互相打架”。</p>
+<h2 id="s7-1-前提边界">前提边界</h2>
+<ul><li>讨论的是多个节点、多条路径的协作编排，单个任务不需要上图。</li><li>图工程不制造可靠性，只把组织关系显式化并暴露问题。</li><li>课堂练习以小组项目流程为对象，不要求部署生产级框架。</li></ul>
+<h2 id="s7-2-一-原理-图的价值在把组织显式化">一、原理 · 图的价值在把组织显式化</h2>
+<h3 id="s7-3-1-1-多个不可靠的节点连起来-不会自动变可靠">1.1 多个不可靠的节点连起来，不会自动变可靠</h3>
+<p>把几个智能体接成一张图，如果状态不同步、责任说不清、错误没人兜底，系统只会更乱。图工程相信一件事：长周期复杂任务的瓶颈是组织，不是智力。</p>
+<h3 id="s7-4-1-2-四个基本原语">1.2 四个基本原语</h3>
+<table>
+<tr><th>原语</th><th>含义</th></tr>
+<tr><td>节点</td><td>一个执行单元，读取当前状态，返回增量</td></tr>
+<tr><td>边</td><td>连接关系，普通边或条件边，决定下一步走向哪里</td></tr>
+<tr><td>全局状态</td><td>唯一的共享数据，各节点读写都围绕它</td></tr>
+<tr><td>超步</td><td>一轮同步执行，同一轮里的节点看不到彼此的写入</td></tr>
+</table>
+<p>在这四个之外，检查点是工程上常用的一块：保存每个节点的状态，支持中断后恢复、人工审批挂起和任意点回放。</p>
+<h3 id="s7-5-1-3-边界-图不制造可靠性">1.3 边界：图不制造可靠性</h3>
+<p>图能让分工和路径变得清楚，但节点本身会不会出错、验证够不够，仍然是前面几层的事。用图把问题暴露出来，不等于把问题解决了。</p>
+<figure>
+<svg viewBox="0 0 680 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="四个原语加一个检查点">
+<rect width="680" height="320" fill="#f7fbfc"/>
+<rect x="16" y="12" width="584" height="112" rx="7" fill="none" stroke="#cfe0e6" stroke-width="1.4" stroke-dasharray="5 4"/>
+<rect x="24" y="44" width="86" height="38" rx="7" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="67" y="61" font-size="10.5" fill="#17384c" text-anchor="middle" font-weight="bold">节点 A</text>
+<text x="67" y="76" font-size="8.5" fill="#5f7887" text-anchor="middle">读状态 / 返增量</text>
+<rect x="150" y="44" width="86" height="38" rx="7" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="193" y="61" font-size="10.5" fill="#17384c" text-anchor="middle" font-weight="bold">节点 B</text>
+<text x="193" y="76" font-size="8.5" fill="#5f7887" text-anchor="middle">读状态 / 返增量</text>
+<path d="M296 43.0 L324.0 63 L296 83.0 L268.0 63 Z" fill="#f6ecd4" stroke="#a8741a" stroke-width="1.5"/><text x="296" y="67" font-size="10" fill="#17384c" text-anchor="middle" font-weight="bold">?</text>
+<rect x="360" y="20" width="90" height="34" rx="7" fill="#dbe9f7" stroke="#2f6fb0" stroke-width="1.4"/>
+<text x="405" y="41" font-size="10" fill="#17384c" text-anchor="middle">分支 C</text>
+<rect x="360" y="72" width="90" height="34" rx="7" fill="#dbe9f7" stroke="#2f6fb0" stroke-width="1.4"/>
+<text x="405" y="93" font-size="10" fill="#17384c" text-anchor="middle">分支 D</text>
+<rect x="486" y="44" width="86" height="38" rx="7" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="529" y="61" font-size="10.5" fill="#17384c" text-anchor="middle" font-weight="bold">节点 E</text>
+<text x="529" y="76" font-size="8.5" fill="#5f7887" text-anchor="middle">读状态 / 返增量</text>
+<line x1="110" y1="63" x2="146" y2="63" stroke="#00796c" stroke-width="1.8"/><path d="M138.7 66.3 L146 63 L138.7 59.7" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<line x1="236" y1="63" x2="264" y2="63" stroke="#00796c" stroke-width="1.8"/><path d="M256.7 66.3 L264 63 L256.7 59.7" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<line x1="306" y1="50" x2="356" y2="38" stroke="#00796c" stroke-width="1.8"/><path d="M349.7 42.9 L356 38 L348.1 36.5" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<line x1="306" y1="76" x2="356" y2="88" stroke="#00796c" stroke-width="1.8"/><path d="M348.1 89.5 L356 88 L349.7 83.1" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<line x1="450" y1="40" x2="496" y2="46" stroke="#00796c" stroke-width="1.8"/><path d="M488.3 48.3 L496 46 L489.2 41.8" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<line x1="450" y1="86" x2="496" y2="78" stroke="#00796c" stroke-width="1.8"/><path d="M489.4 82.5 L496 78 L488.2 76.0" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<text x="590" y="128" font-size="9.5" fill="#5f7887" text-anchor="end">超步：同一轮里，节点看不到彼此的写入</text>
+<rect x="150" y="142" width="300" height="56" rx="7" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="300" y="164" font-size="11.5" fill="#17384c" text-anchor="middle" font-weight="bold">全局状态（唯一共享）</text>
+<text x="300" y="183" font-size="9.2" fill="#5f7887" text-anchor="middle">资料 · 结论 · 进度 · 责任人，各节点都围绕它读写</text>
+<line x1="70" y1="140" x2="70" y2="86" stroke="#00796c" stroke-width="1.4" stroke-dasharray="5 4"/><path d="M73.3 93.3 L70 86 L66.7 93.3" fill="none" stroke="#00796c" stroke-width="1.4"/>
+<line x1="529" y1="140" x2="529" y2="86" stroke="#00796c" stroke-width="1.4" stroke-dasharray="5 4"/><path d="M532.3 93.3 L529 86 L525.7 93.3" fill="none" stroke="#00796c" stroke-width="1.4"/>
+<rect x="486" y="142" width="170" height="56" rx="7" fill="#f6ecd4" stroke="#a8741a" stroke-width="1.4"/>
+<text x="571" y="162" font-size="11.5" fill="#17384c" text-anchor="middle" font-weight="bold">检查点</text>
+<text x="571" y="180" font-size="9" fill="#5f7887" text-anchor="middle">恢复 · 挂起审批 · 任意点回放</text>
+<text x="486" y="224" font-size="9.5" fill="#5f7887" text-anchor="start" font-weight="bold">缺了它会怎样</text>
+<text x="486" y="242" font-size="9.2" fill="#17384c" text-anchor="start">缺全局状态 → 两个节点各改各的</text>
+<text x="486" y="259" font-size="9.2" fill="#17384c" text-anchor="start">缺条件边 → 所有任务走同一条路</text>
+<text x="486" y="276" font-size="9.2" fill="#17384c" text-anchor="start">缺检查点 → 中断只能从头再来</text>
+<text x="486" y="293" font-size="9.2" fill="#17384c" text-anchor="start">缺超步 → 同轮写入互相踩</text>
+<text x="340" y="310" font-size="10.5" fill="#5f7887" text-anchor="middle">四个原语加一个检查点，拼成一张可追责的图</text>
+</svg>
+<figcaption>图 7-2　四个原语加一个检查点</figcaption>
+</figure>
+<h3 id="s7-6-1-4-一图看全-四个原语加一个检查点-拼成一张">1.4 一图看全：四个原语加一个检查点，拼成一张可追责的图</h3>
+<p>一张图由四样东西拼成：节点是执行单元，读全局状态、返回增量；边决定下一步去哪，普通边直走，条件边看判断；全局状态是唯一共享的数据，所有节点都围绕它读写；超步是一轮同步执行，同一轮里节点看不到彼此的写入。再往下加一层检查点，保存每个节点的状态，支持中断恢复、审批挂起和回放。缺哪一样，问题就出在哪：缺全局状态，两个节点各改各的；缺条件边，所有任务走同一条路；缺检查点，中断后只能从头再来。</p>
+<figure>
+<svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="多角色协作的状态图">
+<rect width="680" height="300" fill="#f7fbfc"/>
+<rect x="16" y="60" width="78" height="44" rx="7" fill="#e3f2f0" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="55" y="87" font-size="11" fill="#17384c" text-anchor="middle">选题</text>
+<rect x="122" y="60" width="78" height="44" rx="7" fill="#e3f2f0" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="161" y="87" font-size="11" fill="#17384c" text-anchor="middle">路由</text>
+<rect x="228" y="26" width="110" height="40" rx="7" fill="#dbe9f7" stroke="#2f6fb0" stroke-width="1.4"/>
+<text x="283" y="51" font-size="10.5" fill="#17384c" text-anchor="middle">资料分支 A</text>
+<rect x="228" y="98" width="110" height="40" rx="7" fill="#dbe9f7" stroke="#2f6fb0" stroke-width="1.4"/>
+<text x="283" y="123" font-size="10.5" fill="#17384c" text-anchor="middle">资料分支 B</text>
+<rect x="366" y="60" width="78" height="44" rx="7" fill="#e3f2f0" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="405" y="87" font-size="11" fill="#17384c" text-anchor="middle">汇总</text>
+<rect x="470" y="60" width="78" height="44" rx="7" fill="#e3f2f0" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="509" y="87" font-size="11" fill="#17384c" text-anchor="middle">初稿</text>
+<rect x="574" y="60" width="82" height="44" rx="7" fill="#f6ecd4" stroke="#b07d1f" stroke-width="1.4"/>
+<text x="615" y="87" font-size="11" fill="#17384c" text-anchor="middle">审核</text>
+<line x1="94" y1="82" x2="120" y2="82" stroke="#00796c" stroke-width="2"/><path d="M112 77 L120 82 L112 87" fill="none" stroke="#00796c" stroke-width="2"/>
+<line x1="200" y1="78" x2="226" y2="48" stroke="#00796c" stroke-width="2"/><path d="M218 43 L226 48 L218 53" fill="none" stroke="#00796c" stroke-width="2"/>
+<line x1="200" y1="86" x2="226" y2="116" stroke="#00796c" stroke-width="2"/><path d="M218 111 L226 116 L218 121" fill="none" stroke="#00796c" stroke-width="2"/>
+<line x1="338" y1="46" x2="364" y2="78" stroke="#00796c" stroke-width="2"/><path d="M356 73 L364 78 L356 83" fill="none" stroke="#00796c" stroke-width="2"/>
+<line x1="338" y1="118" x2="364" y2="90" stroke="#00796c" stroke-width="2"/><path d="M356 85 L364 90 L356 95" fill="none" stroke="#00796c" stroke-width="2"/>
+<line x1="444" y1="82" x2="468" y2="82" stroke="#00796c" stroke-width="2"/><path d="M460 77 L468 82 L460 87" fill="none" stroke="#00796c" stroke-width="2"/>
+<line x1="548" y1="82" x2="572" y2="82" stroke="#00796c" stroke-width="2"/><path d="M564 77 L572 82 L564 87" fill="none" stroke="#00796c" stroke-width="2"/>
+<rect x="574" y="140" width="82" height="44" rx="7" fill="#e3f2f0" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="615" y="167" font-size="10.5" fill="#17384c" text-anchor="middle">人工审批</text>
+<line x1="615" y1="106" x2="615" y2="138" stroke="#00796c" stroke-width="2"/><path d="M607 133 L615 138 L607 143" fill="none" stroke="#00796c" stroke-width="2"/>
+<rect x="574" y="214" width="82" height="40" rx="7" fill="#dff0e6" stroke="#00796c" stroke-width="1.4"/>
+<text x="615" y="239" font-size="11" fill="#17384c" text-anchor="middle">提交</text>
+<line x1="615" y1="186" x2="615" y2="212" stroke="#00796c" stroke-width="2"/><path d="M607 207 L615 212 L607 217" fill="none" stroke="#00796c" stroke-width="2"/>
+<path d="M574 162 L560 162 L560 250 L440 250 L440 106 L468 106" fill="none" stroke="#b32718" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="470" y="268" font-size="10" fill="#b32718" text-anchor="start">审核不通过 → 回初稿</text>
+<text x="24" y="232" font-size="10.5" fill="#6b8494" text-anchor="start">■ 检查点：每节点保存状态，可恢复</text>
+<text x="24" y="252" font-size="10.5" fill="#6b8494" text-anchor="start">■ 条件边：路由按题目类型分流</text>
+<text x="24" y="272" font-size="10.5" fill="#6b8494" text-anchor="start">■ 人工在环：提交前必须确认</text>
+</svg>
+<figcaption>图 7-1　多角色协作的状态图</figcaption>
+</figure>
+<h2 id="s7-7-二-逻辑-四种编排模式与五类故障">二、逻辑 · 四种编排模式与五类故障</h2>
+<h3 id="s7-8-2-1-四种编排模式">2.1 四种编排模式</h3>
+<table>
+<tr><th>模式</th><th>做法</th><th>适用</th></tr>
+<tr><td>路由</td><td>先判断类别，再交给对应分支</td><td>不同类别走不同处理</td></tr>
+<tr><td>并行汇总</td><td>多个节点同时处理，最后合并结果</td><td>多份资料同时整理</td></tr>
+<tr><td>主管分派</td><td>一个节点拆分任务，分给多个执行节点</td><td>任务可拆分、子任务不同</td></tr>
+<tr><td>人工在环</td><td>关键节点停下来等人确认</td><td>高风险或需担责的环节</td></tr>
+</table>
+<h3 id="s7-9-2-2-五类常见故障">2.2 五类常见故障</h3>
+<p>循环套循环、归属含混（说不清谁负责）、状态竞争（两个节点同时改同一份数据）、交接乒乓（两个节点来回推）、成本失控（节点越多，调用越多）。</p>
+<h3 id="s7-10-2-3-护栏在引擎层生效">2.3 护栏在引擎层生效</h3>
+<p>每个节点都要有明确的责任、每条边都要有验证者。重要的检查放在图的引擎层，而不是靠某个节点的提示词自觉。</p>
+<figure>
+<svg viewBox="0 0 680 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="按协作形状选模式，先问要不要上图">
+<rect width="680" height="310" fill="#f7fbfc"/>
+<rect x="16" y="30" width="120" height="176" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<rect x="28" y="60" width="22" height="16" rx="7" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<path d="M78 58.0 L91.0 68 L78 78.0 L65.0 68 Z" fill="#f6ecd4" stroke="#a8741a" stroke-width="1.5"/>
+<rect x="102" y="50" width="22" height="14" rx="7" fill="#dbe9f7" stroke="#2f6fb0" stroke-width="1.4"/>
+<rect x="102" y="74" width="22" height="14" rx="7" fill="#dbe9f7" stroke="#2f6fb0" stroke-width="1.4"/>
+<line x1="50" y1="68" x2="63" y2="68" stroke="#00796c" stroke-width="1.8"/><path d="M55.7 71.3 L63 68 L55.7 64.7" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<line x1="91" y1="62" x2="100" y2="57" stroke="#00796c" stroke-width="1.8"/><path d="M95.2 63.4 L100 57 L92.0 57.7" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<line x1="91" y1="74" x2="100" y2="81" stroke="#00796c" stroke-width="1.8"/><path d="M92.2 79.1 L100 81 L96.2 73.9" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<text x="76" y="132" font-size="11" fill="#17384c" text-anchor="middle" font-weight="bold">路由</text>
+<text x="28" y="152" font-size="8.8" fill="#5f7887" text-anchor="start"><tspan x="28" dy="0">不同类别走不同分支</tspan></text>
+<rect x="148" y="30" width="120" height="176" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<rect x="156" y="62" width="20" height="14" rx="7" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<rect x="194" y="42" width="24" height="14" rx="7" fill="#dbe9f7" stroke="#2f6fb0" stroke-width="1.4"/>
+<line x1="176" y1="69" x2="192" y2="49" stroke="#00796c" stroke-width="1.2"/><path d="M190.0 56.7 L192 49 L184.9 52.7" fill="none" stroke="#00796c" stroke-width="1.2"/>
+<line x1="218" y1="49" x2="236" y2="69" stroke="#00796c" stroke-width="1.2"/><path d="M228.7 65.8 L236 69 L233.5 61.4" fill="none" stroke="#00796c" stroke-width="1.2"/>
+<rect x="194" y="62" width="24" height="14" rx="7" fill="#dbe9f7" stroke="#2f6fb0" stroke-width="1.4"/>
+<line x1="176" y1="69" x2="192" y2="69" stroke="#00796c" stroke-width="1.2"/><path d="M184.7 72.3 L192 69 L184.7 65.7" fill="none" stroke="#00796c" stroke-width="1.2"/>
+<line x1="218" y1="69" x2="236" y2="69" stroke="#00796c" stroke-width="1.2"/><path d="M228.7 72.3 L236 69 L228.7 65.7" fill="none" stroke="#00796c" stroke-width="1.2"/>
+<rect x="194" y="82" width="24" height="14" rx="7" fill="#dbe9f7" stroke="#2f6fb0" stroke-width="1.4"/>
+<line x1="176" y1="69" x2="192" y2="89" stroke="#00796c" stroke-width="1.2"/><path d="M184.9 85.3 L192 89 L190.0 81.3" fill="none" stroke="#00796c" stroke-width="1.2"/>
+<line x1="218" y1="89" x2="236" y2="69" stroke="#00796c" stroke-width="1.2"/><path d="M233.5 76.6 L236 69 L228.7 72.2" fill="none" stroke="#00796c" stroke-width="1.2"/>
+<rect x="238" y="62" width="20" height="14" rx="7" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="208" y="132" font-size="11" fill="#17384c" text-anchor="middle" font-weight="bold">并行汇总</text>
+<text x="160" y="152" font-size="8.8" fill="#5f7887" text-anchor="start"><tspan x="160" dy="0">多份资料同时整理</tspan></text>
+<rect x="280" y="30" width="120" height="176" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<rect x="324" y="62" width="24" height="14" rx="7" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<rect x="288" y="42" width="24" height="14" rx="7" fill="#dbe9f7" stroke="#2f6fb0" stroke-width="1.4"/>
+<line x1="340" y1="69" x2="300" y2="49" stroke="#00796c" stroke-width="1.2"/><path d="M308.0 49.3 L300 49 L305.1 55.2" fill="none" stroke="#00796c" stroke-width="1.2"/>
+<rect x="288" y="86" width="24" height="14" rx="7" fill="#dbe9f7" stroke="#2f6fb0" stroke-width="1.4"/>
+<line x1="340" y1="69" x2="300" y2="93" stroke="#00796c" stroke-width="1.2"/><path d="M304.6 86.4 L300 93 L307.9 92.0" fill="none" stroke="#00796c" stroke-width="1.2"/>
+<rect x="368" y="64" width="24" height="14" rx="7" fill="#dbe9f7" stroke="#2f6fb0" stroke-width="1.4"/>
+<line x1="340" y1="69" x2="380" y2="71" stroke="#00796c" stroke-width="1.2"/><path d="M372.5 73.9 L380 71 L372.9 67.4" fill="none" stroke="#00796c" stroke-width="1.2"/>
+<text x="340" y="132" font-size="11" fill="#17384c" text-anchor="middle" font-weight="bold">主管分派</text>
+<text x="292" y="152" font-size="8.8" fill="#5f7887" text-anchor="start"><tspan x="292" dy="0">任务可拆、子任务不同</tspan></text>
+<rect x="412" y="30" width="120" height="176" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<rect x="420" y="62" width="22" height="14" rx="7" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<path d="M474 58.0 L487.0 69 L474 80.0 L461.0 69 Z" fill="#fdeceb" stroke="#b32718" stroke-width="1.5"/><text x="474" y="73" font-size="10" fill="#17384c" text-anchor="middle" font-weight="bold">人</text>
+<rect x="500" y="62" width="22" height="14" rx="7" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<line x1="442" y1="69" x2="459" y2="69" stroke="#00796c" stroke-width="1.8"/><path d="M451.7 72.3 L459 69 L451.7 65.7" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<line x1="487" y1="69" x2="498" y2="69" stroke="#00796c" stroke-width="1.8"/><path d="M490.7 72.3 L498 69 L490.7 65.7" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<text x="472" y="132" font-size="11" fill="#17384c" text-anchor="middle" font-weight="bold">人工在环</text>
+<text x="424" y="152" font-size="8.8" fill="#5f7887" text-anchor="start"><tspan x="424" dy="0">高风险、要担责的环节</tspan></text>
+<rect x="544" y="30" width="120" height="176" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<rect x="566" y="52" width="76" height="30" rx="7" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="604" y="71" font-size="10" fill="#17384c" text-anchor="middle" font-weight="bold">单步？</text>
+<text x="604" y="96" font-size="9" fill="#00796c" text-anchor="middle">能就别上图</text>
+<text x="604" y="132" font-size="11" fill="#17384c" text-anchor="middle" font-weight="bold">不上图</text>
+<text x="556" y="152" font-size="8.8" fill="#5f7887" text-anchor="start"><tspan x="556" dy="0">单步能解决，就别上图</tspan></text>
+<text x="340" y="234" font-size="10" fill="#5f7887" text-anchor="middle">选定之后：每条边配验证者 · 每个产出定唯一责任节点 · 关键节点放检查点</text>
+<text x="340" y="258" font-size="10" fill="#b32718" text-anchor="middle">判断点：说不清“谁批准才能继续”，先把门画出来，再谈模式</text>
+</svg>
+<figcaption>图 7-3　按协作形状选模式，先问要不要上图</figcaption>
+</figure>
+<h3 id="s7-11-2-4-方法-按协作形状选模式-再给每条边配验证">2.4 方法：按协作形状选模式，再给每条边配验证</h3>
+<p>四种模式对应四种形状：不同类别走不同处理，用路由；多份资料同时整理，用并行汇总；任务可拆且子任务不同，用主管分派；高风险或要担责的环节，用人工在环。选模式之前先问一句：这个任务单步能不能解决，能就别上图。选定之后给每条边配验证者，给每个产出指定唯一责任节点，再给关键节点放检查点。判断点：如果一个产出说不清是谁负责的，模式选对了也过不了验收。</p>
+<h2 id="s7-12-三-工程-把小组项目画成一张状态图">三、工程 · 把小组项目画成一张状态图</h2>
+<p>以“课程调查报告”小组项目为例，流程是：选题调研、资料整理、初稿撰写、交叉审核、提交。</p>
+<p>做法：设一个起点节点收集题目；用条件边按题目类型路由到不同资料分支；资料整理并行执行，结果汇总到全局状态；初稿节点读取汇总后的资料；审核节点做独立检查；提交前设人工在环节点，由组长确认。每个节点返回增量，全局状态保存检查点，中断后可恢复。</p>
+<p>这样做的收益不在跑得快，而在出了问题能定位：某一段结论错了，能查到最后修改它的节点是哪一次、依据是哪份资料。</p>
+<blockquote>带伤疤的现场：某小组用三个角色协作写报告，两个角色同时修改同一份文档，第三个角色在两者之间来回传话。最后提交时发现结论前后矛盾，谁也说不清哪一版是最新的。这是典型的状态竞争加交接乒乓。修法是定一份全局状态、指定唯一修改者、每轮结束后留检查点。</blockquote>
+<figure>
+<svg viewBox="0 0 680 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三个角色写报告：两个人在改，一个人在传话">
+<rect width="680" height="310" fill="#f7fbfc"/>
+<text x="16" y="22" font-size="9.5" fill="#5f7887" text-anchor="start">之前</text>
+<rect x="16" y="30" width="110" height="30" rx="7" fill="#eef5ff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="71" y="50" font-size="9.5" fill="#17384c" text-anchor="middle">资料同学</text>
+<rect x="16" y="68" width="110" height="30" rx="7" fill="#eef5ff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="71" y="88" font-size="9.5" fill="#17384c" text-anchor="middle">撰写同学</text>
+<rect x="150" y="34" width="120" height="62" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="210" y="58" font-size="10" fill="#17384c" text-anchor="middle" font-weight="bold">第 3 节</text>
+<text x="210" y="76" font-size="8.8" fill="#5f7887" text-anchor="middle">同一份文档</text>
+<line x1="126" y1="46" x2="148" y2="50" stroke="#00796c" stroke-width="1.8"/><path d="M140.2 51.9 L148 50 L141.4 45.5" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<line x1="126" y1="82" x2="148" y2="80" stroke="#b32718" stroke-width="1.4"/><path d="M141.0 83.9 L148 80 L140.4 77.4" fill="none" stroke="#b32718" stroke-width="1.4"/>
+<text x="210" y="108" font-size="8.8" fill="#b32718" text-anchor="middle">后保存的覆盖先保存的</text>
+<rect x="16" y="132" width="110" height="30" rx="7" fill="#eef5ff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="71" y="152" font-size="9.5" fill="#17384c" text-anchor="middle">审核同学</text>
+<rect x="150" y="132" width="120" height="30" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="210" y="152" font-size="9" fill="#17384c" text-anchor="middle">“以哪版为准？”</text>
+<line x1="128" y1="142" x2="148" y2="146" stroke="#a8741a" stroke-width="1.4"/><path d="M140.2 147.8 L148 146 L141.5 141.4" fill="none" stroke="#a8741a" stroke-width="1.4"/>
+<line x1="148" y1="154" x2="128" y2="158" stroke="#a8741a" stroke-width="1.4" stroke-dasharray="5 4"/><path d="M134.5 153.4 L128 158 L135.8 159.8" fill="none" stroke="#a8741a" stroke-width="1.4"/>
+<text x="16" y="184" font-size="9.2" fill="#b32718" text-anchor="start"><tspan x="16" dy="0">提交时结论前后矛盾：说不清哪一版最新，也说不清哪句话依</tspan><tspan x="16" dy="13">据哪份资料</tspan></text>
+<text x="350" y="22" font-size="9.5" fill="#5f7887" text-anchor="start">之后</text>
+<rect x="350" y="30" width="314" height="76" rx="7" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="362" y="50" font-size="9.8" fill="#17384c" text-anchor="start" font-weight="bold">全局状态：主文档，每节一个修改者</text>
+<text x="362" y="70" font-size="9" fill="#5f7887" text-anchor="start">第 3 节 → 资料同学（唯一修改者）</text>
+<text x="362" y="88" font-size="9" fill="#5f7887" text-anchor="start">撰写同学 → 只能提意见，不能直接改</text>
+<rect x="350" y="118" width="58" height="28" rx="7" fill="#f6ecd4" stroke="#a8741a" stroke-width="1.4"/>
+<text x="379" y="137" font-size="9.5" fill="#17384c" text-anchor="middle" font-weight="bold">v1</text>
+<rect x="420" y="118" width="58" height="28" rx="7" fill="#f6ecd4" stroke="#a8741a" stroke-width="1.4"/>
+<text x="449" y="137" font-size="9.5" fill="#17384c" text-anchor="middle" font-weight="bold">v2</text>
+<rect x="490" y="118" width="58" height="28" rx="7" fill="#f6ecd4" stroke="#a8741a" stroke-width="1.4"/>
+<text x="519" y="137" font-size="9.5" fill="#17384c" text-anchor="middle" font-weight="bold">v3</text>
+<text x="570" y="136" font-size="9" fill="#5f7887" text-anchor="middle">每轮结束存检查点</text>
+<rect x="350" y="158" width="150" height="34" rx="7" fill="#dbe9f7" stroke="#2f6fb0" stroke-width="1.4"/>
+<text x="425" y="180" font-size="9.3" fill="#17384c" text-anchor="middle">审核节点：独立检查</text>
+<rect x="514" y="158" width="150" height="34" rx="7" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="589" y="180" font-size="9.3" fill="#17384c" text-anchor="middle">组长确认 → 提交</text>
+<line x1="500" y1="175" x2="512" y2="175" stroke="#00796c" stroke-width="1.8"/><path d="M504.7 178.3 L512 175 L504.7 171.7" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<text x="350" y="212" font-size="9.2" fill="#00796c" text-anchor="start"><tspan x="350" dy="0">冲突消失：每节能追到修改者、依据与轮次</tspan></text>
+<text x="340" y="294" font-size="10" fill="#5f7887" text-anchor="middle">复测：随机指一段结论，问三件事——谁写的、依据哪份资料、哪一轮改的</text>
+</svg>
+<figcaption>图 7-4　三个角色写报告：状态竞争加交接乒乓</figcaption>
+</figure>
+<h2 id="s7-13-四-案例-三个角色写报告-两个人在改-一个人在传">四、案例 · 三个角色写报告：两个人在改，一个人在传话</h2>
+<p>任务：小组课程调查报告，三名成员分别负责资料、撰写、审核。</p>
+<table>
+<tr><th>阶段</th><th>做法</th><th>现象</th></tr>
+<tr><td>起点</td><td>三人各自在文档里写，写完在群里说一声</td><td>前期看起来并行，效率不错</td></tr>
+<tr><td>卡点</td><td>资料同学和撰写同学同时改同一节</td><td>后保存的覆盖了先保存的，没人发现</td></tr>
+<tr><td>发现</td><td>审核同学在两个版本之间来回问“以哪版为准”</td><td>群里一天几十条消息，结论仍对不上</td></tr>
+<tr><td>后果</td><td>提交时发现结论前后矛盾</td><td>说不清哪一版是最新的，也说不清哪句话依据哪份资料</td></tr>
+<tr><td>改动</td><td>定一份主文档为全局状态，每节指定唯一修改者；每轮结束存一版；审核节点独立检查；提交前组长确认</td><td>冲突消失，每节能追到修改者和依据</td></tr>
+</table>
+<h3 id="s7-14-4-1-两类故障叠在一起">4.1 两类故障叠在一起</h3>
+<p>两个人同时改同一节是状态竞争，审核同学在两个版本之间来回问是交接乒乓。前者让内容被覆盖，后者让责任在传递中丢失。两者都不是态度问题，是流程里没有定“谁改、改哪一版、以哪版为准”。</p>
+<h3 id="s7-15-4-2-改动-全局状态-唯一修改者-检查点">4.2 改动：全局状态、唯一修改者、检查点</h3>
+<p>主文档作为全局状态，每节只有一个修改者，其他人只能提意见不能直接改；每轮结束存一版作为检查点；审核节点只看检查点，不看群消息；提交前由组长确认。改完之后，同一节不会再出现两个版本。</p>
+<h3 id="s7-16-4-3-复测-能不能追到依据">4.3 复测：能不能追到依据</h3>
+<p>复测的方式不是看报告写得好不好，而是随机指一段结论，问三个问题：谁写的、依据哪份资料、哪一轮改的。三个问题都能答上来，这张图才算立住。</p>
+<h3 id="s7-17-4-4-可迁移的三步">4.4 可迁移的三步</h3>
+<ol><li>只要两个人能同时改同一份东西，就先定唯一修改者。</li><li>每一轮结束留一个检查点，别靠聊天记录当版本。</li><li>每个产出都要能回答“谁负责、依据什么”。</li></ol>
+<h2 id="s7-18-本章判断">本章判断</h2>
+<p class="judge">多个不可靠的节点连成图不会自动变可靠；图工程的价值不在多智能体，而在把组织关系显式化。每个产出要能指到唯一责任节点，每条边要有验证者。</p>
+<h2 id="s7-19-练习">练习</h2>
+<ol><li>画出你所在小组的协作流程，标出节点、条件边、并行点和人工审批点。</li><li>从五类故障中挑两类，说明你的流程里可能在哪里发生、怎么防。</li><li>选做：为一个并行节点设计汇总规则，说明冲突时以谁为准。</li><li>找出你所在小组最近一次“版本对不上”的经历，指出它属于五类故障里的哪一类。</li></ol>
+<details>
+<summary>参考答案要点</summary>
+<p>1. 节点要写清输入输出；条件边要写出判断依据；人工审批点应放在提交或高风险操作前。</p>
+<p>2. 示例：状态竞争——两个节点同时改同一份文档，防法是定唯一修改者或加锁；交接乒乓——两个节点互相推任务，防法是明确责任节点与终止条件。</p>
+<p>3. 汇总规则示例：按时间取最新、按权威来源优先、或由主管节点裁决，规则要写进全局状态的处理逻辑。</p>
+<p>4. 两人同改一份是状态竞争；互相推任务是交接乒乓；说不清谁拍板是归属含混；对照防法写一条改动即可。</p>
+</details>
+<h2 id="s7-20-核验标准">核验标准</h2>
+<table>
+<tr><th>等级</th><th>标准</th></tr>
+<tr><td>合格</td><td>能说出四个原语，能画出一张简单的状态图</td></tr>
+<tr><td>良好</td><td>能识别四种模式，能指出五类故障中的常见两类</td></tr>
+<tr><td>优秀</td><td>能为每个产出指定责任节点与验证者，能设计检查点与人工审批</td></tr>
+</table>
+<h2 id="s7-21-关键术语">关键术语</h2>
+<table>
+<tr><th>术语</th><th>英文</th><th>含义</th></tr>
+<tr><td>图工程</td><td>Graph Engineering</td><td>把多角色任务组织成显式状态图</td></tr>
+<tr><td>全局状态</td><td>Shared State</td><td>所有节点共享的数据与进度</td></tr>
+<tr><td>超步</td><td>Superstep</td><td>一轮同步执行，节点看不到同轮写入</td></tr>
+<tr><td>检查点</td><td>Checkpoint</td><td>保存状态以支持恢复、审批与回放</td></tr>
+</table>
+<blockquote class="mentor">双师批注：教学上，学生画流程图常把“流程”当主角，忘了状态才是。工程上，多智能体不是越多越好，节点每多一个，调用成本和排查难度都上升。先问一句“这个任务单步能不能解决”，能就别上图。</blockquote>
+<p class="src-note">资料来源：图工程与多智能体编排来自 arXiv:2608.21156 与 GraphRAG 实践（V1/V2）；四模式与五故障为工程实践归纳（V3）。</p></div></section>
+<section class="doc" id="doc8"><div class="doc-h"><span class="no">08</span><h2>第 8 篇 · 选型跃迁：从会用到会选</h2></div><div class="doc-body"><p>前六篇逐层讲完，最后一篇把地图收回来。真正的能力不是会用某一层，而是拿到一个任务，能判断它该搭到第几层、搭过头会付出什么代价、哪些位置必须留给人。</p>
+<h2 id="s8-1-前提边界">前提边界</h2>
+<ul><li>本篇讲判断方法，不评价具体工具优劣。工具快照会过期，判断框架不会。</li><li>不提供量化收益承诺，判断以方向性表述为主。</li><li>选型结论需结合具体项目验证，不替代实际测试。</li></ul>
+<h2 id="s8-2-一-原理-最小必要结构">一、原理 · 最小必要结构</h2>
+<figure>
+<svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="判层决策：从任务到层次">
+<rect width="680" height="300" fill="#f7fbfc"/>
+<rect x="30" y="30" width="300" height="30" rx="6" fill="#eef5ff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="180" y="50" font-size="11" fill="#17384c" text-anchor="middle">单轮生成能完成？</text>
+<line x1="330" y1="45" x2="376" y2="45" stroke="#00796c" stroke-width="1.6"/><path d="M368 40 L376 45 L368 50" fill="none" stroke="#00796c" stroke-width="1.6"/>
+<text x="353" y="40" font-size="9.5" fill="#00796c" text-anchor="middle">是</text>
+<rect x="380" y="30" width="150" height="30" rx="6" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="455" y="50" font-size="11" fill="#17384c" text-anchor="middle" font-weight="bold">提示词</text>
+<line x1="180" y1="60" x2="180" y2="70" stroke="#6b8494" stroke-width="1.6"/><path d="M172 65 L180 70 L172 75" fill="none" stroke="#6b8494" stroke-width="1.6"/>
+<text x="192" y="68" font-size="9" fill="#6b8494" text-anchor="start">否</text>
+<rect x="30" y="70" width="300" height="30" rx="6" fill="#eef5ff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="180" y="90" font-size="11" fill="#17384c" text-anchor="middle">需要查资料？</text>
+<line x1="330" y1="85" x2="376" y2="85" stroke="#00796c" stroke-width="1.6"/><path d="M368 80 L376 85 L368 90" fill="none" stroke="#00796c" stroke-width="1.6"/>
+<text x="353" y="80" font-size="9.5" fill="#00796c" text-anchor="middle">是</text>
+<rect x="380" y="70" width="150" height="30" rx="6" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="455" y="90" font-size="11" fill="#17384c" text-anchor="middle" font-weight="bold">+上下文</text>
+<line x1="180" y1="100" x2="180" y2="110" stroke="#6b8494" stroke-width="1.6"/><path d="M172 105 L180 110 L172 115" fill="none" stroke="#6b8494" stroke-width="1.6"/>
+<text x="192" y="108" font-size="9" fill="#6b8494" text-anchor="start">否</text>
+<rect x="30" y="110" width="300" height="30" rx="6" fill="#eef5ff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="180" y="130" font-size="11" fill="#17384c" text-anchor="middle">要调工具办事？</text>
+<line x1="330" y1="125" x2="376" y2="125" stroke="#00796c" stroke-width="1.6"/><path d="M368 120 L376 125 L368 130" fill="none" stroke="#00796c" stroke-width="1.6"/>
+<text x="353" y="120" font-size="9.5" fill="#00796c" text-anchor="middle">是</text>
+<rect x="380" y="110" width="150" height="30" rx="6" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="455" y="130" font-size="11" fill="#17384c" text-anchor="middle" font-weight="bold">+智能体</text>
+<line x1="180" y1="140" x2="180" y2="150" stroke="#6b8494" stroke-width="1.6"/><path d="M172 145 L180 150 L172 155" fill="none" stroke="#6b8494" stroke-width="1.6"/>
+<text x="192" y="148" font-size="9" fill="#6b8494" text-anchor="start">否</text>
+<rect x="30" y="150" width="300" height="30" rx="6" fill="#eef5ff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="180" y="170" font-size="11" fill="#17384c" text-anchor="middle">要稳定可验收？</text>
+<line x1="330" y1="165" x2="376" y2="165" stroke="#00796c" stroke-width="1.6"/><path d="M368 160 L376 165 L368 170" fill="none" stroke="#00796c" stroke-width="1.6"/>
+<text x="353" y="160" font-size="9.5" fill="#00796c" text-anchor="middle">是</text>
+<rect x="380" y="150" width="150" height="30" rx="6" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="455" y="170" font-size="11" fill="#17384c" text-anchor="middle" font-weight="bold">+驾驭</text>
+<line x1="180" y1="180" x2="180" y2="190" stroke="#6b8494" stroke-width="1.6"/><path d="M172 185 L180 190 L172 195" fill="none" stroke="#6b8494" stroke-width="1.6"/>
+<text x="192" y="188" font-size="9" fill="#6b8494" text-anchor="start">否</text>
+<rect x="30" y="190" width="300" height="30" rx="6" fill="#eef5ff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="180" y="210" font-size="11" fill="#17384c" text-anchor="middle">要自动迭代？</text>
+<line x1="330" y1="205" x2="376" y2="205" stroke="#00796c" stroke-width="1.6"/><path d="M368 200 L376 205 L368 210" fill="none" stroke="#00796c" stroke-width="1.6"/>
+<text x="353" y="200" font-size="9.5" fill="#00796c" text-anchor="middle">是</text>
+<rect x="380" y="190" width="150" height="30" rx="6" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="455" y="210" font-size="11" fill="#17384c" text-anchor="middle" font-weight="bold">+循环</text>
+<line x1="180" y1="220" x2="180" y2="230" stroke="#6b8494" stroke-width="1.6"/><path d="M172 225 L180 230 L172 235" fill="none" stroke="#6b8494" stroke-width="1.6"/>
+<text x="192" y="228" font-size="9" fill="#6b8494" text-anchor="start">否</text>
+<rect x="30" y="230" width="300" height="30" rx="6" fill="#eef5ff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="180" y="250" font-size="11" fill="#17384c" text-anchor="middle">要多角色协作？</text>
+<line x1="330" y1="245" x2="376" y2="245" stroke="#00796c" stroke-width="1.6"/><path d="M368 240 L376 245 L368 250" fill="none" stroke="#00796c" stroke-width="1.6"/>
+<text x="353" y="240" font-size="9.5" fill="#00796c" text-anchor="middle">是</text>
+<rect x="380" y="230" width="150" height="30" rx="6" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="455" y="250" font-size="11" fill="#17384c" text-anchor="middle" font-weight="bold">+图</text>
+<text x="340" y="292" font-size="11" fill="#6b8494" text-anchor="middle">能停在低层，是判断力的一部分</text>
+</svg>
+<figcaption>图 8-1　判层决策：从任务到层次</figcaption>
+</figure>
+<h3 id="s8-3-1-1-判层三问-先问任务-再问层">1.1 判层三问：先问任务，再问层</h3>
+<p>第一问，这个任务的核心动作是什么：单轮生成、查资料、调工具、持续迭代，还是多角色协作。第二问，失败一次会怎样：错了重来就行，还是会造成实际损失。第三问，值不值得搭：搭这一层要多付出多少维护成本，收益是否对得上。</p>
+<h3 id="s8-4-1-2-能一个提示词解决-就别搭上下文系统">1.2 能一个提示词解决，就别搭上下文系统</h3>
+<p>工程目标不是把六层都搭满，而是以最小必要的结构可靠完成任务。搭过头同样是失败：为了写周报搭一套多智能体系统，维护成本可能比手写还高。</p>
+<h3 id="s8-5-1-3-每上一层-新增一类风险">1.3 每上一层，新增一类风险</h3>
+<table>
+<tr><th>层</th><th>新增风险</th></tr>
+<tr><td>提示词</td><td>表达失真，换种问法结果就变</td></tr>
+<tr><td>上下文</td><td>资料过期、上下文腐化</td></tr>
+<tr><td>智能体</td><td>越权操作、工具选错</td></tr>
+<tr><td>驾驭</td><td>约束过紧导致可用性下降</td></tr>
+<tr><td>循环</td><td>成本失控、自我确认</td></tr>
+<tr><td>图</td><td>归属含混、状态竞争</td></tr>
+</table>
+<figure>
+<svg viewBox="0 0 680 312" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="每上一层：得到什么、付出什么、新增什么风险">
+<rect width="680" height="312" fill="#f7fbfc"/>
+<text x="54" y="26" font-size="10" fill="#5f7887" text-anchor="middle">层</text>
+<text x="172" y="26" font-size="10" fill="#5f7887" text-anchor="middle">得到（能力）</text>
+<text x="350" y="26" font-size="10" fill="#5f7887" text-anchor="middle">付出（维护）</text>
+<text x="559" y="26" font-size="10" fill="#5f7887" text-anchor="middle">新增风险</text>
+<rect x="16" y="36" width="76" height="36" rx="7" fill="#eef5ff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="54" y="59" font-size="10.5" fill="#17384c" text-anchor="middle" font-weight="bold">提示词</text>
+<rect x="98" y="36" width="148" height="36" rx="7" fill="#e3f2f0" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="172" y="59" font-size="10" fill="#17384c" text-anchor="middle">答得像样</text>
+<rect x="252" y="36" width="196" height="36" rx="7" fill="#f6ecd4" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="350" y="59" font-size="10" fill="#17384c" text-anchor="middle">一句话，改起来快</text>
+<rect x="454" y="36" width="210" height="36" rx="7" fill="#fdeceb" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="559" y="59" font-size="10" fill="#17384c" text-anchor="middle">换种问法结果就变</text>
+<rect x="16" y="78" width="76" height="36" rx="7" fill="#eef5ff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="54" y="101" font-size="10.5" fill="#17384c" text-anchor="middle" font-weight="bold">上下文</text>
+<rect x="98" y="78" width="148" height="36" rx="7" fill="#e3f2f0" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="172" y="101" font-size="10" fill="#17384c" text-anchor="middle">答得有依据</text>
+<rect x="252" y="78" width="196" height="36" rx="7" fill="#f6ecd4" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="350" y="101" font-size="10" fill="#17384c" text-anchor="middle">资料要有人更新</text>
+<rect x="454" y="78" width="210" height="36" rx="7" fill="#fdeceb" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="559" y="101" font-size="10" fill="#17384c" text-anchor="middle">资料过期、上下文腐化</text>
+<rect x="16" y="120" width="76" height="36" rx="7" fill="#eef5ff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="54" y="143" font-size="10.5" fill="#17384c" text-anchor="middle" font-weight="bold">智能体</text>
+<rect x="98" y="120" width="148" height="36" rx="7" fill="#e3f2f0" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="172" y="143" font-size="10" fill="#17384c" text-anchor="middle">能调工具办事</text>
+<rect x="252" y="120" width="196" height="36" rx="7" fill="#f6ecd4" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="350" y="143" font-size="10" fill="#17384c" text-anchor="middle">接口要维护</text>
+<rect x="454" y="120" width="210" height="36" rx="7" fill="#fdeceb" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="559" y="143" font-size="10" fill="#17384c" text-anchor="middle">越权、工具选错</text>
+<rect x="16" y="162" width="76" height="36" rx="7" fill="#eef5ff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="54" y="185" font-size="10.5" fill="#17384c" text-anchor="middle" font-weight="bold">驾驭</text>
+<rect x="98" y="162" width="148" height="36" rx="7" fill="#e3f2f0" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="172" y="185" font-size="10" fill="#17384c" text-anchor="middle">能验收、能追责</text>
+<rect x="252" y="162" width="196" height="36" rx="7" fill="#f6ecd4" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="350" y="185" font-size="10" fill="#17384c" text-anchor="middle">校验与日志要写</text>
+<rect x="454" y="162" width="210" height="36" rx="7" fill="#fdeceb" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="559" y="185" font-size="10" fill="#17384c" text-anchor="middle">约束过紧，可用性下降</text>
+<rect x="16" y="204" width="76" height="36" rx="7" fill="#eef5ff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="54" y="227" font-size="10.5" fill="#17384c" text-anchor="middle" font-weight="bold">循环</text>
+<rect x="98" y="204" width="148" height="36" rx="7" fill="#e3f2f0" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="172" y="227" font-size="10" fill="#17384c" text-anchor="middle">能自转</text>
+<rect x="252" y="204" width="196" height="36" rx="7" fill="#f6ecd4" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="350" y="227" font-size="10" fill="#17384c" text-anchor="middle">预算与账本</text>
+<rect x="454" y="204" width="210" height="36" rx="7" fill="#fdeceb" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="559" y="227" font-size="10" fill="#17384c" text-anchor="middle">烧钱、自我确认</text>
+<rect x="16" y="246" width="76" height="36" rx="7" fill="#eef5ff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="54" y="269" font-size="10.5" fill="#17384c" text-anchor="middle" font-weight="bold">图</text>
+<rect x="98" y="246" width="148" height="36" rx="7" fill="#e3f2f0" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="172" y="269" font-size="10" fill="#17384c" text-anchor="middle">能分工协作</text>
+<rect x="252" y="246" width="196" height="36" rx="7" fill="#f6ecd4" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="350" y="269" font-size="10" fill="#17384c" text-anchor="middle">协调成本</text>
+<rect x="454" y="246" width="210" height="36" rx="7" fill="#fdeceb" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="559" y="269" font-size="10" fill="#17384c" text-anchor="middle">归属含混、状态竞争</text>
+<text x="340" y="302" font-size="10.5" fill="#5f7887" text-anchor="middle">选层就是选一笔交易：得到什么、谁维护、新增什么风险</text>
+</svg>
+<figcaption>图 8-2　六笔交易：得到、付出与新增风险</figcaption>
+</figure>
+<h3 id="s8-6-1-4-一图看全-每上一层-得到什么-付出什么-">1.4 一图看全：每上一层，得到什么、付出什么、新增什么风险</h3>
+<p>六层不是六级台阶，是六笔交易。每上一层，得到一种能力，付出一份维护成本，同时新增一类风险：上下文层换来“有依据”，代价是资料要有人更新，风险是过期；智能体层换来“能办事”，代价是接口要维护，风险是越权与选错工具；驾驭层换来“能验收”，代价是校验与日志要写，风险是约束过紧导致可用性下降；循环层换来“能自转”，代价是预算与账本，风险是烧钱和自我确认；图层换来“能分工”，代价是协调成本，风险是归属含混。选层就是选这笔交易划不划算。</p>
+<h2 id="s8-7-二-逻辑-从失败点倒推-按代价做决定">二、逻辑 · 从失败点倒推，按代价做决定</h2>
+<h3 id="s8-8-2-1-从失败点倒推层级">2.1 从失败点倒推层级</h3>
+<p>先想“这个任务最可能怎么失败”，再决定补哪一层：答案飘忽，补提示词和示例；资料不对，补上下文；工具调用失败，补智能体的工具说明；越权与静默错误，补驾驭；不收敛，补循环；多角色打架，补图。</p>
+<h3 id="s8-9-2-2-四条可自查的指标">2.2 四条可自查的指标</h3>
+<p>对学生的版本可以简化成四条：同类任务少调几轮；同类作业少返工几次；一个案例被复用了几次；换一个同学来能不能接手。指标不追求漂亮，只用来判断这套做法有没有真的变好。</p>
+<h3 id="s8-10-2-3-人的位置在哪里">2.3 人的位置在哪里</h3>
+<p>无论搭到哪一层，人始终保留五件事：目标与验收、信息治理规则、边界与闸门、停止条件与证据标准、责任分配。把这些交出去，不叫自动化，叫放弃判断。</p>
+<figure>
+<svg viewBox="0 0 680 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="五步体检，输出一页纸">
+<rect width="680" height="310" fill="#f7fbfc"/>
+<rect x="16" y="30" width="200" height="38" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<circle cx="38" cy="49" r="10" fill="#00796c"/><text x="38" y="53" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">1</text>
+<text x="56" y="54" font-size="10.5" fill="#17384c" text-anchor="start">写任务与核心动作</text>
+<line x1="116" y1="70" x2="116" y2="74" stroke="#5f7887" stroke-width="1.4"/><path d="M112.7 66.7 L116 74 L119.3 66.7" fill="none" stroke="#5f7887" stroke-width="1.4"/>
+<rect x="16" y="76" width="200" height="38" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<circle cx="38" cy="95" r="10" fill="#00796c"/><text x="38" y="99" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">2</text>
+<text x="56" y="100" font-size="10.5" fill="#17384c" text-anchor="start">判现状层与缺口</text>
+<line x1="116" y1="116" x2="116" y2="120" stroke="#5f7887" stroke-width="1.4"/><path d="M112.7 112.7 L116 120 L119.3 112.7" fill="none" stroke="#5f7887" stroke-width="1.4"/>
+<rect x="16" y="122" width="200" height="38" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<circle cx="38" cy="141" r="10" fill="#00796c"/><text x="38" y="145" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">3</text>
+<text x="56" y="146" font-size="10.5" fill="#17384c" text-anchor="start">写最小补齐（只一层）</text>
+<line x1="116" y1="162" x2="116" y2="166" stroke="#5f7887" stroke-width="1.4"/><path d="M112.7 158.7 L116 166 L119.3 158.7" fill="none" stroke="#5f7887" stroke-width="1.4"/>
+<rect x="16" y="168" width="200" height="38" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<circle cx="38" cy="187" r="10" fill="#00796c"/><text x="38" y="191" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">4</text>
+<text x="56" y="192" font-size="10.5" fill="#17384c" text-anchor="start">列新增风险与成本</text>
+<line x1="116" y1="208" x2="116" y2="212" stroke="#5f7887" stroke-width="1.4"/><path d="M112.7 204.7 L116 212 L119.3 204.7" fill="none" stroke="#5f7887" stroke-width="1.4"/>
+<rect x="16" y="214" width="200" height="38" rx="7" fill="#ffffff" stroke="#cfe0e6" stroke-width="1.4"/>
+<circle cx="38" cy="233" r="10" fill="#00796c"/><text x="38" y="237" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">5</text>
+<text x="56" y="238" font-size="10.5" fill="#17384c" text-anchor="start">写验收口径与不做的事</text>
+<rect x="240" y="26" width="424" height="250" rx="7" fill="#ffffff" stroke="#00796c" stroke-width="1.4"/>
+<text x="254" y="50" font-size="11" fill="#00796c" text-anchor="start" font-weight="bold">体检一页纸</text>
+<rect x="254" y="62" width="192" height="60" rx="7" fill="#eef5ff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="266" y="84" font-size="10.5" fill="#17384c" text-anchor="start" font-weight="bold">现状层</text>
+<text x="266" y="106" font-size="9" fill="#5f7887" text-anchor="start">现在停在哪</text>
+<rect x="456" y="62" width="192" height="60" rx="7" fill="#eef5ff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="468" y="84" font-size="10.5" fill="#17384c" text-anchor="start" font-weight="bold">目标层</text>
+<text x="468" y="106" font-size="9" fill="#5f7887" text-anchor="start">该停在哪</text>
+<rect x="254" y="130" width="192" height="60" rx="7" fill="#eef5ff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="266" y="152" font-size="10.5" fill="#17384c" text-anchor="start" font-weight="bold">缺口</text>
+<text x="266" y="174" font-size="9" fill="#5f7887" text-anchor="start">差哪一层</text>
+<rect x="456" y="130" width="192" height="60" rx="7" fill="#eef5ff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="468" y="152" font-size="10.5" fill="#17384c" text-anchor="start" font-weight="bold">最小补齐</text>
+<text x="468" y="174" font-size="9" fill="#5f7887" text-anchor="start">只补一层</text>
+<rect x="254" y="198" width="192" height="60" rx="7" fill="#eef5ff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="266" y="220" font-size="10.5" fill="#17384c" text-anchor="start" font-weight="bold">风险与验收</text>
+<text x="266" y="242" font-size="9" fill="#5f7887" text-anchor="start">新增什么、怎么验</text>
+<rect x="456" y="198" width="192" height="60" rx="7" fill="#fdeceb" stroke="#b32718" stroke-width="1.4"/>
+<text x="468" y="220" font-size="10.5" fill="#17384c" text-anchor="start" font-weight="bold">不做什么</text>
+<text x="468" y="242" font-size="9" fill="#b32718" text-anchor="start">写不出 = 范围没收住</text>
+<text x="340" y="298" font-size="10.5" fill="#5f7887" text-anchor="middle">能停在低层，是判断力的一部分</text>
+</svg>
+<figcaption>图 8-3　五步体检，输出一页纸</figcaption>
+</figure>
+<h3 id="s8-11-2-4-方法-五步体检-输出一页纸">2.4 方法：五步体检，输出一页纸</h3>
+<p>第一步，写下任务和它的核心动作；第二步，判断现在停在哪一层、缺口在哪；第三步，写出该补的最小一层，只写一层；第四步，列出这一层新增的风险与成本；第五步，写验收口径和明确不做的事。五步走完，输出应该是一页纸，六个格子：现状层、目标层、缺口、最小补齐、风险与验收、不做什么。判断点：如果写不出“不做什么”，说明范围还没收住。</p>
+<h2 id="s8-12-三-工程-给四个校园任务做范式体检">三、工程 · 给四个校园任务做范式体检</h2>
+<table>
+<tr><th>任务</th><th>建议层</th><th>理由</th><th>搭过头的代价</th></tr>
+<tr><td>写一份课程周报</td><td>提示词</td><td>单轮生成即可完成</td><td>搭上下文系统反而增加维护</td></tr>
+<tr><td>查学校转专业政策</td><td>提示词 + 上下文</td><td>需要依据现行文件</td><td>搭智能体没有必要，重点是资料版本</td></tr>
+<tr><td>每周自动整理作业反馈</td><td>提示词 + 上下文 + 驾驭 + 循环</td><td>需要触发、反馈与停止条件</td><td>缺驾驭会让失败循环烧预算</td></tr>
+<tr><td>小组调查报告协作</td><td>提示词 + 上下文 + 图</td><td>多角色并行与审核</td><td>人员少时用图反而增加协调成本</td></tr>
+</table>
+<p>体检之后，多数任务停在第一二层，少数到第四层。这正常：<strong>能停下来，是判断力的一部分。</strong></p>
+<blockquote>带伤疤的现场：有同学为“写周报”搭了一套多智能体流程：一个负责收集、一个负责写作、一个负责审核。跑一次要十几分钟，改一个字段还要改三个节点的提示词。后来发现，一份结构化的提示词加一个模板就够了。这不是技术问题，是没先问“最小必要结构是什么”。</blockquote>
+<figure>
+<svg viewBox="0 0 680 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="写周报搭三个智能体：过度工程的账单">
+<rect width="680" height="310" fill="#f7fbfc"/>
+<text x="16" y="22" font-size="9.5" fill="#5f7887" text-anchor="start">之前</text>
+<rect x="30" y="36" width="100" height="44" rx="7" fill="#eef5ff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="80" y="63" font-size="10.5" fill="#17384c" text-anchor="middle" font-weight="bold">收集</text>
+<line x1="132" y1="58" x2="158" y2="58" stroke="#00796c" stroke-width="1.8"/><path d="M150.7 61.3 L158 58 L150.7 54.7" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<rect x="160" y="36" width="100" height="44" rx="7" fill="#eef5ff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="210" y="63" font-size="10.5" fill="#17384c" text-anchor="middle" font-weight="bold">写作</text>
+<line x1="262" y1="58" x2="288" y2="58" stroke="#00796c" stroke-width="1.8"/><path d="M280.7 61.3 L288 58 L280.7 54.7" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<rect x="290" y="36" width="100" height="44" rx="7" fill="#eef5ff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="340" y="63" font-size="10.5" fill="#17384c" text-anchor="middle" font-weight="bold">审核</text>
+<path d="M300 82 C 300 110 210 110 210 84" fill="none" stroke="#b32718" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="255" y="122" font-size="8.8" fill="#b32718" text-anchor="middle">不通过 → 回写作</text>
+<circle cx="430" cy="44" r="6" fill="#b32718"/><path d="M426.6 40.6 L433.4 47.4 M433.4 40.6 L426.6 47.4" stroke="#fff" stroke-width="1.8"/>
+<text x="444" y="48" font-size="9.3" fill="#b32718" text-anchor="start">跑一次 10+ 分钟</text>
+<circle cx="430" cy="66" r="6" fill="#b32718"/><path d="M426.6 62.6 L433.4 69.4 M433.4 62.6 L426.6 69.4" stroke="#fff" stroke-width="1.8"/>
+<text x="444" y="70" font-size="9.3" fill="#b32718" text-anchor="start">改一个字段：三处提示词都要改</text>
+<circle cx="430" cy="88" r="6" fill="#b32718"/><path d="M426.6 84.6 L433.4 91.4 M433.4 84.6 L426.6 91.4" stroke="#fff" stroke-width="1.8"/>
+<text x="444" y="92" font-size="9.3" fill="#b32718" text-anchor="start">换同学用：跑不通</text>
+<circle cx="430" cy="110" r="6" fill="#b32718"/><path d="M426.6 106.6 L433.4 113.4 M433.4 106.6 L426.6 113.4" stroke="#fff" stroke-width="1.8"/>
+<text x="444" y="114" font-size="9.3" fill="#b32718" text-anchor="start">漏改一处就前后矛盾</text>
+<rect x="16" y="140" width="648" height="40" rx="7" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="340" y="165" font-size="9.6" fill="#17384c" text-anchor="middle">改动：拆掉三个节点 → 一份结构化提示词 + 一个周报模板（改模板只改一处，一分钟出稿）</text>
+<text x="16" y="208" font-size="9.5" fill="#5f7887" text-anchor="start">之后</text>
+<rect x="30" y="216" width="136" height="40" rx="7" fill="#eef5ff" stroke="#cfe0e6" stroke-width="1.4"/>
+<text x="98" y="241" font-size="9.8" fill="#17384c" text-anchor="middle">五周材料</text>
+<line x1="168" y1="236" x2="184" y2="236" stroke="#00796c" stroke-width="1.8"/><path d="M176.7 239.3 L184 236 L176.7 232.7" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<rect x="188" y="216" width="136" height="40" rx="7" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="256" y="241" font-size="9.8" fill="#17384c" text-anchor="middle">结构化提示词</text>
+<line x1="326" y1="236" x2="342" y2="236" stroke="#00796c" stroke-width="1.8"/><path d="M334.7 239.3 L342 236 L334.7 232.7" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<rect x="346" y="216" width="136" height="40" rx="7" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="414" y="241" font-size="9.8" fill="#17384c" text-anchor="middle">周报模板</text>
+<line x1="484" y1="236" x2="500" y2="236" stroke="#00796c" stroke-width="1.8"/><path d="M492.7 239.3 L500 236 L492.7 232.7" fill="none" stroke="#00796c" stroke-width="1.8"/>
+<rect x="504" y="216" width="136" height="40" rx="7" fill="#e3f2f0" stroke="#00796c" stroke-width="1.4"/>
+<text x="572" y="241" font-size="9.8" fill="#17384c" text-anchor="middle">周报</text>
+<text x="340" y="294" font-size="10" fill="#5f7887" text-anchor="middle">账单：工期 ×3 · 维护点 ×3 · 换人跑不通；能力没涨，成本涨了</text>
+</svg>
+<figcaption>图 8-4　写周报搭了三个智能体：过度工程的账单</figcaption>
+</figure>
+<h2 id="s8-13-四-案例-写周报搭了三个智能体-过度工程的账单">四、案例 · 写周报搭了三个智能体：过度工程的账单</h2>
+<p>任务：一个学生小组想“用 AI 自动写课程周报”，每周提交一次。</p>
+<table>
+<tr><th>阶段</th><th>做法</th><th>现象</th></tr>
+<tr><td>起点</td><td>觉得要“像个系统”，搭了三个节点：收集、写作、审核</td><td>跑一次要十几分钟</td></tr>
+<tr><td>卡点</td><td>周报模板改一个字段</td><td>三个节点的提示词都要跟着改，漏改一处就前后矛盾</td></tr>
+<tr><td>复测</td><td>换同学用，跑不通</td><td>同学不知道三个节点各管什么</td></tr>
+<tr><td>改动</td><td>拆掉三个节点，改为一份结构化提示词加一个周报模板</td><td>一分钟出稿，改模板只改一处</td></tr>
+<tr><td>结论</td><td>同一批五周材料各跑一遍</td><td>效果相当，维护成本降到原来的零头</td></tr>
+</table>
+<h3 id="s8-14-4-1-为什么搭了三个节点">4.1 为什么搭了三个节点</h3>
+<p>因为“自动”两个字听起来需要一个系统。实际上周报的输入是固定的几项材料，输出是固定结构，单轮生成就能完成。三个节点没有带来新能力，只是把一次生成拆成三次，每次之间还要传状态。</p>
+<h3 id="s8-15-4-2-账单怎么算">4.2 账单怎么算</h3>
+<p>工期上，三个节点的调试时间是单条提示词的三倍；维护上，改一个字段要改三处；使用上，换一个同学就跑不通。能力没涨，成本涨了。过度工程的代价不会消失，它会在维护期一点点还回来。</p>
+<h3 id="s8-16-4-3-改动-拆到最小必要结构">4.3 改动：拆到最小必要结构</h3>
+<p>保留提示词和模板，删掉节点划分。原来三个节点各自做的事——收集材料、按模板写、检查格式——变成提示词里的三段要求和模板里的字段。周报本来就有模板，格式检查交给模板，不需要一个审核节点。</p>
+<h3 id="s8-17-4-4-可迁移的三步">4.4 可迁移的三步</h3>
+<ol><li>先问单轮生成能不能完成，能就别拆节点。</li><li>每加一层，写下它新增的风险和由谁维护。</li><li>体检结论写成一页纸，含“不做什么”。</li></ol>
+<h2 id="s8-18-本章判断">本章判断</h2>
+<p class="judge">工程目标不是追逐新概念，而是以最小必要结构可靠完成任务；每往上搭一层，让渡一种控制权、换来一种可靠性、同时新增一类风险。人的位置不在层里，在层的上方：定目标、定边界、定验收。</p>
+<h2 id="s8-19-练习">练习</h2>
+<ol><li>选三个你做过的任务，分别判层并写出理由，指出哪个可能搭过头了。</li><li>为一个任务写出它的风险谱：最可能失败的两种方式，各补哪一层。</li><li>选做：用四条指标给你的一套做法打分，写出下一步最该改的一处。</li><li>挑一个你或同学“搭过头”的小项目，用六笔交易逐层写清：得到什么、谁维护、新增什么风险。</li></ol>
+<details>
+<summary>参考答案要点</summary>
+<p>1. 判断理由要落到“核心动作”和“失败后果”两问上，而不是“哪个词更新”。</p>
+<p>2. 示例：资料过期——补上下文并加版本；工具报错被吞——补驾驭并做响亮失败。</p>
+<p>3. 四条指标任选其一，写出当前值、目标值与对应动作即可。</p>
+<p>4. 重点看“谁维护”和“新增风险”两列；说不出维护人的层，通常是搭过头的那一层。</p>
+</details>
+<h2 id="s8-20-核验标准">核验标准</h2>
+<table>
+<tr><th>等级</th><th>标准</th></tr>
+<tr><td>合格</td><td>能说出判层三问，能给简单任务判层</td></tr>
+<tr><td>良好</td><td>能识别过度工程，能从失败点倒推该补哪一层</td></tr>
+<tr><td>优秀</td><td>能写出风险谱与人的位置清单，能用四条指标检验效果</td></tr>
+</table>
+<h2 id="s8-21-关键术语">关键术语</h2>
+<table>
+<tr><th>术语</th><th>英文</th><th>含义</th></tr>
+<tr><td>最小必要结构</td><td>Minimal Sufficient Structure</td><td>完成任务所需的最少层级组合</td></tr>
+<tr><td>范式体检</td><td>Paradigm Checkup</td><td>对任务或项目做判层、缺口与风险检查</td></tr>
+<tr><td>理解债</td><td>Understanding Debt</td><td>系统自动化后，人对其原理说不清的部分</td></tr>
+<tr><td>不可替代度</td><td>Irreplaceability</td><td>离开某个人后任务能否照常完成的程度</td></tr>
+</table>
+<blockquote class="mentor">双师批注：教学上，学生最容易在两处走偏：要么停在提示词层，遇到什么都只会改话术；要么一上来就搭满六层，把简单任务做复杂。工程上，交付方的判断力体现在敢不敢对客户说“这个需求一个提示词就够了”。省下来的不是钱，是后面几个月的维护。</blockquote>
+<p class="src-note">资料来源：六级谱系与最小必要结构为教学归纳（V3）；工具快照截至 2026 年 10 月（V2）。</p></div></section>
+<footer>钟广锐 · 嘉应学院　｜　AI 的工程化应用 · 教程 · 大学生版<br><small>© <a href="https://mzatun.github.io" target="_blank" rel="noopener">mzatun.github.io</a></small></footer></article></main>
+<script>
+var $=function(id){return document.getElementById(id)},b=document.body,m=matchMedia('(max-width:900px)');function shut(s){b.classList.toggle('shut',s);$('menu').setAttribute('aria-expanded',String(s===false))}shut(m.matches);$('menu').onclick=function(){shut(b.classList.contains('shut')===false)};$('mask').onclick=function(){shut(true)};$('font').onclick=function(){var s=b.classList.toggle('big');$('font').setAttribute('aria-pressed',String(s));$('font').textContent=s?'字号 −':'字号 ＋'};document.onkeydown=function(e){if(e.key==='Escape')shut(true)};m.onchange=function(e){shut(e.matches)};
+var docs=[].slice.call(document.querySelectorAll('section.doc'));function prog(){var h=document.documentElement.scrollHeight-innerHeight,n=0;docs.forEach(function(d,i){if(d.getBoundingClientRect().top<140)n=i});$('pos').textContent=(n+1)+' / '+docs.length+' 篇';$('bar').style.width=Math.min(100,100*scrollY/Math.max(h,1))+'%'}addEventListener('scroll',prog,{passive:true});addEventListener('resize',prog);prog();
+[].slice.call(document.querySelectorAll('aside a[href^="#"]')).forEach(function(a){a.onclick=function(){if(m.matches)shut(true)}});
+</script></body></html>
